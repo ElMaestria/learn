@@ -1,0 +1,1 @@
+La version initiale de cette fiche annonçait WordPress 7.2 pour le 10 décembre. Le calendrier officiel de WordPress (make.wordpress.org/core/7-2) donne le 8 décembre 2026 : la date a été corrigée ci-dessus.

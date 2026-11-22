@@ -1,0 +1,1 @@
+Petite précision sur le fichier cloud-init de la leçon : la ligne sudo: "ALL=(ALL) NOPASSWD:ALL" te laisse utiliser sudo sans mot de passe. C'est pratique, mais si quelqu'un vole ta clé SSH, il devient aussitôt administrateur. Sur un vrai serveur, mieux vaut supprimer cette ligne et donner un mot de passe à ton compte avec passwd.
