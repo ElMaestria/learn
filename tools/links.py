@@ -100,4 +100,38 @@ LINKS = {
  ('installe restic', 'restic', 'https://restic.net/', 'off'),
  ('reperes-sf.fr avec WP-CLI', 'WP-CLI', 'https://wp-cli.org/', 'off'),
 ],
+'2026-11-23-nodejs': [
+ ('nodejs.org/learn : le guide officiel', 'nodejs.org/learn', 'https://nodejs.org/learn', 'off'),
+ ("« The Node.js Event Loop »", 'The Node.js Event Loop', 'https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick', 'off'),
+ ('Express (npm install express)', 'Express', 'https://expressjs.com/', 'off'),
+ ('regarder nodejs.org (page « Releases »)', 'nodejs.org (page « Releases »)', 'https://nodejs.org/en/about/previous-releases', 'off'),
+],
+'2026-11-24-docker': [
+ ('Play with Docker (labs.play-with-docker.com)', 'Play with Docker', 'https://labs.play-with-docker.com/', 'off'),
+ ('docs.docker.com → Get started', 'docs.docker.com → Get started', 'https://docs.docker.com/get-started/', 'off'),
+ ('installe Docker Desktop', 'Docker Desktop', 'https://docs.docker.com/desktop/', 'off'),
+],
+'2026-11-25-ia-sante-ai-act': [
+ ('has-sante.fr : chercher « Premières clefs', 'has-sante.fr', 'https://www.has-sante.fr/jcms/p_3606778/fr/premieres-clefs-pour-un-bon-usage-de-l-intelligence-artificielle-generative-en-sante', 'off'),
+ ('artificialintelligenceact.eu : le texte', 'artificialintelligenceact.eu', 'https://artificialintelligenceact.eu/', 'off'),
+ ('« Objectif IA » (OpenClassrooms et Institut Montaigne)', 'Objectif IA', 'https://openclassrooms.com/fr/courses/6417031-objectif-ia-initiez-vous-a-l-intelligence-artificielle', 'off'),
+],
+'2026-11-26-reseaux-tcpip': [
+ ("Le MOOC de l'ANSSI, SecNumacadémie", 'SecNumacadémie', 'https://secnumacademie.gouv.fr/', 'off'),
+ ("le cours « Concevez votre réseau TCP/IP » sur OpenClassrooms", 'Concevez votre réseau TCP/IP', 'https://openclassrooms.com/fr/courses/6944606-concevez-votre-reseau-tcp-ip', 'off'),
+ ('Installer Wireshark', 'Wireshark', 'https://www.wireshark.org/', 'off'),
+ ('S\'entraîner au calcul de sous-réseaux sur subnettingpractice.com', 'subnettingpractice.com', 'https://subnettingpractice.com/', 'off'),
+],
+'2026-11-27-ad-ldap-sso': [
+ ("Lire le guide de l'ANSSI sur l'administration sécurisée", "guide de l'ANSSI", 'https://cyber.gouv.fr/publications/recommandations-pour-ladministration-securisee-des-si-ad-et-services-dassises', 'off'),
+ ("l'outil gratuit ORADAD", 'ORADAD', 'https://github.com/ANSSI-FR/ORADAD', 'off'),
+ ('Windows Server en version d\'évaluation', "Windows Server en version d'évaluation", 'https://www.microsoft.com/fr-fr/evalcenter/evaluate-windows-server-2025', 'off'),
+ ('la certification Microsoft SC-900', 'Microsoft SC-900', 'https://learn.microsoft.com/fr-fr/credentials/certifications/security-compliance-and-identity-fundamentals/', 'off'),
+ ('MD-102 ou AZ-104', 'AZ-104', 'https://learn.microsoft.com/fr-fr/credentials/certifications/exams/az-104', 'off'),
+ ('puis éventuellement MD-102', 'MD-102', 'https://learn.microsoft.com/fr-fr/credentials/certifications/exams/md-102', 'off'),
+ ('Pro Santé Connect, que tu as vu le 12/11', 'Pro Santé Connect', 'https://esante.gouv.fr/produits-services/pro-sante-connect', 'off'),
+ ('puis OpenID Connect (2014)', 'OpenID Connect', 'https://openid.net/connect/', 'off'),
+ ('avec la bibliothèque ldap3', 'ldap3', 'https://ldap3.readthedocs.io/', 'off'),
+],
+
 }

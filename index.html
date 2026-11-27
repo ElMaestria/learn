@@ -69,7 +69,7 @@ footer{color:var(--muted);font-size:.9rem;border-top:2px solid var(--line);paddi
 <header class="site-entete" id="top">
 <h1>LEARN It 💾 — Concepts informatiques</h1>
 <p>Les fiches « Concept informatique du jour » envoyées à Barbara depuis le 2 novembre 2026, dans l'ordre chronologique.</p>
-<p><span id="nb-fiches">18</span> fiches.</p>
+<p><span id="nb-fiches">23</span> fiches.</p>
 </header>
 
 <nav id="sommaire" aria-labelledby="sommaire-titre">
@@ -98,6 +98,11 @@ footer{color:var(--muted);font-size:.9rem;border-top:2px solid var(--line);paddi
 <li><a href="#2026-11-18-cloud-hebergement"><time datetime="2026-11-18">18/11</time> <span>Le cloud et l’hébergement web (IaaS, PaaS, SaaS, HDS, SecNumCloud)</span></a></li>
 <li><a href="#2026-11-21-sauvegardes"><time datetime="2026-11-21">21/11</time> <span>Les sauvegardes, la règle 3-2-1 et les rançongiciels</span></a></li>
 <li><a href="#2026-11-22-accessibilite"><time datetime="2026-11-22">22/11</time> <span>L’accessibilité numérique (WCAG 2.2, RGAA, European Accessibility Act)</span></a></li>
+<li><a href="#2026-11-23-nodejs"><time datetime="2026-11-23">23/11</time> <span>JavaScript côté serveur avec Node.js et npm</span></a></li>
+<li><a href="#2026-11-24-docker"><time datetime="2026-11-24">24/11</time> <span>Docker et les conteneurs</span></a></li>
+<li><a href="#2026-11-25-ia-sante-ai-act"><time datetime="2026-11-25">25/11</time> <span>L'IA en santé et l'AI Act européen</span></a></li>
+<li><a href="#2026-11-26-reseaux-tcpip"><time datetime="2026-11-26">26/11</time> <span>Les réseaux, TCP/IP, adresses IP, ports et VPN</span></a></li>
+<li><a href="#2026-11-27-ad-ldap-sso"><time datetime="2026-11-27">27/11</time> <span>Active Directory, LDAP et SSO</span></a></li>
 <!-- NOUVELLE-ENTREE-SOMMAIRE -->
 </ol>
 </nav>
@@ -2190,6 +2195,550 @@ wp db import /tmp/test-restau/var/backups/reperes-sf/db_*.sql --path=/var/www/te
 <li>c) Bonus : pourquoi une copie hors ligne ou immuable est-elle indispensable face à un rançongiciel, même avec trois copies au total ?</li>
 </ul>
 <p>À demain pour JavaScript côté serveur avec Node.js et npm ! 💾</p>
+<p class="retour"><a href="#sommaire">↑ Retour au sommaire</a></p>
+</section>
+
+<!-- FICHE 2026-11-23-nodejs -->
+<section id="2026-11-23-nodejs" class="fiche" aria-labelledby="t-2026-11-23-nodejs">
+<header class="fiche-entete"><p class="date"><time datetime="2026-11-23">Lundi 23 novembre 2026</time></p><h2 id="t-2026-11-23-nodejs">💾 Concept informatique du jour : JavaScript côté serveur avec Node.js et npm</h2></header>
+<p>(C'est la leçon du 20/11 qui n'avait pas pu partir. Le programme suit son cours : Docker demain, puis l'IA en santé et l'AI Act mercredi.)</p>
+<h3>1. Définition</h3>
+<p>Node.js est un environnement d'exécution (runtime) JavaScript qui tourne en dehors du navigateur : sur ton ordinateur, sur un serveur, dans un outil en ligne de commande. Ce n'est ni un langage ni un framework : le langage reste JavaScript, et Node lui ajoute ce que le navigateur interdit, comme lire et écrire des fichiers, ouvrir des ports réseau ou lancer des processus. npm (Node Package Manager) est son gestionnaire de paquets. C'est à la fois un outil en ligne de commande (npm install…) et un immense registre public de bibliothèques réutilisables, plusieurs millions de paquets.</p>
+<h3>2. Origine et histoire</h3>
+<ul>
+<li>1995 : JavaScript naît chez Netscape et vit pendant 14 ans presque uniquement dans le navigateur.</li>
+<li>2008 : Google sort Chrome avec V8, un moteur JavaScript très rapide qui compile le JS en code machine à la volée (JIT).</li>
+<li>2009 : Ryan Dahl présente Node.js à la JSConf EU. Son idée : réutiliser V8 et y ajouter une boucle d'événements (la bibliothèque libuv), pour qu'un serveur puisse gérer des milliers de connexions sans attendre bêtement chaque réponse.</li>
+<li>2010 : Isaac Z. Schlueter crée npm.</li>
+<li>2014-2015 : une partie de la communauté, en désaccord avec la gouvernance, crée la copie io.js. Les deux projets se réunissent ensuite sous une fondation, aujourd'hui l'OpenJS Foundation.</li>
+<li>2016 : l'incident left-pad (voir les pièges plus bas).</li>
+<li>2018 : Ryan Dahl fait une conférence sur ses regrets à propos de Node et lance Deno. En 2022 arrive un autre concurrent, Bun.</li>
+<li>2020 : GitHub, qui appartient à Microsoft, rachète npm.</li>
+</ul>
+<p>Le rythme des versions : les versions paires deviennent LTS (Long Term Support, maintenues environ 30 mois). En production, on choisit toujours une LTS. Pour savoir laquelle est active aujourd'hui, il faut regarder <a href="https://nodejs.org/en/about/previous-releases">nodejs.org (page « Releases »)</a>.</p>
+<h3>3. Fonctionnement détaillé</h3>
+<h4>a) Un seul fil, mais non bloquant.</h4>
+<p>Ton code JavaScript tourne sur un seul fil d'exécution (single thread). Quand il demande une opération lente (lire un fichier, interroger une base de données, appeler une API FHIR), Node n'attend pas : il confie la tâche au système ou au pool de threads de libuv, passe à la suite, puis exécute la fonction de rappel (callback) ou résout la Promise quand le résultat arrive. C'est la boucle d'événements (event loop).</p>
+<p>Pour une image : une sage-femme seule en salle de naissance qui lance le monitoring, va voir une autre patiente et revient à l'alarme, au lieu de rester plantée devant le monitoring.</p>
+<p>Petit test d'ordre d'exécution :</p>
+<div class="code"><span class="lang" aria-hidden="true">javascript</span><pre tabindex="0" role="region" aria-label="Exemple de code (javascript)"><code class="language-javascript">console.log("1");
+setTimeout(() =&gt; console.log("3 (minuteur)"), 0);
+Promise.resolve().then(() =&gt; console.log("2b (microtâche)"));
+console.log("2");
+// Affiche : 1, 2, 2b (microtâche), 3 (minuteur)</code></pre></div>
+<p>Le code synchrone passe d'abord, puis les microtâches (les Promises), puis les minuteurs, même avec un délai de 0.</p>
+<h4>b) Les modules.</h4>
+<p>Il existe deux systèmes, ce qui crée de la confusion :</p>
+<ul>
+<li>CommonJS, l'historique : const fs = require("fs");</li>
+<li>ES Modules, le standard actuel, le même que dans le navigateur : import fs from "node:fs"; (fichiers .mjs, ou "type": "module" dans package.json).</li>
+</ul>
+<h4>c) npm et le fichier package.json.</h4>
+<p>Le fichier package.json est la carte d'identité du projet : son nom, sa version, ses dépendances et ses scripts.</p>
+<div class="code"><span class="lang" aria-hidden="true">bash</span><pre tabindex="0" role="region" aria-label="Exemple de code (bash)"><code class="language-bash">mkdir mon-api &amp;&amp; cd mon-api
+npm init -y                 # crée package.json
+npm install express         # ajoute une dépendance (dans node_modules/)
+npm install -D eslint       # dépendance de développement uniquement
+npm run start               # lance un script défini dans package.json
+npx cowsay "Bonjour"        # exécute un outil sans l'installer globalement</code></pre></div>
+<p># exécute un outil sans l'installer globalement</p>
+<p>node_modules/ contient le code téléchargé. Il est souvent très lourd et ne doit jamais être versionné dans Git (on le met dans .gitignore). package-lock.json fige les versions exactes de toute l'arborescence. Lui, on le commite, pour que tout le monde installe exactement la même chose (npm ci en production).</p>
+<p>Versionnage sémantique (SemVer) MAJEUR.MINEUR.CORRECTIF : ^4.2.1 accepte toute version 4.x.x d'au moins 4.2.1, ~4.2.1 seulement les 4.2.x, et 4.2.1 cette version exacte. Une hausse du chiffre MAJEUR signale des changements qui peuvent casser ton code.</p>
+<h3>4. Exemples concrets</h3>
+<h4>a) Un mini serveur web en 8 lignes, sans aucune dépendance :</h4>
+<div class="code"><span class="lang" aria-hidden="true">javascript</span><pre tabindex="0" role="region" aria-label="Exemple de code (javascript)"><code class="language-javascript">// serveur.mjs → lancer avec : node serveur.mjs
+import { createServer } from "node:http";
+createServer((req, res) =&gt; {
+  res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+  res.end(JSON.stringify({ message: "Bonjour Barbara", chemin: req.url }));
+}).listen(3000, () =&gt; console.log("Serveur sur http://localhost:3000"));</code></pre></div>
+<p>Ouvre http://localhost:3000/patients : tu reçois du JSON. C'est le squelette d'une API REST (leçon du 8/11).</p>
+<h4>b) Un outil directement utile pour toi : vérifier que tes sites répondent.</h4>
+<div class="code"><span class="lang" aria-hidden="true">javascript</span><pre tabindex="0" role="region" aria-label="Exemple de code (javascript)"><code class="language-javascript">// verif-sites.mjs → node verif-sites.mjs
+const sites = [
+  "https://reperes-sf.fr/",
+  "https://reperes-parents.fr/",
+  "https://homeocratie.com/",
+  "https://disette.fr/",
+];
+const resultats = await Promise.all(sites.map(async (url) =&gt; {
+  const debut = performance.now();
+  try {
+    const rep = await fetch(url, { redirect: "follow" });
+    return `${rep.status} ${url} (${Math.round(performance.now() - debut)} ms)`;
+  } catch (e) {
+    return `ERREUR ${url} : ${e.message}`;
+  }
+}));
+console.log(resultats.join("\n"));</code></pre></div>
+<p>Les 4 requêtes partent en parallèle grâce à Promise.all, une bonne illustration du non bloquant. fetch est intégré à Node depuis la version 18, sans rien installer. Tu peux le lancer sur ton Ubuntu après sudo apt install nodejs npm (ou mieux, avec nvm pour choisir ta version).</p>
+<h3>5. Usages réels</h3>
+<ul>
+<li>Back-ends et API : Netflix, PayPal, LinkedIn et Uber l'ont utilisé pour des services à fort trafic.</li>
+<li>Outillage du web front : même un site qui « n'utilise pas Node » est souvent construit avec. Vite, Webpack, Sass, ESLint et Prettier tournent sous Node.</li>
+<li>WordPress : le développement de blocs Gutenberg passe par @wordpress/scripts, installé avec npm.</li>
+<li>Applications de bureau avec Electron : VS Code, Slack Desktop et Discord, c'est-à-dire Node plus Chromium.</li>
+<li>Santé : il existe des bibliothèques FHIR en JavaScript, et de nombreux éditeurs ont des services ou des passerelles d'interopérabilité écrits en Node.</li>
+</ul>
+<h3>6. Lien avec ton profil</h3>
+<ul>
+<li>Support N2 d'un logiciel médical : savoir lire un message du type Error: Cannot find module 'express' (une dépendance n'est pas installée, il faut lancer npm install), EADDRINUSE :3000 (le port est déjà occupé) ou ECONNREFUSED (le service visé est éteint) te permet de qualifier un ticket avant de l'escalader.</li>
+<li>reperes-sf.fr : tes modules JS pourraient être testés automatiquement (avec le testeur intégré node --test) et minifiés pour améliorer les Core Web Vitals (leçon SEO).</li>
+<li>En entretien : « j'ai écrit un script Node.js qui surveille la disponibilité de mes sites » est une phrase concrète et vérifiable, qui fait le pont avec ta pratique Python.</li>
+</ul>
+<h3>7. Pièges et idées reçues</h3>
+<ul>
+<li>❌ « Node est un langage. » Non, c'est un runtime.</li>
+<li>❌ « Un seul thread, donc c'est lent. » Pour les entrées-sorties, c'est au contraire très efficace. En revanche, un calcul lourd (gros traitement d'images, crypto en boucle) bloque toute la boucle et tous les utilisateurs attendent. Pour ça, on utilise des worker threads ou un autre langage.</li>
+<li>⚠️ La chaîne d'approvisionnement (supply chain) : left-pad (2016) : l'auteur d'un paquet de 11 lignes l'a retiré du registre, ce qui a cassé la compilation de milliers de projets, dont React et Babel. event-stream (2018) : un nouveau mainteneur « bénévole » a ajouté du code malveillant qui visait les portefeuilles bitcoin. 2025 : des paquets très populaires (comme chalk et debug) ont été compromis après le hameçonnage d'un mainteneur, puis le ver Shai-Hulud s'est propagé de paquet en paquet en volant des jetons. Le lien avec la leçon hameçonnage et 2FA est direct. Les bons réflexes : npm audit, peu de dépendances, se méfier du typosquatting (expres au lieu de express) et commiter le lockfile.</li>
+<li>⚠️ Ne jamais lancer sudo npm install -g à tout va. Utilise nvm.</li>
+<li>⚠️ Ne mets jamais de secrets (clés d'API) dans le code. Range-les dans des variables d'environnement, avec un fichier .env exclu de Git.</li>
+</ul>
+<h3>8. Pour aller plus loin</h3>
+<ul>
+<li><a href="https://nodejs.org/learn">nodejs.org/learn</a> : le guide officiel, très clair, surtout les chapitres « Asynchronous work » et « <a href="https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick">The Node.js Event Loop</a> ».</li>
+<li>Exercice : transforme verif-sites.mjs pour qu'il écrive un compte rendu daté dans un fichier (node:fs/promises, appendFile) et lance-le chaque matin avec cron (leçon Linux).</li>
+<li><a href="https://expressjs.com/">Express</a> (npm install express) : refais le mini serveur avec deux routes, /fiches et /fiches/:id, et teste-les avec curl.</li>
+</ul>
+<h3>❓ Question de révision (accessibilité, leçon d'hier)</h3>
+<p>Quelle est la différence entre les WCAG et le RGAA ? Et quel est le ratio de contraste minimum exigé au niveau AA pour un texte de taille normale ?</p>
+<p class="retour"><a href="#sommaire">↑ Retour au sommaire</a></p>
+</section>
+
+<!-- FICHE 2026-11-24-docker -->
+<section id="2026-11-24-docker" class="fiche" aria-labelledby="t-2026-11-24-docker">
+<header class="fiche-entete"><p class="date"><time datetime="2026-11-24">Mardi 24 novembre 2026</time></p><h2 id="t-2026-11-24-docker">💾 Concept informatique du jour : Docker et les conteneurs</h2></header>
+<p>(Le programme de rattrapage continue : demain, l'IA en santé et l'AI Act européen, avec l'annonce des 7 jours suivants.)</p>
+<h3>1. Définition</h3>
+<p>Un conteneur est un processus isolé qui embarque son application avec tout ce dont elle a besoin pour tourner : bibliothèques, runtime (Node, PHP, Python…), fichiers de configuration. Il tourne de la même façon sur ton portable, sur un VPS ou dans un datacenter HDS. Docker est l'outil qui a rendu les conteneurs simples à utiliser.</p>
+<p>Avec lui, on décrit un environnement dans un fichier texte (le Dockerfile), on le construit en une image, on partage cette image via un registre (Docker Hub, GitHub Container Registry…) et on la lance en conteneur. La métaphore d'origine, c'est le conteneur maritime : une boîte standard que tous les ports et tous les navires savent manipuler, quel que soit son contenu. C'est la fin du fameux « ça marche sur ma machine ! ».</p>
+<h3>2. Origine et histoire</h3>
+<ul>
+<li>1979 : Unix invente chroot, qui permet de faire croire à un programme que tel dossier est la racine / du disque. C'est le premier isolement, encore très partiel.</li>
+<li>2000 : les jails de FreeBSD.</li>
+<li>2004 : les Zones de Solaris.</li>
+<li>2006-2008 : des ingénieurs de Google ajoutent au noyau Linux les cgroups (limiter le CPU et la mémoire d'un groupe de processus). En parallèle se développent les namespaces (donner à un processus sa propre vue des processus, du réseau, des fichiers et des utilisateurs). LXC (2008) assemble ces briques, mais reste difficile à prendre en main.</li>
+<li>Mars 2013 : Solomon Hykes, un Français de la société dotCloud (un PaaS), présente Docker en 5 minutes à la conférence PyCon. Le projet devient open source et l'entreprise est renommée Docker, Inc.</li>
+<li>2014 : Google publie Kubernetes pour orchestrer des milliers de conteneurs.</li>
+<li>2015 : naissance de l'OCI (Open Container Initiative), qui standardise le format des images et des runtimes. Une image Docker n'est donc plus « propriétaire ».</li>
+<li>2020-2022 : Kubernetes abandonne le lien direct avec le moteur Docker (le « dockershim ») au profit de containerd. Les images Docker restent compatibles, puisqu'elles suivent le standard OCI.</li>
+<li>2021 : Docker Desktop devient payant pour les entreprises de plus de 250 salariés ou de plus de 10 M$ de chiffre d'affaires. Le moteur lui-même reste libre. L'alternative Podman (Red Hat) gagne du terrain.</li>
+</ul>
+<h3>3. Fonctionnement détaillé</h3>
+<h4>a) Conteneur ≠ machine virtuelle</h4>
+<p>Une VM émule une machine entière, avec son propre noyau (son propre Linux ou Windows). Elle est lourde (plusieurs Go) et démarre en quelques dizaines de secondes. Un conteneur partage le noyau de l'hôte. Il ne contient que l'application et ses dépendances (souvent quelques dizaines de Mo) et démarre en une fraction de seconde.</p>
+<p>Conséquence : un conteneur Linux a besoin d'un noyau Linux. Sur Mac et Windows, Docker Desktop fait tourner en cachette une petite VM Linux (WSL2 sous Windows).</p>
+<h4>b) Les briques du noyau</h4>
+<ul>
+<li>Namespaces : le conteneur ne voit que ses processus (son application est le PID 1), son réseau, son système de fichiers et son nom de machine.</li>
+<li>cgroups : on lui fixe des plafonds, par exemple « 512 Mo de RAM et 1 CPU maximum ».</li>
+<li>Capabilities, seccomp, AppArmor/SELinux : on retire au conteneur des droits dangereux.</li>
+</ul>
+<h4>c) Image, couches et registre</h4>
+<p>Une image est un modèle en lecture seule, faite de couches empilées : chaque instruction du Dockerfile ajoute une couche. Ces couches sont mises en cache et partagées entre images, ce qui rend les reconstructions rapides. Un conteneur est une image en cours d'exécution, plus une fine couche en écriture, qui disparaît quand on supprime le conteneur. Les volumes servent à conserver les données (base de données, wp-content/uploads) en dehors du conteneur. Une image se désigne par nom:tag, par exemple node:22-alpine, wordpress:6-php8.3-apache ou mariadb:11.</p>
+<h4>d) Les commandes de base (le lien avec ta leçon Linux est direct)</h4>
+<div class="code"><span class="lang" aria-hidden="true">bash</span><pre tabindex="0" role="region" aria-label="Exemple de code (bash)"><code class="language-bash">docker run --rm hello-world                 # premier test
+docker run -d -p 8080:80 --name web nginx   # un serveur web sur http://localhost:8080
+docker ps                                   # conteneurs actifs
+docker logs -f web                          # journaux en direct (précieux en support !)
+docker exec -it web sh                      # ouvrir un shell DANS le conteneur
+docker stop web &amp;&amp; docker rm web            # arrêter et supprimer
+docker images                               # images présentes</code></pre></div>
+<h3>4. Exemples concrets</h3>
+<p>Exemple 1 : emballer le petit serveur Node.js d'hier Dockerfile :</p>
+<div class="code"><span class="lang" aria-hidden="true">dockerfile</span><pre tabindex="0" role="region" aria-label="Exemple de code (dockerfile)"><code class="language-dockerfile">FROM node:22-alpine          # image de base légère avec Node 22 LTS
+WORKDIR /app
+COPY package*.json ./        # d'abord les dépendances (meilleur cache)
+RUN npm ci --omit=dev        # installe exactement ce que dit package-lock.json
+COPY . .
+USER node                    # ne pas tourner en root
+EXPOSE 3000
+CMD ["node", "serveur.mjs"]</code></pre></div>
+<div class="code"><span class="lang" aria-hidden="true">bash</span><pre tabindex="0" role="region" aria-label="Exemple de code (bash)"><code class="language-bash">docker build -t reperes-api:1.0 .
+docker run -d -p 3000:3000 reperes-api:1.0</code></pre></div>
+<p>Remarque l'ordre : on copie package.json avant le code. Tant que tes dépendances ne changent pas, Docker réutilise la couche npm ci en cache, et la reconstruction prend quelques secondes.</p>
+<p>Exemple 2 : un WordPress de test pour reperes-sf.fr, en une commande compose.yaml :</p>
+<div class="code"><span class="lang" aria-hidden="true">yaml</span><pre tabindex="0" role="region" aria-label="Exemple de code (yaml)"><code class="language-yaml">services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: wp
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: ${DB_PASSWORD}  # lu depuis un fichier .env, hors Git
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db_data:/var/lib/mysql
+  wordpress:
+    image: wordpress:6-php8.3-apache
+    depends_on: [db]
+    ports:
+      - "127.0.0.1:8080:80"  # accessible seulement depuis ta machine
+    environment:
+      WORDPRESS_DB_HOST: db  # le nom du service sert de nom DNS !
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_DB_NAME: wp
+    volumes:
+      - ./wp-content:/var/www/html/wp-content
+volumes:
+  db_data:</code></pre></div>
+<p>docker compose up -d démarre tout, docker compose down arrête tout. Tu peux ainsi tester une mise à jour d'extension ou de thème sur une copie de ton site, sans jamais toucher au site en ligne.</p>
+<p>Note que WORDPRESS_DB_HOST: db fonctionne parce que Compose crée un réseau privé avec son propre DNS interne (clin d'œil à notre toute première leçon).</p>
+<h3>5. Usages réels</h3>
+<ul>
+<li>Développement : toute l'équipe a exactement le même environnement, quelle que soit la machine.</li>
+<li>CI/CD : GitHub Actions lance les tests dans des conteneurs, puis construit l'image qui partira en production.</li>
+<li>Production : microservices orchestrés par Kubernetes (ou des offres managées comme Scaleway Kapsule ou OVHcloud Managed Kubernetes). Pour de petits projets, un simple VPS avec Docker Compose suffit.</li>
+<li>Santé : de nombreux éditeurs livrent désormais leurs logiciels, ou certaines briques (connecteurs FHIR, serveurs d'interopérabilité comme HAPI FHIR, outils d'analyse de données), sous forme d'images. Les hébergeurs HDS proposent des plateformes de conteneurs certifiées. Les entrepôts de données de santé utilisent aussi des conteneurs pour isoler les traitements.</li>
+</ul>
+<h3>6. Lien avec ton profil</h3>
+<ul>
+<li>Support N2 et déploiement : savoir lire docker ps, docker logs, docker compose ps et vérifier la version (le tag) d'une image, c'est ce qu'on attend d'un technicien qui doit qualifier un incident (« quel conteneur est tombé ? que disent ses logs ? quelle version tourne ? »). Pour reproduire un bug signalé par un utilisateur, on relance exactement la même image.</li>
+<li>Entretien d'embauche : être capable d'expliquer en 30 secondes « conteneur contre VM » et « image contre conteneur » est un vrai plus sur un poste santé numérique ou support applicatif.</li>
+<li>Tes sites : un environnement de test local pour reperes-sf.fr, reperes-parents.fr ou homeocratie.com, pour essayer sans risque une mise à jour de WordPress ou de PHP. Attention : sur un hébergement mutualisé, Docker n'est généralement pas disponible. Il faut un VPS (leçon cloud du 18/11).</li>
+<li>Sécurité et RGPD : une image peut embarquer des bibliothèques vulnérables. En milieu hospitalier, on les scanne (Trivy, Docker Scout) avant de les déployer.</li>
+</ul>
+<h3>7. Pièges et idées reçues</h3>
+<ul>
+<li>⚠️ « Un conteneur, c'est une petite VM. » Faux : il partage le noyau de l'hôte. L'isolation est donc plus faible qu'une VM. Une faille du noyau peut permettre de « s'évader » du conteneur.</li>
+<li>⚠️ Perte de données : si une base de données tourne sans volume, docker rm = tout est perdu. Et un volume n'est pas une sauvegarde : la règle 3-2-1 s'applique toujours (leçon du 21/11), par exemple avec mysqldump exécuté via docker exec.</li>
+<li>⚠️ Le tag :latest ne veut pas dire « stable », mais seulement « la dernière image poussée ». En production, on fixe une version précise (mariadb:11.4).</li>
+<li>⚠️ Secrets dans l'image : un mot de passe écrit dans le Dockerfile reste lisible dans les couches, même si on l'efface dans une couche suivante. Utilise des variables d'environnement, un .env exclu de Git, ou les secrets Docker.</li>
+<li>⚠️ Le pare-feu contourné : sur un serveur Linux, -p 8080:80 ouvre le port à tout Internet, même si ufw le bloque, parce que Docker écrit directement ses propres règles iptables. Pour un usage local, préfixe par 127.0.0.1: comme dans l'exemple.</li>
+<li>⚠️ Tourner en root dans le conteneur reste la valeur par défaut de beaucoup d'images. Ajoute USER ou utilise le mode rootless (natif dans Podman).</li>
+<li>⚠️ Images non officielles sur Docker Hub : des milliers contiennent des mineurs de cryptomonnaie. Privilégie les images « Docker Official Image » ou « Verified Publisher ». C'est la même logique de supply chain que pour npm hier.</li>
+</ul>
+<h3>8. Pour aller plus loin</h3>
+<ul>
+<li><a href="https://labs.play-with-docker.com/">Play with Docker</a> (labs.play-with-docker.com) : un terminal Docker gratuit dans le navigateur, sans rien installer. Lance-y les commandes de la partie 3.d.</li>
+<li><a href="https://docs.docker.com/get-started/">docs.docker.com → Get started</a> : le tutoriel officiel (construire, partager, Compose), très progressif.</li>
+<li>Exercice : installe <a href="https://docs.docker.com/desktop/">Docker Desktop</a> (usage personnel gratuit), lance le compose.yaml WordPress ci-dessus, puis essaie docker compose exec db mariadb -u wp -p wp pour retrouver tes requêtes SQL de la leçon du 6/11.</li>
+</ul>
+<h3>❓ Question de révision (Node.js, leçon d'hier)</h3>
+<p>Pourquoi dit-on que Node.js est non bloquant grâce à sa boucle d'événements ? Quel type de tâche peut quand même bloquer tous les utilisateurs ? Bonus : à quoi sert le fichier package-lock.json, et pourquoi faut-il le commiter ?</p>
+<p class="retour"><a href="#sommaire">↑ Retour au sommaire</a></p>
+</section>
+
+<!-- FICHE 2026-11-25-ia-sante-ai-act -->
+<section id="2026-11-25-ia-sante-ai-act" class="fiche" aria-labelledby="t-2026-11-25-ia-sante-ai-act">
+<header class="fiche-entete"><p class="date"><time datetime="2026-11-25">Mercredi 25 novembre 2026</time></p><h2 id="t-2026-11-25-ia-sante-ai-act">💾 Concept informatique du jour : l'IA en santé et l'AI Act européen</h2></header>
+<p>(Dernière leçon du programme de rattrapage. Le programme des 7 prochains jours est à la fin.)</p>
+<h3>1. Définition</h3>
+<p>L'intelligence artificielle (IA) désigne des systèmes qui produisent des prédictions, des recommandations, des contenus ou des décisions à partir de données, avec une part d'autonomie. Aujourd'hui, il s'agit surtout d'apprentissage automatique (machine learning) : on ne programme plus des règles à la main, on fait apprendre un modèle à partir d'exemples. L'AI Act (en français RIA, règlement sur l'intelligence artificielle) est le règlement (UE)</p>
+<p>2024/1689. C'est la première loi au monde qui encadre l'IA de façon horizontale, c'est-à-dire tous secteurs confondus, selon une approche par les risques : plus un système peut nuire à la santé, à la sécurité ou aux droits fondamentaux, plus les obligations sont lourdes. Comme c'est un règlement et non une directive, il s'applique directement dans tous les États membres, comme le RGPD (leçon du 5/11).</p>
+<h3>2. Origine et histoire</h3>
+<ul>
+<li>Années 1970 : MYCIN (Stanford), un système expert d'environ 600 règles « SI… ALORS… » qui proposait des antibiotiques pour les infections sanguines. Ses performances étaient comparables à celles de spécialistes, mais il n'a jamais été utilisé en clinique, faute d'intégration et de cadre de responsabilité. Ce problème existe encore aujourd'hui.</li>
+<li>2012 : un réseau de neurones (AlexNet) écrase la concurrence en reconnaissance d'images. C'est le début du deep learning, qui va transformer l'imagerie médicale.</li>
+<li>2011-</li>
+<li>2018 : IBM Watson for Oncology. Après sa victoire au jeu Jeopardy!, Watson est présenté comme le futur oncologue. Des documents internes révélés en 2018 montrent des recommandations parfois erronées ou dangereuses, et le projet est abandonné. C'est le grand contre-exemple du marketing de l'IA en santé. 2018 : la FDA américaine autorise IDx-DR, le premier système qui diagnostique de façon autonome (la rétinopathie diabétique sur des photos de fond d'œil), sans médecin pour interpréter. En France, la même année, le rapport Villani fait de la santé une priorité, et le Health Data Hub est créé en 2019.</li>
+<li>2022-2023 : arrivée de ChatGPT et des LLM (leçon du 7/11). L'IA générative entre dans les hôpitaux : rédaction de comptes rendus et « scribes ambiants » qui écoutent la consultation, comme la start-up française Nabla.</li>
+<li>Avril 2021 : la Commission propose l'AI Act. Il est adopté en 2024, publié au Journal officiel le 12 juillet 2024 et entre en vigueur le 1er août 2024, avec une application progressive.</li>
+<li>19 novembre 2025 : la Commission propose un « Omnibus numérique » pour simplifier les règles. Le volet IA devient le règlement (UE) 2026/1744 du 8 juillet 2026, en vigueur depuis le 27 juillet 2026. Il reporte les obligations sur l'IA à haut risque (détails en 3.c).</li>
+</ul>
+<h3>3. Fonctionnement détaillé</h3>
+<h4>a) Comment une IA médicale « apprend » (apprentissage supervisé)</h4>
+<p>On rassemble des données étiquetées, par exemple 100 000 mammographies avec le diagnostic final confirmé (cancer ou non). On sépare ces données en un jeu d'entraînement, un jeu de validation et un jeu de test que le modèle ne voit jamais pendant l'apprentissage. Le modèle ajuste des millions de paramètres pour réduire ses erreurs sur le jeu d'entraînement. On mesure ses performances sur le jeu de test avec des indicateurs que tu connais déjà en clinique :</p>
+<ul>
+<li>Sensibilité = VP / (VP + FN) : la part des malades que l'IA détecte.</li>
+<li>Spécificité = VN / (VN + FP) : la part des non-malades qu'elle classe bien.</li>
+<li>VPP (valeur prédictive positive) : quand l'IA dit « malade », à quelle fréquence a-t-elle raison ? Cette valeur dépend de la prévalence.</li>
+<li>AUC (aire sous la courbe ROC) : 0,5 = pur hasard, 1 = parfait.</li>
+</ul>
+<p>Validation externe : on teste le modèle dans un autre hôpital, avec d'autres machines et une autre population. C'est souvent là que les performances s'effondrent.</p>
+<h4>b) Les 4 niveaux de risque de l'AI Act</h4>
+<div class="table" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">Niveau</th><th scope="col">Exemples</th><th scope="col">Conséquence</th></tr></thead><tbody><tr><th scope="row">🚫 Inacceptable (art. 5)</th><td>notation sociale, manipulation exploitant la vulnérabilité, reconnaissance des émotions au travail ou à l'école ; depuis l'Omnibus, les applis de « nudification »</td><td>Interdit depuis le 2 février 2025</td></tr><tr><th scope="row">🔴 Haut risque (art. 6, annexes I et III)</th><td>dispositifs médicaux intégrant de l'IA, triage des patients aux urgences et des appels d'urgence, accès aux prestations sociales, recrutement</td><td>Gestion des risques, qualité des données, documentation technique, journalisation, contrôle humain, marquage CE, enregistrement dans une base de l'UE</td></tr><tr><th scope="row">🟡 Risque limité / transparence (art. 50)</th><td>chatbots, contenus générés (deepfakes)</td><td>Informer la personne qu'elle parle à une IA et marquer les contenus générés</td></tr><tr><th scope="row">🟢 Minimal</th><td>filtres anti-spam, correcteur orthographique</td><td>Aucune obligation spécifique</td></tr></tbody></table></div>
+<p>À part : les modèles d'IA à usage général (GPAI, comme les grands LLM) ont des obligations propres depuis le 2 août 2025 (documentation, respect du droit d'auteur, et évaluation des risques systémiques pour les plus puissants).</p>
+<h4>c) Le calendrier actuel (après l'Omnibus)</h4>
+<ul>
+<li>1er août 2024 : entrée en vigueur.</li>
+<li>2 février 2025 : interdictions + obligation de maîtrise de l'IA (« AI literacy », art. 4). L'Omnibus a ensuite allégé cette exigence pour les entreprises et a confié un rôle plus important à la Commission et aux États.</li>
+<li>2 août 2025 : modèles GPAI, gouvernance, sanctions.</li>
+<li>2 décembre 2027 : systèmes à haut risque de l'annexe III (dont le triage aux urgences). Date initiale : 2 août 2026.</li>
+<li>2 août 2028 : IA à haut risque intégrée dans des produits réglementés de l'annexe I, donc les dispositifs médicaux. Date initiale : 2 août 2027.</li>
+</ul>
+<p>Sanctions : jusqu'à 35 M€ ou 7 % du chiffre d'affaires mondial pour une pratique interdite, et jusqu'à 15 M€ ou 3 % pour les autres manquements.</p>
+<h4>d) La double réglementation des dispositifs médicaux</h4>
+<p>Un logiciel d'IA à finalité médicale (diagnostic, prédiction, aide à la décision thérapeutique) est d'abord un dispositif médical au sens du règlement MDR (UE) 2017/745. S'il est en classe IIa ou supérieure, il doit passer par un organisme notifié et devient automatiquement « haut risque » au sens de l'AI Act. L'idée est d'avoir un seul marquage CE qui couvre les deux textes.</p>
+<h4>e) Les acteurs</h4>
+<p>Le fournisseur (l'éditeur qui développe et met sur le marché) porte l'essentiel des obligations. Le déployeur (l'hôpital ou le cabinet qui l'utilise) doit l'utiliser conformément à la notice, assurer un contrôle humain par des personnes formées, conserver les journaux, surveiller le fonctionnement et signaler les incidents graves. Le RGPD continue de s'appliquer en parallèle, avec l'hébergement HDS (leçon du 5/11). L'Omnibus autorise toutefois le traitement de données sensibles pour détecter et corriger les biais.</p>
+<h3>4. Exemple concret</h3>
+<p>Le scénario : ta maternité veut déployer une IA d'analyse du rythme cardiaque fœtal (RCF) qui alerte en cas d'anomalie. C'est un dispositif médical (aide au diagnostic), donc de classe IIa au minimum, donc haut risque au titre de l'annexe I.</p>
+<p>Avant d'acheter, l'établissement vérifie le marquage CE, la notice (population étudiée, limites, par exemple « non validé avant 34 SA »), les études de validation externe et les performances publiées. L'essai britannique INFANT (The Lancet, 2017), qui portait sur l'aide informatisée à l'interprétation du RCF chez environ 46 000 femmes, n'a pas amélioré les résultats néonatals. Un bon algorithme ne garantit donc pas un bénéfice clinique.</p>
+<p>Petit calcul en Python (les données ci-dessous sont fictives, à titre d'exemple) :</p>
+<div class="code"><span class="lang" aria-hidden="true">python</span><pre tabindex="0" role="region" aria-label="Exemple de code (python)"><code class="language-python"># Matrice de confusion FICTIVE d'une IA de détection d'anomalie du RCF
+VP, FN = 45, 5     # 50 vrais cas : 45 détectés, 5 manqués
+FP, VN = 95, 855   # 950 non-cas : 95 fausses alertes
+sensibilite = VP / (VP + FN)   # 0.90
+specificite = VN / (VN + FP)   # 0.90
+vpp = VP / (VP + FP)           # 0.32 !
+print(f"Sensibilité {sensibilite:.0%}, spécificité {specificite:.0%}, VPP {vpp:.0%}")</code></pre></div>
+<p>Avec 90 % de sensibilité et 90 % de spécificité, mais une prévalence de 5 %, 2 alertes sur 3 sont fausses. C'est le mécanisme de la fatigue d'alerte : l'équipe finit par ignorer les alarmes.</p>
+<h3>5. Usages réels aujourd'hui</h3>
+<ul>
+<li>Imagerie : mammographie (l'essai suédois MASAI, Lancet Oncology 2023, a montré environ 44 % de lectures en moins pour les radiologues, sans perte de détection), détection de fractures et de nodules pulmonaires.</li>
+<li>Documentation : scribes ambiants, résumés de dossiers, brouillons de courriers de sortie.</li>
+<li>DIM/PMSI : outils d'aide au codage qui proposent des codes CIM-10 et CCAM à partir des comptes rendus. Le TIM valide, il ne disparaît pas.</li>
+<li>Prédiction : risque de sepsis, de réhospitalisation, de dégradation clinique.</li>
+<li>Logistique : planification des blocs, prévision des flux aux urgences.</li>
+<li>Recherche : AlphaFold (structure des protéines, prix Nobel de chimie 2024).</li>
+</ul>
+<h3>6. Le lien avec ton profil</h3>
+<p>Référente DPI et support N2 : les éditeurs de DPI intègrent des modules d'IA (synthèse de dossier, saisie vocale). Le déployeur doit garantir que les utilisateurs sont formés, et c'est précisément ton métier. En N2, un résultat aberrant de l'IA est un incident à tracer et à remonter à l'éditeur (vigilance). Ce n'est pas un simple ticket « bug ».</p>
+<p>Recommandations françaises à connaître :</p>
+<ul>
+<li>Le guide HAS « Premières clefs d'usage de l'IA générative en santé » (octobre 2025, mis à jour en avril 2026) propose la méthode A.V.E.C. : Apprendre, Vérifier, Estimer, Communiquer. Il insiste aussi sur la règle de ne jamais coller de données patients dans un outil grand public.</li>
+<li>Le guide HAS-CNIL sur le bon usage des systèmes d'IA en contexte de soins (11 fiches, de l'achat à la désinstallation) : sa version finale a été présentée début novembre 2026 et est annoncée pour fin novembre. C'est une excellente référence à citer en entretien.</li>
+</ul>
+<p>Tes sites : un chatbot sur reperes-parents.fr relèverait au minimum de l'obligation de transparence (article 50 : dire clairement que c'est une IA). S'il donnait des conseils médicaux personnalisés, il glisserait vers le dispositif médical. Mieux vaut rester sur de l'information générale, avec renvoi vers une sage-femme ou le 15.</p>
+<p>En entretien, la phrase « Je connais la double exigence MDR + AI Act, le rôle du déployeur et le contrôle humain » te distingue nettement.</p>
+<h3>7. Pièges et idées reçues</h3>
+<ul>
+<li>⚠️ « Précision de 95 % » ne veut rien dire sans la prévalence, la sensibilité, la spécificité et une validation externe. Exemple : le modèle de sepsis d'Epic, utilisé dans des centaines d'hôpitaux américains, a obtenu en validation externe (JAMA Internal Medicine, 2021) une AUC d'environ 0,63 seulement, et il manquait environ deux tiers des sepsis.</li>
+<li>⚠️ Biais : un modèle entraîné sur des peaux claires détecte moins bien les lésions sur peau foncée. Un modèle entraîné dans un CHU fonctionne moins bien dans une petite maternité.</li>
+<li>⚠️ Dérive (data drift) : un changement d'échographe, de protocole ou de population, et les performances baissent sans prévenir. D'où la surveillance après mise en service.</li>
+<li>⚠️ Biais d'automatisation : l'humain finit par valider sans regarder. Le « contrôle humain » exigé par la loi doit être réel.</li>
+<li>⚠️ « L'AI Act interdit l'IA en santé » : faux. Il encadre son usage, et la majorité des usages (administratif, logistique) relèvent du risque minimal.</li>
+<li>⚠️ « Le haut risque, c'est pour 2026 » : c'était le calendrier initial. Depuis l'Omnibus, c'est décembre 2027 (annexe III) et août 2028 (dispositifs médicaux).</li>
+<li>⚠️ Un LLM grand public n'est pas un dispositif médical : l'utiliser pour un diagnostic sort de sa finalité, et la responsabilité retombe sur le professionnel.</li>
+</ul>
+<h3>8. Pour aller plus loin</h3>
+<ul>
+<li><a href="https://www.has-sante.fr/jcms/p_3606778/fr/premieres-clefs-pour-un-bon-usage-de-l-intelligence-artificielle-generative-en-sante">has-sante.fr</a> : chercher « Premières clefs d'usage de l'IA générative en santé » (guide court et très concret), puis le guide HAS-CNIL dès sa publication finale.</li>
+<li><a href="https://artificialintelligenceact.eu/">artificialintelligenceact.eu</a> : le texte article par article, avec un « AI Act Compliance Checker » pour classer un système en quelques questions. Essaie-le avec un chatbot pour reperes-parents.fr.</li>
+<li>Formation gratuite : « <a href="https://openclassrooms.com/fr/courses/6417031-objectif-ia-initiez-vous-a-l-intelligence-artificielle">Objectif IA</a> » (OpenClassrooms et Institut Montaigne), ou le MOOC de l'ANS ou de l'université sur l'IA en santé. C'est une bonne ligne à ajouter au CV, au titre de la maîtrise de l'IA.</li>
+</ul>
+<h3>❓ Question de révision (Docker, leçon d'hier)</h3>
+<p>Quelle est la différence entre une image et un conteneur ? Pourquoi un conteneur n'est-il pas une machine virtuelle ? Bonus : si tu supprimes le conteneur MariaDB de ton compose.yaml WordPress, que deviennent tes données, et quel mécanisme les protège ?</p>
+<h3>📅 Programme des 7 prochains jours</h3>
+<ul>
+<li>Jeudi 26/11 : les réseaux, TCP/IP, adresses IP, ports et VPN</li>
+<li>Vendredi 27/11 : Active Directory, LDAP et SSO (le quotidien du support N2 hospitalier)</li>
+<li>Samedi 28/11 : le PMSI vu par l'informaticien : CIM-10, CCAM, GHM, groupage et fichiers RSS/RSA</li>
+<li>Dimanche 29/11 : les expressions régulières (regex)</li>
+<li>Lundi 30/11 : HL7 v2, les messages ADT et les moteurs d'interopérabilité (EAI)</li>
+<li>Mardi 1/12 : la virtualisation et le VDI (Citrix, postes virtuels à l'hôpital)</li>
+<li>Mercredi 2/12 : la cybersécurité hospitalière : EDR, SOC, CERT Santé et déclaration d'incidents, puis l'annonce du programme suivant</li>
+</ul>
+<p class="retour"><a href="#sommaire">↑ Retour au sommaire</a></p>
+</section>
+
+<!-- FICHE 2026-11-26-reseaux-tcpip -->
+<section id="2026-11-26-reseaux-tcpip" class="fiche" aria-labelledby="t-2026-11-26-reseaux-tcpip">
+<header class="fiche-entete"><p class="date"><time datetime="2026-11-26">Jeudi 26 novembre 2026</time></p><h2 id="t-2026-11-26-reseaux-tcpip">💾 Concept informatique du jour : les réseaux, TCP/IP, adresses IP, ports et VPN</h2></header>
+<p>(1er jour du nouveau programme. Demain : Active Directory, LDAP et SSO.)</p>
+<h3>1. Définition</h3>
+<p>Un réseau est un ensemble de machines qui échangent des données. TCP/IP est la famille de protocoles, c'est-à-dire de règles communes, qui fait fonctionner Internet et presque tous les réseaux d'entreprise et d'hôpital. Quatre notions suffisent pour comprendre l'essentiel :</p>
+<ul>
+<li>l'adresse IP : quelle machine (comme l'adresse d'un bâtiment) ;</li>
+<li>le port : quel service sur cette machine (comme le numéro de l'appartement) ;</li>
+<li>TCP ou UDP : comment on transporte les données (en recommandé ou en carte postale) ;</li>
+<li>le VPN : un tunnel chiffré qui fait comme si ton ordinateur était branché dans le réseau de l'hôpital, alors qu'il est chez toi.</li>
+</ul>
+<h3>2. Origine et histoire</h3>
+<ul>
+<li>1969 : l'ARPANET, réseau de recherche américain, relie ses quatre premiers nœuds (UCLA, Stanford, UCSB, Utah). Le tout premier message, « LO », devait être « LOGIN », mais le système a planté au bout de deux lettres.</li>
+<li>1974 : Vint Cerf et Bob Kahn publient l'article fondateur de TCP. On les appelle les « pères d'Internet ».</li>
+<li>1er janvier 1983 : c'est le flag day. Tout l'ARPANET bascule en même temps sur TCP/IP. C'est la naissance technique d'Internet.</li>
+</ul>
+<p>Côté français, le réseau Cyclades de Louis Pouzin (1971-1973) a inventé le datagramme, un paquet autonome qui trouve seul son chemin. Cette idée a directement inspiré IP.</p>
+<p>IPv4 donne environ 4,3 milliards d'adresses (2³²). L'organisme mondial IANA a distribué ses derniers blocs en février 2011, et le registre européen RIPE NCC a épuisé son stock en novembre 2019. D'où IPv6 (2¹²⁸ adresses), standardisé en 1998 (RFC 2460) et mis à jour en 2017 (RFC 8200).</p>
+<p>Les VPN se développent dans les années 1990 (IPsec), puis viennent OpenVPN (2001) et WireGuard (Jason Donenfeld, intégré au noyau Linux 5.6 en 2020), beaucoup plus simple et rapide.</p>
+<h3>3. Fonctionnement détaillé</h3>
+<h4>a) Les couches.</h4>
+<p>Le modèle TCP/IP en compte 4. Le modèle théorique OSI en compte 7, et on le cite souvent en entretien :</p>
+<div class="table" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">Couche TCP/IP</th><th scope="col">Rôle</th><th scope="col">Exemples</th><th scope="col">Équivalent OSI</th></tr></thead><tbody><tr><th scope="row">Application</th><td>ce que veut l'utilisateur</td><td>HTTP(S), DNS, SSH, SMTP, HL7</td><td>5-6-7</td></tr><tr><th scope="row">Transport</th><td>de port à port, fiabilité</td><td>TCP, UDP</td><td>4</td></tr><tr><th scope="row">Internet</th><td>de machine à machine, routage</td><td>IP, ICMP (ping)</td><td>3</td></tr><tr><th scope="row">Accès réseau</th><td>le câble, le Wi-Fi</td><td>Ethernet, Wi-Fi, adresses MAC</td><td>1-2</td></tr></tbody></table></div>
+<p>Chaque couche encapsule la précédente, comme des poupées russes. Ta requête HTTP est glissée dans un segment TCP, lui-même glissé dans un paquet IP, lui-même glissé dans une trame Ethernet ou Wi-Fi.</p>
+<h4>b) Les adresses IP.</h4>
+<ul>
+<li>IPv4 : 4 nombres de 0 à 255, par exemple 192.168.1.23.</li>
+<li>Masque / CIDR : 192.168.1.0/24 signifie que les 24 premiers bits désignent le réseau et les 8 derniers la machine. Cela fait 256 adresses, dont 254 utilisables (.0 désigne le réseau et .255 sert au broadcast).</li>
+<li>Adresses privées (RFC 1918), qui ne circulent jamais sur Internet : 10.0.0.0/8, 172.16.0.0/12 et 192.168.0.0/16. Ta box et le réseau interne d'un hôpital utilisent ces adresses.</li>
+<li>NAT : ta box partage une seule IP publique entre tous tes appareils, en réécrivant les adresses à la volée. C'est ce qui a permis à IPv4 de survivre.</li>
+<li>DHCP : le service qui attribue automatiquement une IP à chaque appareil qui se connecte.</li>
+<li>Passerelle (gateway) : la porte de sortie du réseau local, en général la box ou un routeur.</li>
+<li>DNS (leçon du 2/11) : il traduit reperes-sf.fr en adresse IP.</li>
+<li>IPv6 : par exemple 2001:db8::1, en hexadécimal. Il y a tellement d'adresses qu'on n'a plus besoin du NAT.</li>
+</ul>
+<h4>c) Les ports et le transport.</h4>
+<p>Un port est un nombre de 0 à 65535. Quelques ports à connaître par cœur :</p>
+<div class="table" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">Port</th><th scope="col">Service</th></tr></thead><tbody><tr><th scope="row">22</th><td>SSH (ta leçon Linux)</td></tr><tr><th scope="row">25 / 587</th><td>SMTP, l'envoi de mail</td></tr><tr><th scope="row">53</th><td>DNS</td></tr><tr><th scope="row">80 / 443</th><td>HTTP / HTTPS</td></tr><tr><th scope="row">3306</th><td>MySQL/MariaDB (la base de WordPress)</td></tr><tr><th scope="row">3389</th><td>RDP, le bureau à distance Windows</td></tr><tr><th scope="row">104 ou 11112</th><td>DICOM, l'imagerie médicale</td></tr><tr><th scope="row">2575</th><td>HL7 v2 en MLLP (on en reparle le 30/11)</td></tr></tbody></table></div>
+<p>(on en reparle le 30/11)</p>
+<p>TCP, c'est le recommandé avec accusé de réception. La connexion s'ouvre par une poignée de main en 3 temps (SYN, SYN-ACK, ACK). Chaque paquet perdu est renvoyé et l'ordre est garanti. On s'en sert pour le web, le mail, SSH et HL7.</p>
+<p>UDP, c'est la carte postale. Pas de connexion, pas de garantie, mais c'est très rapide. On s'en sert pour le DNS, la visio, la VoIP et WireGuard.</p>
+<p>Le couple IP + port + protocole désigne exactement un service. Un pare-feu filtre justement sur ces trois critères.</p>
+<h4>d) Le VPN.</h4>
+<p>Ton PC établit avec un serveur VPN de l'établissement un tunnel chiffré, avec IPsec, OpenVPN, WireGuard ou un VPN SSL comme Fortinet ou GlobalProtect. Il reçoit alors une IP interne (par exemple 10.20.x.x) et peut joindre le DPI ou les serveurs comme s'il était sur place. Avec le split tunneling, seul le trafic destiné à l'hôpital passe dans le tunnel, et le reste (YouTube…) sort directement par ta box.</p>
+<h3>4. Exemple concret (dans ton terminal Ubuntu)</h3>
+<div class="code"><span class="lang" aria-hidden="true">bash</span><pre tabindex="0" role="region" aria-label="Exemple de code (bash)"><code class="language-bash">ip a                              # mes interfaces et mes adresses IP (cherche "inet")
+ip route                          # ma passerelle ("default via ...")
+curl -4 ifconfig.me               # mon IP PUBLIQUE, celle que voit Internet (≠ IP privée !)
+dig +short reperes-sf.fr          # DNS : nom -&gt; IP du serveur
+ping -c 4 reperes-sf.fr           # la machine répond-elle ? (ICMP)
+traceroute reperes-sf.fr          # les routeurs traversés (sudo apt install traceroute)
+ss -tlnp                          # quels ports MON PC écoute (TCP, en écoute, numérique, programme)
+curl -sv https://disette.fr -o /dev/null 2&gt;&amp;1 | grep -E "Connected|SSL|HTTP/"</code></pre></div>
+<p>Ce dernier curl montre en direct la connexion TCP vers l'IP et le port 443, la négociation TLS, puis la réponse HTTP. Ce sont les trois couches d'un coup.</p>
+<p>Et en Node.js (comme hier !), un mini « scanner » qui teste si un port répond :</p>
+<div class="code"><span class="lang" aria-hidden="true">javascript</span><pre tabindex="0" role="region" aria-label="Exemple de code (javascript)"><code class="language-javascript">// ports.mjs : node ports.mjs
+import net from "node:net";
+const test = (host, port) =&gt; new Promise(res =&gt; {
+  const s = net.connect({ host, port, timeout: 3000 });
+  s.on("connect", () =&gt; { s.destroy(); res(`${host}:${port} OUVERT`); });
+  s.on("timeout", () =&gt; { s.destroy(); res(`${host}:${port} pas de réponse`); });
+  s.on("error", e =&gt; res(`${host}:${port} ${e.code}`));
+});
+const r = await Promise.all([80, 443, 22, 3306].map(p =&gt; test("reperes-sf.fr", p)));
+console.log(r.join("\n"));</code></pre></div>
+<p>Normalement, 80 et 443 sont ouverts. Si 3306 (MySQL) était ouvert au public, ce serait une faille à signaler à l'hébergeur.</p>
+<p>⚠️ Ne teste ainsi que tes propres serveurs : scanner des machines qui ne t'appartiennent pas peut être considéré comme une intrusion.</p>
+<p>Le lien avec ton EADDRINUSE d'hier : ce message signifiait qu'un autre programme écoutait déjà sur ce port. ss -tlnp | grep 3000 t'aurait dit lequel.</p>
+<h3>5. Usages réels</h3>
+<ul>
+<li>Support N1/N2 hospitalier : « le DPI ne se lance pas ». On procède couche par couche. Le poste a-t-il une IP (ipconfig sous Windows) ? La passerelle répond-elle ? Le nom du serveur se résout-il (nslookup) ? Le port de l'application est-il joignable (Test-NetConnection serveur -Port 443 en PowerShell) ? Cette méthode règle une grande partie des tickets « réseau ».</li>
+<li>Hôpital : réseaux segmentés en VLAN (bureautique, biomédical, imagerie, invités) pour qu'un poste infecté n'atteigne pas les pousse-seringues ou le PACS. C'est un des axes du programme CaRE.</li>
+<li>Télétravail et astreinte : le VPN, avec double authentification (leçon du 13/11), pour accéder au DPI depuis chez soi.</li>
+<li>Tes sites : ton hébergeur ouvre 80, 443 et 22 (SSH), et laisse la base MySQL accessible uniquement en local.</li>
+</ul>
+<h3>6. Lien avec ton profil</h3>
+<p>Les offres de technicien santé numérique et de support N2 demandent presque toutes des « notions réseau TCP/IP ». En entretien, savoir dire « je diagnostique couche par couche : IP, DNS, port, application » fait la différence. Et ton expérience de Référente DPI te donne le point de vue utilisateur : tu sais traduire « ça rame » en « latence vers le serveur applicatif ».</p>
+<h3>7. Pièges et idées reçues</h3>
+<ul>
+<li>« Le ping ne répond pas, donc le serveur est en panne » : faux. Beaucoup de pare-feux bloquent ICMP. Teste plutôt le port (curl, Test-NetConnection).</li>
+<li>127.0.0.1 (localhost) ne désigne que ta propre machine. Un serveur Node qui écoute sur 127.0.0.1 est invisible depuis le réseau. Avec 0.0.0.0, il écoute sur toutes les interfaces : c'est pratique, mais exposé.</li>
+<li>IP privée et IP publique : 192.168.1.23 ne t'identifie pas sur Internet, c'est l'IP publique de ta box qui le fait.</li>
+<li>« Un VPN me rend anonyme » : non. Il déplace la confiance vers le fournisseur du VPN, et il ne protège ni d'un site malveillant ni du hameçonnage.</li>
+<li>« Une IP, c'est un site » : avec un hébergement mutualisé, des centaines de sites partagent la même IP. C'est l'en-tête HTTP Host et le SNI de TLS qui les distinguent.</li>
+<li>Port ouvert ne veut pas dire faille : c'est le service derrière le port qui doit être à jour et bien configuré.</li>
+</ul>
+<h3>8. Pour aller plus loin</h3>
+<ul>
+<li>Le MOOC de l'ANSSI, <a href="https://secnumacademie.gouv.fr/">SecNumacadémie</a> (gratuit), et le cours « <a href="https://openclassrooms.com/fr/courses/6944606-concevez-votre-reseau-tcp-ip">Concevez votre réseau TCP/IP</a> » sur OpenClassrooms.</li>
+<li>Installer <a href="https://www.wireshark.org/">Wireshark</a> (sudo apt install wireshark), puis observer un curl http://neverssl.com. Tu verras le SYN, le SYN-ACK, l'ACK et la requête HTTP en clair.</li>
+<li>S'entraîner au calcul de sous-réseaux sur <a href="https://subnettingpractice.com/">subnettingpractice.com</a>, ou passer à terme la certification CompTIA Network+, appréciée en support IT, notamment au Luxembourg.</li>
+</ul>
+<h3>❓ Question de révision (IA en santé et AI Act, leçon d'hier)</h3>
+<p>Une IA qui aide à trier les patients aux urgences : dans quel niveau de risque de l'AI Act tombe-t-elle, et l'hôpital qui l'utilise est-il « fournisseur » ou « déployeur » ? Bonus : pourquoi un algorithme très sensible mais peu spécifique peut-il épuiser une équipe soignante ? (Pense à l'outil sepsis d'Epic.)</p>
+<p class="retour"><a href="#sommaire">↑ Retour au sommaire</a></p>
+</section>
+
+<!-- FICHE 2026-11-27-ad-ldap-sso -->
+<section id="2026-11-27-ad-ldap-sso" class="fiche" aria-labelledby="t-2026-11-27-ad-ldap-sso">
+<header class="fiche-entete"><p class="date"><time datetime="2026-11-27">Vendredi 27 novembre 2026</time></p><h2 id="t-2026-11-27-ad-ldap-sso">💾 Concept informatique du jour : Active Directory, LDAP et SSO</h2></header>
+<p>(2e jour du programme. Demain : le PMSI vu côté informatique.)</p>
+<h3>1. Définition</h3>
+<p>Dans un hôpital, il y a des milliers de personnes, de postes, d'imprimantes et d'applications. Il faut un endroit unique qui dit qui est qui, et qui a le droit de faire quoi. C'est l'annuaire.</p>
+<ul>
+<li>LDAP (Lightweight Directory Access Protocol) est le protocole qui permet d'interroger et de modifier un annuaire. C'est une langue commune, comme SQL pour les bases de données.</li>
+<li>Active Directory (AD) est l'annuaire de Microsoft, présent dans la quasi-totalité des hôpitaux et des entreprises. Il parle LDAP. Il authentifie aussi les utilisateurs avec Kerberos et pilote les postes Windows avec les GPO (stratégies de groupe).</li>
+<li>Le SSO (Single Sign-On, authentification unique) permet de s'identifier une seule fois pour accéder ensuite à plusieurs applications sans retaper son mot de passe.</li>
+</ul>
+<p>Pour faire simple : l'annuaire est le registre du personnel. LDAP est la façon de le consulter. AD est le registre de Microsoft, avec son service de badges (Kerberos). Le SSO, c'est le badge qui ouvre toutes les portes autorisées.</p>
+<h3>2. Origine et histoire</h3>
+<ul>
+<li>1988 : l'UIT (Union internationale des télécommunications) publie la norme X.500, un annuaire mondial très complet mais lourd, qui repose sur toute la pile réseau OSI.</li>
+<li>1993 : Tim Howes (université du Michigan), Steve Kille et Wengyik Yeong publient LDAP (RFC 1487), une version « allégée » d'accès à X.500 qui fonctionne directement sur TCP/IP. La version LDAPv3 arrive en 1997, puis est consolidée en 2006 (RFC 4510 et suivantes).</li>
+<li>Kerberos naît au MIT dans le cadre du projet Athena, dans les années 1980. Son nom vient du chien à trois têtes qui garde les Enfers (Cerbère) : le client, le serveur et le tiers de confiance. La version 5 est publiée en 1993 (RFC 1510).</li>
+<li>2000 : Microsoft lance Active Directory avec Windows 2000 Server. AD réunit LDAP, Kerberos et DNS en un seul produit et s'impose partout.</li>
+<li>Avec le cloud apparaît Azure Active Directory, renommé Microsoft Entra ID en 2023. Il sert à se connecter à Microsoft 365 et aux applications SaaS.</li>
+<li>Les protocoles de SSO web suivent : SAML 2.0 (2005), OAuth 2.0 (2012, RFC 6749) puis <a href="https://openid.net/connect/">OpenID Connect</a> (2014). <a href="https://esante.gouv.fr/produits-services/pro-sante-connect">Pro Santé Connect</a>, que tu as vu le 12/11, repose justement sur OpenID Connect.</li>
+</ul>
+<h3>3. Fonctionnement détaillé</h3>
+<h4>a) L'arbre LDAP</h4>
+<p>Un annuaire est un arbre. Chaque objet (une personne, un groupe, un ordinateur) a un « chemin » unique appelé DN (Distinguished Name) :</p>
+<div class="code"><span class="lang" aria-hidden="true">texte</span><pre tabindex="0" role="region" aria-label="Exemple de code (texte)"><code class="language-plaintext">CN=Barbara De Maestri,OU=Sages-femmes,OU=Maternite,DC=chu-exemple,DC=local</code></pre></div>
+<ul>
+<li>DC (Domain Component) : les morceaux du nom de domaine (chu-exemple.local).</li>
+<li>OU (Organizational Unit) : des dossiers, par exemple les services ou les sites.</li>
+<li>CN (Common Name) : l'objet lui-même.</li>
+</ul>
+<p>Chaque objet porte des attributs : sAMAccountName (l'identifiant de connexion, par exemple bdemaestri), mail, memberOf (ses groupes), userAccountControl (compte actif ou désactivé), etc.</p>
+<h4>b) Les ports à connaître (lien avec la leçon d'hier)</h4>
+<ul>
+<li>389 : LDAP (en clair, ou chiffré via StartTLS)</li>
+<li>636 : LDAPS (LDAP sur TLS)</li>
+<li>88 : Kerberos</li>
+<li>3268 : catalogue global d'AD (recherche dans toute la forêt)</li>
+<li>53 : DNS. Sans DNS, pas d'AD : les postes trouvent les contrôleurs de domaine grâce à des enregistrements DNS spéciaux (SRV).</li>
+</ul>
+<h4>c) Une ouverture de session Windows dans un domaine (Kerberos simplifié)</h4>
+<ul>
+<li>1. Tu tapes ton identifiant et ton mot de passe sur un poste du service.</li>
+<li>2. Le poste demande un TGT (Ticket Granting Ticket, un « ticket pour obtenir des tickets ») au contrôleur de domaine, le serveur qui héberge AD. Le mot de passe ne circule jamais : il sert de clé pour prouver ton identité.</li>
+<li>3. Quand tu ouvres le DPI ou un partage réseau, le poste présente ce TGT et reçoit un ticket de service propre à cette application.</li>
+<li>4. L'application vérifie le ticket : tu entres sans retaper ton mot de passe. C'est déjà du SSO, à l'échelle du réseau interne.</li>
+</ul>
+<p>Les tickets durent par défaut 10 heures. C'est pour cela qu'un changement de groupe n'est parfois pris en compte qu'après une déconnexion et une reconnexion.</p>
+<h4>d) Groupes et GPO</h4>
+<p>On ne donne pas des droits personne par personne, mais à des groupes : par exemple GG_DPI_SagesFemmes → accès au module obstétrical. C'est le principe RBAC (contrôle d'accès basé sur les rôles). Les GPO appliquent automatiquement des réglages aux postes et aux utilisateurs : fond d'écran, verrouillage de session au bout de N minutes, lecteurs réseau, imprimantes, politique de mots de passe.</p>
+<h4>e) Le SSO web : SAML et OpenID Connect</h4>
+<p>Pour les applications web et cloud, Kerberos ne suffit plus. On utilise un fournisseur d'identité (IdP : Entra ID, Keycloak, Okta, ou Pro Santé Connect pour la santé) :</p>
+<ul>
+<li>1. Tu ouvres l'application ; elle te redirige vers l'IdP.</li>
+<li>2. Tu t'authentifies une seule fois auprès de l'IdP (avec mot de passe + 2FA, ou e-CPS).</li>
+<li>3. L'IdP renvoie une assertion SAML (XML signé) ou un jeton OIDC (JSON signé, appelé JWT).</li>
+<li>4. L'application fait confiance à la signature et t'ouvre la session.</li>
+</ul>
+<p>Les boutons « Se connecter avec Google » que tu vois partout, c'est de l'OpenID Connect.</p>
+<h4>f) L'e-SSO hospitalier</h4>
+<p>Beaucoup de vieux logiciels médicaux ne savent faire ni Kerberos ni SAML. Les hôpitaux utilisent alors un e-SSO (Enterprise SSO) : un agent installé sur le poste remplit automatiquement les fenêtres de connexion à ta place, souvent après que tu as inséré ta carte CPS ou passé un badge. On y associe souvent le changement rapide d'utilisateur sur les postes partagés (« tap and go »).</p>
+<h3>4. Exemple concret</h3>
+<p>Interroger un annuaire depuis Linux (paquet ldap-utils) :</p>
+<div class="code"><span class="lang" aria-hidden="true">bash</span><pre tabindex="0" role="region" aria-label="Exemple de code (bash)"><code class="language-bash">ldapsearch -H ldaps://dc01.chu-exemple.local \
+  -D "bdemaestri@chu-exemple.local" -W \
+  -b "OU=Maternite,DC=chu-exemple,DC=local" \
+  "(&amp;(objectClass=user)(memberOf=CN=GG_DPI_SagesFemmes,OU=Groupes,DC=chu-exemple,DC=local))" \
+  sAMAccountName mail</code></pre></div>
+<p>Traduction : « Connecte-toi en LDAPS au contrôleur de domaine dc01, demande-moi mon mot de passe (-W), cherche dans l'OU Maternité tous les utilisateurs membres du groupe DPI Sages-femmes, et affiche leur identifiant et leur e-mail. » Le filtre utilise une notation préfixée : (&amp;(A)(B)) veut dire « A ET B ».</p>
+<p>La même chose en Python avec la bibliothèque <a href="https://ldap3.readthedocs.io/">ldap3</a> :</p>
+<div class="code"><span class="lang" aria-hidden="true">python</span><pre tabindex="0" role="region" aria-label="Exemple de code (python)"><code class="language-python">from ldap3 import Server, Connection, ALL
+
+serveur = Server("ldaps://dc01.chu-exemple.local", get_info=ALL)
+conn = Connection(serveur, user="bdemaestri@chu-exemple.local",
+                  password="********", auto_bind=True)
+conn.search("OU=Maternite,DC=chu-exemple,DC=local",
+            "(&amp;(objectClass=user)(lockoutTime&gt;=1))",
+            attributes=["sAMAccountName", "lockoutTime"])
+for entree in conn.entries:
+    print(entree.sAMAccountName, entree.lockoutTime)</code></pre></div>
+<p>Ce script liste les comptes de la maternité qui ont été verrouillés, une tâche typique du support N1/N2.</p>
+<p>Commandes utiles sur un poste Windows :</p>
+<ul>
+<li>whoami /groups : mes groupes</li>
+<li>gpresult /r : les GPO appliquées</li>
+<li>klist : mes tickets Kerberos</li>
+<li>nltest /dsgetdc:chu-exemple.local : quel contrôleur de domaine me répond</li>
+</ul>
+<h3>5. Usages réels</h3>
+<ul>
+<li>Création, modification et départ des comptes : à l'arrivée d'une interne, on crée son compte AD et on l'ajoute aux bons groupes ; à son départ, on désactive le compte. Les oublis de désactivation sont une faille classique.</li>
+<li>Synchronisation : beaucoup de DPI, de messageries et de logiciels RH lisent l'AD par LDAP pour récupérer les utilisateurs et leurs rôles.</li>
+<li>Microsoft 365 : Entra Connect synchronise l'AD local vers Entra ID (mode hybride).</li>
+<li>Gestion des identités (IAM) : des outils relient le logiciel RH à l'AD pour automatiser ces mouvements de personnel.</li>
+</ul>
+<h3>6. Lien avec ton profil</h3>
+<ul>
+<li>Référente DPI : quand une sage-femme « ne voit pas » un module du DPI, la cause est très souvent un groupe AD manquant, et non un bug du logiciel. Savoir le diagnostiquer fait gagner beaucoup de temps.</li>
+<li>Support N1/N2 : la moitié des tickets d'un service desk touche à l'identité : mot de passe oublié, compte verrouillé, droits manquants, erreur de session. Dans les offres d'emploi, « AD », « gestion des comptes » et « Entra ID / Azure AD » reviennent constamment, à Metz, à Nancy comme au Luxembourg.</li>
+<li>Tes sites : sur WordPress, des extensions permettent la connexion par LDAP, SAML ou OpenID Connect. Pour reperes-sf.fr, Pro Santé Connect pourrait un jour réserver un espace aux professionnels authentifiés.</li>
+</ul>
+<h3>7. Pièges et idées reçues</h3>
+<ul>
+<li>« LDAP et AD, c'est pareil » : non. LDAP est un protocole ; AD est un produit qui parle LDAP, mais aussi Kerberos, DNS, SMB… OpenLDAP ou FreeIPA sont d'autres annuaires LDAP.</li>
+<li>L'horloge : Kerberos refuse l'authentification si l'heure du poste diffère de plus de 5 minutes de celle du contrôleur de domaine. Un poste resté longtemps hors réseau ou avec une pile de BIOS morte peut produire des erreurs de connexion incompréhensibles.</li>
+<li>« La relation d'approbation entre cette station de travail et le domaine principal a échoué » : un grand classique du N2. Le compte machine du poste ne correspond plus à l'AD (poste restauré, cloné, resté éteint très longtemps). La solution est de le resortir puis de le réintégrer au domaine, ou d'utiliser Test-ComputerSecureChannel -Repair en PowerShell.</li>
+<li>Verrouillages en boucle : souvent, un ancien mot de passe est encore enregistré sur un smartphone (messagerie) ou dans un lecteur réseau, et il retente sans cesse sa connexion.</li>
+<li>LDAP sur le port 389 sans chiffrement fait circuler les mot de passe en clair. Il faut utiliser LDAPS (636) ou StartTLS.</li>
+<li>Le SSO concentre le risque : un seul identifiant ouvre toutes les portes. Il exige donc une double authentification solide. Et AD est la cible prioritaire des rançongiciels : l'attaquant cherche à devenir administrateur du domaine, puis déploie son chiffrement sur tous les postes en une GPO. Le vol du compte spécial krbtgt permet de fabriquer des « golden tickets », valables partout. L'ANSSI propose l'outil gratuit <a href="https://github.com/ANSSI-FR/ORADAD">ORADAD</a> pour auditer la sécurité d'un AD.</li>
+</ul>
+<h3>8. Pour aller plus loin</h3>
+<ul>
+<li>Lire le <a href="https://cyber.gouv.fr/publications/recommandations-pour-ladministration-securisee-des-si-ad-et-services-dassises">guide de l'ANSSI</a> sur l'administration sécurisée des systèmes d'information reposant sur AD (cyber.gouv.fr) : il explique notamment le modèle en tiers (comptes d'administration séparés selon les niveaux).</li>
+<li>Monter un petit laboratoire gratuit : une machine virtuelle <a href="https://www.microsoft.com/fr-fr/evalcenter/evaluate-windows-server-2025">Windows Server en version d'évaluation</a> (180 jours), promue contrôleur de domaine, avec un poste Windows 10/11 joint au domaine. Créer des OU, des utilisateurs, des groupes et une GPO.</li>
+<li>Préparer la certification <a href="https://learn.microsoft.com/fr-fr/credentials/certifications/security-compliance-and-identity-fundamentals/">Microsoft SC-900</a> (identité et sécurité, niveau débutant), puis éventuellement <a href="https://learn.microsoft.com/fr-fr/credentials/certifications/exams/md-102">MD-102</a> ou <a href="https://learn.microsoft.com/fr-fr/credentials/certifications/exams/az-104">AZ-104</a>, très demandées en support IT.</li>
+</ul>
+<h3>❓ Question de révision (réseaux, leçon d'hier)</h3>
+<p>Un collègue te dit : « Mon serveur Node.js tourne, mais personne d'autre sur le réseau n'arrive à l'ouvrir. Pourtant le ping de la machine fonctionne. » Quelles deux causes vérifies-tu en premier ? Indice : pense à l'adresse sur laquelle le serveur écoute et à ce qui protège le port. Bonus : TCP ou UDP pour une visio de téléconsultation, et pourquoi ?</p>
 <p class="retour"><a href="#sommaire">↑ Retour au sommaire</a></p>
 </section>
 

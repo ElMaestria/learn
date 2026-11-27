@@ -8,7 +8,8 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from spec_a import L as LA
 from spec_b import L as LB
-LESSONS = {**LA, **LB}
+from spec_c import L as LC
+LESSONS = {**LA, **LB, **LC}
 from links import LINKS
 for _lid, _ls in LINKS.items():
     LESSONS[_lid].setdefault('links', []).extend((c, t, u) for c, t, u, _o in _ls)
@@ -25,6 +26,8 @@ FIXES = {
      ('(surtout curl … bash)', '(surtout curl … | bash)')],
  '2026-11-18-cloud-hebergement': [('grep " 404 " access.log wc -l', 'grep " 404 " access.log | wc -l')],
  '2026-11-21-sauvegardes': [('30 3 * /usr/local/bin/sauvegarde-reperes.sh', '30 3 * * * /usr/local/bin/sauvegarde-reperes.sh')],
+ '2026-11-26-reseaux-tcpip': [('2>&1 grep -E', '2>&1 | grep -E'),
+     ('ss -tlnp grep 3000', 'ss -tlnp | grep 3000')],
  '2026-11-22-accessibilite': [('le travail*.', 'le travail.'), (' - pour', '\n– pour')],
 }
 HLJS_LANG = {'html': 'xml', 'dns': 'plaintext', 'gitignore': 'plaintext', 'ssh': 'plaintext',

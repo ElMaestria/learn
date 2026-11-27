@@ -24,7 +24,7 @@ Il faut que l'`id` de la section et le lien du sommaire soient identiques.
 ## Fichiers annexes
 
 - `src/` : le texte de chaque fiche tel qu'il a été envoyé.
-- `tools/` : le script qui génère la page (`python3 tools/build.py`), le gabarit `template.html`, les repères de mise en forme (`spec_a.py`, `spec_b.py`) et les liens (`links.py`).
+- `tools/` : le script qui génère la page (`python3 tools/build.py`), le gabarit `template.html`, les repères de mise en forme (`spec_a.py`, `spec_b.py`, `spec_c.py`) et les liens (`links.py`).
 
 Pour publier avec GitHub Pages, seuls `index.html` et ce `README.md` sont nécessaires.
 
@@ -36,3 +36,4 @@ Les textes sont ceux des messages envoyés. La mise en page (titres, listes, tab
 - les autres liens des fiches du 2 au 21 novembre pointent vers la page officielle de la ressource citée, identifiée et vérifiée le 22/11/2026 (l'URL d'origine n'a pas pu être retrouvée : elle peut donc différer légèrement de celle du message) ;
 - la liste des liens et leur provenance se trouve dans `tools/links.py` ;
 - les ressources impossibles à identifier avec certitude, ou dont le site ne répondait pas, restent en texte simple.
+
