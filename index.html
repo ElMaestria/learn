@@ -62,7 +62,7 @@ footer{color:var(--muted);font-size:.9rem;border-top:2px solid var(--line);paddi
 @media (max-width:30rem){body{font-size:1rem}.fiche{padding:1rem .85rem .5rem;border-radius:10px}pre{font-size:.82rem}}
 @media print{.haut,.filtre,#filtre-statut,.skip{display:none}.fiche{break-inside:auto;border:0}}
 
-/* template-css-optionnel : encadrés fiche entretien */
+/* template-css-optionnel : encadrés (dire / piège) */
 /* À ajouter dans <style> de tools/template.html (optionnel : sans ça, les encadrés restent ambre, distingués par leur titre) */
 .precision.dire{background:#eaf3ff;border-left-color:#0b57d0}
 .precision.piege{background:#fdecea;border-left-color:#c62828}
@@ -74,6 +74,29 @@ footer{color:var(--muted);font-size:.9rem;border-top:2px solid var(--line);paddi
 .plan-fiche li{margin:.15rem 0}
 td ul{margin:0;padding-left:1.1rem}
 
+
+.legende-ess{font-size:.95rem;color:var(--muted);margin:.15rem 0 .85rem}
+.cat-nav{display:flex;flex-wrap:wrap;gap:.4rem .55rem;margin:1rem 0 0;padding:0;list-style:none}
+.cat-nav a{display:inline-block;padding:.3rem .7rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);text-decoration:none;font-size:.92rem;font-weight:600}
+.cat-nav a:hover{border-color:var(--accent);color:var(--accent)}
+.sommaire-groupe{margin:1rem 0 1.15rem}
+.sommaire-groupe h3{font-size:1.05rem;margin:0 0 .35rem;color:var(--accent)}
+.sommaire-groupe ol{list-style:none;margin:0;padding:0}
+.sommaire-groupe li{border-top:1px solid var(--line)}
+.sommaire-groupe li:first-child{border-top:0}
+.sommaire-groupe a{display:flex;gap:.75rem;padding:.55rem .25rem;text-decoration:none;color:var(--fg)}
+.sommaire-groupe a:hover span{text-decoration:underline}
+.sommaire-groupe time{flex:0 0 3.2rem;font-variant-numeric:tabular-nums;color:var(--accent);font-weight:700}
+#sommaire-chrono{margin:1rem 0 .25rem;border-top:1px solid var(--line);padding-top:.8rem}
+#sommaire-chrono summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+#sommaire-chrono ol{list-style:none;margin:.5rem 0 0;padding:0}
+.prio{font-style:normal;margin-left:.2em}
+.fiche-meta{margin:.15rem 0 .7rem;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+.etiquette{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.01em;padding:.12rem .55rem;border:1px solid var(--line);border-radius:999px;background:var(--code-bg);color:var(--muted)}
+@media print{
+  .cat-nav,#sommaire-chrono,.filtre,#filtre-statut,.skip,.haut{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -81,32 +104,120 @@ td ul{margin:0;padding-left:1.1rem}
 <div class="page">
 <header class="site-entete" id="top">
 <h1>LEARN It 💾 — Concepts informatiques</h1>
-<p>Les fiches « Concept informatique du jour » envoyées chaque jour depuis le 2 novembre 2026, dans l'ordre chronologique.</p>
-<p><span id="nb-fiches">24</span> fiches.</p>
+<p>Les fiches « Concept informatique du jour » envoyées chaque jour depuis le 2 novembre 2026, regroupées par thèmes.</p>
+<p><span id="nb-fiches">30</span> fiches.</p>
+<nav class="cat-nav-wrap" aria-label="Catégories du sommaire">
+<ul class="cat-nav">
+<li><a href="#sommaire-essentiels">⭐ Les essentiels</a></li>
+<li><a href="#sommaire-aquarium">Aquarium</a></li>
+<li><a href="#sommaire-reseaux">Réseaux et Internet</a></li>
+<li><a href="#sommaire-systemes">Systèmes, postes et infrastructure</a></li>
+<li><a href="#sommaire-identites">Identités et sécurité</a></li>
+<li><a href="#sommaire-support">Support et méthodes</a></li>
+<li><a href="#sommaire-sante">Santé numérique</a></li>
+<li><a href="#sommaire-dev">Développement web et données</a></li>
+<li><a href="#sommaire-chrono">Toutes les fiches par date</a></li>
+</ul>
+</nav>
 </header>
 
 <nav id="sommaire" aria-labelledby="sommaire-titre">
 <h2 id="sommaire-titre">Sommaire</h2>
+<p class="legende-ess">⭐ = fiche essentielle à relire en priorité</p>
 <div class="filtre">
 <label for="filtre">Filtrer les fiches (titre ou mot du texte)</label>
 <input type="search" id="filtre" placeholder="ex. FHIR, cron, RGPD…" autocomplete="off" aria-describedby="filtre-statut">
 </div>
 <p id="filtre-statut" role="status" aria-live="polite"></p>
-<ol id="toc">
-<li><a href="#2026-11-02-dns"><time datetime="2026-11-02">02/11</time> <span>Le DNS (Domain Name System)</span></a></li>
+<section class="sommaire-groupe" id="sommaire-essentiels" aria-labelledby="titre-essentiels">
+<h3 id="titre-essentiels">⭐ Les essentiels</h3>
+<ol>
+<li><a href="#2026-11-02-dns"><time datetime="2026-11-02">02/11</time> <span>Le DNS (Domain Name System) <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
+<li><a href="#2026-11-08-https-certificats"><time datetime="2026-11-08">08/11</time> <span>HTTPS, certificats et repérage de l’hameçonnage <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
+<li><a href="#2026-11-13-mots-de-passe-2fa"><time datetime="2026-11-13">13/11</time> <span>Mots de passe, hachage et double authentification <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
+<li><a href="#2026-11-15-support-client-itil"><time datetime="2026-11-15">15/11</time> <span>Support client : ticketing, SLA et ITIL <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
+<li><a href="#2026-11-26-reseaux-tcpip"><time datetime="2026-11-26">26/11</time> <span>Les réseaux, TCP/IP, adresses IP, ports et VPN <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
+<li><a href="#2026-11-27-ad-ldap-sso"><time datetime="2026-11-27">27/11</time> <span>Active Directory, LDAP et SSO <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
+<li><a href="#2026-12-03-vdi"><time datetime="2026-12-03">03/12</time> <span>La VDI, ou virtualisation des postes de travail <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
+<li><a href="#2026-12-04-cybersecurite-hospitaliere"><time datetime="2026-12-04">04/12</time> <span>La cybersécurité hospitalière <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
+<li><a href="#2026-12-05-email-smtp-spf-dkim-dmarc"><time datetime="2026-12-05">05/12</time> <span>L'e-mail sous le capot (SMTP, IMAP, SPF, DKIM, DMARC) <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
+<li><a href="#2026-12-05-entretien-support-windows-m365-ad"><time datetime="2026-12-05">05/12</time> <span>Windows, Microsoft 365 et Active Directory <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
+</ol></section>
+<section class="sommaire-groupe" id="sommaire-aquarium" aria-labelledby="titre-aquarium">
+<h3 id="titre-aquarium">Aquarium</h3>
+<ol>
+<li><a href="#2026-12-05-entretien-support-windows-m365-ad"><time datetime="2026-12-05">05/12</time> <span>Windows, Microsoft 365 et Active Directory <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
+</ol></section>
+<section class="sommaire-groupe" id="sommaire-reseaux" aria-labelledby="titre-reseaux">
+<h3 id="titre-reseaux">Réseaux et Internet</h3>
+<ol>
+<li><a href="#2026-11-02-dns"><time datetime="2026-11-02">02/11</time> <span>Le DNS (Domain Name System) <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
+<li><a href="#2026-11-08-https-certificats"><time datetime="2026-11-08">08/11</time> <span>HTTPS, certificats et repérage de l’hameçonnage <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
+<li><a href="#2026-11-26-reseaux-tcpip"><time datetime="2026-11-26">26/11</time> <span>Les réseaux, TCP/IP, adresses IP, ports et VPN <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
+<li><a href="#2026-12-05-email-smtp-spf-dkim-dmarc"><time datetime="2026-12-05">05/12</time> <span>L'e-mail sous le capot (SMTP, IMAP, SPF, DKIM, DMARC) <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
+</ol></section>
+<section class="sommaire-groupe" id="sommaire-systemes" aria-labelledby="titre-systemes">
+<h3 id="titre-systemes">Systèmes, postes et infrastructure</h3>
+<ol>
+<li><a href="#2026-11-17-linux-ligne-de-commande"><time datetime="2026-11-17">17/11</time> <span>Linux et la ligne de commande (bash, SSH)</span></a></li>
+<li><a href="#2026-11-18-cloud-hebergement"><time datetime="2026-11-18">18/11</time> <span>Le cloud et l’hébergement web (IaaS, PaaS, SaaS, HDS, SecNumCloud)</span></a></li>
+<li><a href="#2026-11-21-sauvegardes"><time datetime="2026-11-21">21/11</time> <span>Les sauvegardes, la règle 3-2-1 et les rançongiciels</span></a></li>
+<li><a href="#2026-11-24-docker"><time datetime="2026-11-24">24/11</time> <span>Docker et les conteneurs</span></a></li>
+<li><a href="#2026-12-03-vdi"><time datetime="2026-12-03">03/12</time> <span>La VDI, ou virtualisation des postes de travail <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
+</ol></section>
+<section class="sommaire-groupe" id="sommaire-identites" aria-labelledby="titre-identites">
+<h3 id="titre-identites">Identités et sécurité</h3>
+<ol>
+<li><a href="#2026-11-13-mots-de-passe-2fa"><time datetime="2026-11-13">13/11</time> <span>Mots de passe, hachage et double authentification <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
+<li><a href="#2026-11-27-ad-ldap-sso"><time datetime="2026-11-27">27/11</time> <span>Active Directory, LDAP et SSO <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
+<li><a href="#2026-12-04-cybersecurite-hospitaliere"><time datetime="2026-12-04">04/12</time> <span>La cybersécurité hospitalière <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
+</ol></section>
+<section class="sommaire-groupe" id="sommaire-support" aria-labelledby="titre-support">
+<h3 id="titre-support">Support et méthodes</h3>
+<ol>
+<li><a href="#2026-11-10-git-github"><time datetime="2026-11-10">10/11</time> <span>Git et GitHub</span></a></li>
+<li><a href="#2026-11-15-support-client-itil"><time datetime="2026-11-15">15/11</time> <span>Support client : ticketing, SLA et ITIL <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
+</ol></section>
+<section class="sommaire-groupe" id="sommaire-sante" aria-labelledby="titre-sante">
+<h3 id="titre-sante">Santé numérique</h3>
+<ol>
+<li><a href="#2026-11-05-hds-rgpd"><time datetime="2026-11-05">05/11</time> <span>HDS et RGPD en santé</span></a></li>
+<li><a href="#2026-11-09-api-rest-fhir"><time datetime="2026-11-09">09/11</time> <span>API REST, JSON et HL7 FHIR</span></a></li>
+<li><a href="#2026-11-12-interoperabilite-sante"><time datetime="2026-11-12">12/11</time> <span>Interopérabilité en santé : INS, Mon espace santé, DMP, MSSanté, Pro Santé Connect</span></a></li>
+<li><a href="#2026-11-25-ia-sante-ai-act"><time datetime="2026-11-25">25/11</time> <span>L'IA en santé et l'AI Act européen</span></a></li>
+<li><a href="#2026-11-28-pmsi"><time datetime="2026-11-28">28/11</time> <span>Le PMSI vu côté informatique</span></a></li>
+<li><a href="#2026-12-02-hl7v2-eai"><time datetime="2026-12-02">02/12</time> <span>HL7 v2 et les moteurs d'interfaces (EAI)</span></a></li>
+</ol></section>
+<section class="sommaire-groupe" id="sommaire-dev" aria-labelledby="titre-dev">
+<h3 id="titre-dev">Développement web et données</h3>
+<ol>
+<li><a href="#2026-11-03-html-css-js"><time datetime="2026-11-03">03/11</time> <span>HTML, CSS et JavaScript, le trio du web</span></a></li>
+<li><a href="#2026-11-04-php-wordpress"><time datetime="2026-11-04">04/11</time> <span>PHP et WordPress</span></a></li>
+<li><a href="#2026-11-06-sql"><time datetime="2026-11-06">06/11</time> <span>SQL (avec des exemples de dossiers de consultation)</span></a></li>
+<li><a href="#2026-11-07-llm"><time datetime="2026-11-07">07/11</time> <span>Les LLM : tokens, entraînement et hallucinations</span></a></li>
+<li><a href="#2026-11-11-python"><time datetime="2026-11-11">11/11</time> <span>Python et tes premiers scripts utiles</span></a></li>
+<li><a href="#2026-11-14-seo-core-web-vitals"><time datetime="2026-11-14">14/11</time> <span>SEO technique et Core Web Vitals</span></a></li>
+<li><a href="#2026-11-22-accessibilite"><time datetime="2026-11-22">22/11</time> <span>L’accessibilité numérique (WCAG 2.2, RGAA, European Accessibility Act)</span></a></li>
+<li><a href="#2026-11-23-nodejs"><time datetime="2026-11-23">23/11</time> <span>JavaScript côté serveur avec Node.js et npm</span></a></li>
+<li><a href="#2026-12-01-regex"><time datetime="2026-12-01">01/12</time> <span>Les expressions régulières (regex)</span></a></li>
+</ol></section>
+<details id="sommaire-chrono">
+<summary>Toutes les fiches par date</summary>
+<ol>
+<li><a href="#2026-11-02-dns"><time datetime="2026-11-02">02/11</time> <span>Le DNS (Domain Name System) <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
 <li><a href="#2026-11-03-html-css-js"><time datetime="2026-11-03">03/11</time> <span>HTML, CSS et JavaScript, le trio du web</span></a></li>
 <li><a href="#2026-11-04-php-wordpress"><time datetime="2026-11-04">04/11</time> <span>PHP et WordPress</span></a></li>
 <li><a href="#2026-11-05-hds-rgpd"><time datetime="2026-11-05">05/11</time> <span>HDS et RGPD en santé</span></a></li>
 <li><a href="#2026-11-06-sql"><time datetime="2026-11-06">06/11</time> <span>SQL (avec des exemples de dossiers de consultation)</span></a></li>
 <li><a href="#2026-11-07-llm"><time datetime="2026-11-07">07/11</time> <span>Les LLM : tokens, entraînement et hallucinations</span></a></li>
-<li><a href="#2026-11-08-https-certificats"><time datetime="2026-11-08">08/11</time> <span>HTTPS, certificats et repérage de l’hameçonnage</span></a></li>
+<li><a href="#2026-11-08-https-certificats"><time datetime="2026-11-08">08/11</time> <span>HTTPS, certificats et repérage de l’hameçonnage <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
 <li><a href="#2026-11-09-api-rest-fhir"><time datetime="2026-11-09">09/11</time> <span>API REST, JSON et HL7 FHIR</span></a></li>
 <li><a href="#2026-11-10-git-github"><time datetime="2026-11-10">10/11</time> <span>Git et GitHub</span></a></li>
 <li><a href="#2026-11-11-python"><time datetime="2026-11-11">11/11</time> <span>Python et tes premiers scripts utiles</span></a></li>
 <li><a href="#2026-11-12-interoperabilite-sante"><time datetime="2026-11-12">12/11</time> <span>Interopérabilité en santé : INS, Mon espace santé, DMP, MSSanté, Pro Santé Connect</span></a></li>
-<li><a href="#2026-11-13-mots-de-passe-2fa"><time datetime="2026-11-13">13/11</time> <span>Mots de passe, hachage et double authentification</span></a></li>
+<li><a href="#2026-11-13-mots-de-passe-2fa"><time datetime="2026-11-13">13/11</time> <span>Mots de passe, hachage et double authentification <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
 <li><a href="#2026-11-14-seo-core-web-vitals"><time datetime="2026-11-14">14/11</time> <span>SEO technique et Core Web Vitals</span></a></li>
-<li><a href="#2026-11-15-support-client-itil"><time datetime="2026-11-15">15/11</time> <span>Support client : ticketing, SLA et ITIL</span></a></li>
+<li><a href="#2026-11-15-support-client-itil"><time datetime="2026-11-15">15/11</time> <span>Support client : ticketing, SLA et ITIL <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
 <li><a href="#2026-11-17-linux-ligne-de-commande"><time datetime="2026-11-17">17/11</time> <span>Linux et la ligne de commande (bash, SSH)</span></a></li>
 <li><a href="#2026-11-18-cloud-hebergement"><time datetime="2026-11-18">18/11</time> <span>Le cloud et l’hébergement web (IaaS, PaaS, SaaS, HDS, SecNumCloud)</span></a></li>
 <li><a href="#2026-11-21-sauvegardes"><time datetime="2026-11-21">21/11</time> <span>Les sauvegardes, la règle 3-2-1 et les rançongiciels</span></a></li>
@@ -114,17 +225,22 @@ td ul{margin:0;padding-left:1.1rem}
 <li><a href="#2026-11-23-nodejs"><time datetime="2026-11-23">23/11</time> <span>JavaScript côté serveur avec Node.js et npm</span></a></li>
 <li><a href="#2026-11-24-docker"><time datetime="2026-11-24">24/11</time> <span>Docker et les conteneurs</span></a></li>
 <li><a href="#2026-11-25-ia-sante-ai-act"><time datetime="2026-11-25">25/11</time> <span>L'IA en santé et l'AI Act européen</span></a></li>
-<li><a href="#2026-11-26-reseaux-tcpip"><time datetime="2026-11-26">26/11</time> <span>Les réseaux, TCP/IP, adresses IP, ports et VPN</span></a></li>
-<li><a href="#2026-11-27-ad-ldap-sso"><time datetime="2026-11-27">27/11</time> <span>Active Directory, LDAP et SSO</span></a></li>
-<li><a href="#2026-12-05-entretien-support-windows-m365-ad"><time datetime="2026-12-05">05/12</time> <span>Entretien support N1/N2 : Windows, Microsoft 365, Active Directory</span></a></li>
-<!-- NOUVELLE-ENTREE-SOMMAIRE -->
-</ol>
+<li><a href="#2026-11-26-reseaux-tcpip"><time datetime="2026-11-26">26/11</time> <span>Les réseaux, TCP/IP, adresses IP, ports et VPN <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
+<li><a href="#2026-11-27-ad-ldap-sso"><time datetime="2026-11-27">27/11</time> <span>Active Directory, LDAP et SSO <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
+<li><a href="#2026-11-28-pmsi"><time datetime="2026-11-28">28/11</time> <span>Le PMSI vu côté informatique</span></a></li>
+<li><a href="#2026-12-01-regex"><time datetime="2026-12-01">01/12</time> <span>Les expressions régulières (regex)</span></a></li>
+<li><a href="#2026-12-02-hl7v2-eai"><time datetime="2026-12-02">02/12</time> <span>HL7 v2 et les moteurs d'interfaces (EAI)</span></a></li>
+<li><a href="#2026-12-03-vdi"><time datetime="2026-12-03">03/12</time> <span>La VDI, ou virtualisation des postes de travail <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
+<li><a href="#2026-12-04-cybersecurite-hospitaliere"><time datetime="2026-12-04">04/12</time> <span>La cybersécurité hospitalière <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
+<li><a href="#2026-12-05-email-smtp-spf-dkim-dmarc"><time datetime="2026-12-05">05/12</time> <span>L'e-mail sous le capot (SMTP, IMAP, SPF, DKIM, DMARC) <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
+<li><a href="#2026-12-05-entretien-support-windows-m365-ad"><time datetime="2026-12-05">05/12</time> <span>Windows, Microsoft 365 et Active Directory <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></span></a></li>
+</ol></details>
 </nav>
 
 <main id="fiches">
 <!-- FICHE 2026-11-02-dns -->
 <section id="2026-11-02-dns" class="fiche" aria-labelledby="t-2026-11-02-dns">
-<header class="fiche-entete"><p class="date"><time datetime="2026-11-02">Lundi 2 novembre 2026</time></p><h2 id="t-2026-11-02-dns">💾 Concept du jour : le DNS (Domain Name System)</h2></header>
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Réseaux et Internet</span></p><p class="date"><time datetime="2026-11-02">Lundi 2 novembre 2026</time></p><h2 id="t-2026-11-02-dns">💾 Concept du jour : le DNS (Domain Name System) <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></h2></header>
 <h3>Définition</h3>
 <p>Le DNS, c'est l'annuaire d'Internet. Les ordinateurs se trouvent entre eux grâce à des adresses IP (par exemple 93.184.215.14 en IPv4 ou 2606:2800:21f:cb07:6820:80da:af6b:8b2c en IPv6), mais les humains retiennent des noms comme disette.fr. Le DNS traduit les noms en adresses. Plus largement, il associe à un nom de domaine toutes sortes d'informations : où se trouve le site, quel serveur reçoit les e-mails, qui a le droit d'envoyer du courrier au nom du domaine, etc.</p>
 <h3>Origine et histoire</h3>
@@ -200,7 +316,7 @@ _dmarc 3600 IN TXT "v=DMARC1; p=quarantine; rua=mailto:dmarc@exemple.fr"</code><
 
 <!-- FICHE 2026-11-03-html-css-js -->
 <section id="2026-11-03-html-css-js" class="fiche" aria-labelledby="t-2026-11-03-html-css-js">
-<header class="fiche-entete"><p class="date"><time datetime="2026-11-03">Mardi 3 novembre 2026</time></p><h2 id="t-2026-11-03-html-css-js">💾 Leçon du mardi 3 novembre : HTML, CSS et JavaScript, le trio du web</h2></header>
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Développement web et données</span></p><p class="date"><time datetime="2026-11-03">Mardi 3 novembre 2026</time></p><h2 id="t-2026-11-03-html-css-js">💾 Leçon du mardi 3 novembre : HTML, CSS et JavaScript, le trio du web</h2></header>
 <p>Hier, on a vu comment le DNS trouve le serveur derrière reperes-sf.fr. Aujourd'hui, on regarde ce que ce serveur renvoie et ce que ton navigateur en fait.</p>
 <p>Chaque page web repose sur trois langages complémentaires :</p>
 <ul>
@@ -309,7 +425,7 @@ _dmarc 3600 IN TXT "v=DMARC1; p=quarantine; rua=mailto:dmarc@exemple.fr"</code><
 
 <!-- FICHE 2026-11-04-php-wordpress -->
 <section id="2026-11-04-php-wordpress" class="fiche" aria-labelledby="t-2026-11-04-php-wordpress">
-<header class="fiche-entete"><p class="date"><time datetime="2026-11-04">Mercredi 4 novembre 2026</time></p><h2 id="t-2026-11-04-php-wordpress">💾 Le concept du jour : PHP et WordPress</h2></header>
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Développement web et données</span></p><p class="date"><time datetime="2026-11-04">Mercredi 4 novembre 2026</time></p><h2 id="t-2026-11-04-php-wordpress">💾 Le concept du jour : PHP et WordPress</h2></header>
 <p>Bonne nouvelle pour commencer : tes trois sites tournent avec ce duo, je l'ai vérifié ce matin. disette.fr et reperes-sf.fr affichent publiquement « WordPress 7.1.4 », la version la plus récente. homeocratie.com est lui aussi sous WordPress, mais il cache son numéro de version, ce qui est une bonne pratique. Les trois sont hébergés sur un serveur Apache. Aujourd'hui, tu vas donc découvrir le moteur qui tourne sous le capot de tes propres sites.</p>
 <h3>Définitions</h3>
 <p>PHP est un langage de programmation qui s'exécute côté serveur. Hier, on a vu que HTML, CSS et JavaScript s'exécutent dans le navigateur du visiteur. PHP, lui, tourne sur la machine de l'hébergeur, avant que la page parte vers le visiteur. Son travail consiste à fabriquer du HTML à la volée. Le visiteur ne voit jamais le code PHP, seulement son résultat.</p>
@@ -423,7 +539,7 @@ add_filter( 'the_content', function ( $contenu ) {
 
 <!-- FICHE 2026-11-05-hds-rgpd -->
 <section id="2026-11-05-hds-rgpd" class="fiche" aria-labelledby="t-2026-11-05-hds-rgpd">
-<header class="fiche-entete"><p class="date"><time datetime="2026-11-05">Jeudi 5 novembre 2026</time></p><h2 id="t-2026-11-05-hds-rgpd">Concept du jour : l'hébergement de données de santé (HDS) et le RGPD en santé 🏥🔐</h2></header>
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Santé numérique</span></p><p class="date"><time datetime="2026-11-05">Jeudi 5 novembre 2026</time></p><h2 id="t-2026-11-05-hds-rgpd">Concept du jour : l'hébergement de données de santé (HDS) et le RGPD en santé 🏥🔐</h2></header>
 <h3>1. Définition</h3>
 <p>En France, une donnée de santé ne se stocke pas n'importe où. Deux textes se superposent :</p>
 <ul>
@@ -495,7 +611,7 @@ echo $pseudo; // ex. 9f2c… la même patiente donne toujours le même pseudonym
 
 <!-- FICHE 2026-11-06-sql -->
 <section id="2026-11-06-sql" class="fiche" aria-labelledby="t-2026-11-06-sql">
-<header class="fiche-entete"><p class="date"><time datetime="2026-11-06">Vendredi 6 novembre 2026</time></p><h2 id="t-2026-11-06-sql">🗃️ Concept du jour : le SQL (avec des exemples de dossiers de consultation)</h2></header>
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Développement web et données</span></p><p class="date"><time datetime="2026-11-06">Vendredi 6 novembre 2026</time></p><h2 id="t-2026-11-06-sql">🗃️ Concept du jour : le SQL (avec des exemples de dossiers de consultation)</h2></header>
 <h3>1. Définition</h3>
 <p>SQL (Structured Query Language) est le langage standard pour interroger et modifier une base de données relationnelle, c'est-à-dire des données rangées dans des tables (lignes et colonnes) reliées entre elles. On dit ce que l'on veut obtenir (langage déclaratif), pas comment le trouver : c'est le moteur de la base qui choisit la stratégie.</p>
 <h3>2. Origine et histoire</h3>
@@ -585,7 +701,7 @@ UPDATE consultation SET motif = 'Suivi mensuel T2' WHERE id = 11;</code></pre></
 
 <!-- FICHE 2026-11-07-llm -->
 <section id="2026-11-07-llm" class="fiche" aria-labelledby="t-2026-11-07-llm">
-<header class="fiche-entete"><p class="date"><time datetime="2026-11-07">Samedi 7 novembre 2026</time></p><h2 id="t-2026-11-07-llm">Concept du jour : les LLM — tokens, entraînement et hallucinations</h2></header>
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Développement web et données</span></p><p class="date"><time datetime="2026-11-07">Samedi 7 novembre 2026</time></p><h2 id="t-2026-11-07-llm">Concept du jour : les LLM — tokens, entraînement et hallucinations</h2></header>
 <p>Un LLM (Large Language Model, ou grand modèle de langage) est un réseau de neurones entraîné sur de grandes quantités de texte. Pour les modèles génératifs utilisés dans les assistants, le mécanisme central consiste à prédire le prochain morceau de texte à partir du contexte, puis à recommencer. Ce mécanisme permet de rédiger, traduire, résumer, écrire du code et résoudre certains problèmes. Mais produire une réponse plausible et produire une réponse vraie sont deux choses différentes.</p>
 <h3>Origine et histoire</h3>
 <ul>
@@ -702,7 +818,7 @@ texte = detokenize(contexte)</code></pre></div>
 
 <!-- FICHE 2026-11-08-https-certificats -->
 <section id="2026-11-08-https-certificats" class="fiche" aria-labelledby="t-2026-11-08-https-certificats">
-<header class="fiche-entete"><p class="date"><time datetime="2026-11-08">Dimanche 8 novembre 2026</time></p><h2 id="t-2026-11-08-https-certificats">Concept du jour : HTTPS, les certificats et le repérage de l’hameçonnage 🔒</h2></header>
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Réseaux et Internet</span></p><p class="date"><time datetime="2026-11-08">Dimanche 8 novembre 2026</time></p><h2 id="t-2026-11-08-https-certificats">Concept du jour : HTTPS, les certificats et le repérage de l’hameçonnage 🔒 <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></h2></header>
 <h3>Définition</h3>
 <p>HTTPS (HyperText Transfer Protocol Secure), c’est HTTP — le protocole utilisé pour demander et recevoir des pages web — protégé par TLS (Transport Layer Security). TLS apporte trois protections :</p>
 <ul>
@@ -846,7 +962,7 @@ sudo certbot renew --dry-run</code></pre></div>
 
 <!-- FICHE 2026-11-09-api-rest-fhir -->
 <section id="2026-11-09-api-rest-fhir" class="fiche" aria-labelledby="t-2026-11-09-api-rest-fhir">
-<header class="fiche-entete"><p class="date"><time datetime="2026-11-09">Lundi 9 novembre 2026</time></p><h2 id="t-2026-11-09-api-rest-fhir">Concept du jour : les API REST, le format JSON et HL7 FHIR, la langue commune des logiciels de santé 🔌</h2></header>
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Santé numérique</span></p><p class="date"><time datetime="2026-11-09">Lundi 9 novembre 2026</time></p><h2 id="t-2026-11-09-api-rest-fhir">Concept du jour : les API REST, le format JSON et HL7 FHIR, la langue commune des logiciels de santé 🔌</h2></header>
 <p>Petit changement de programme : la leçon d’aujourd’hui porte sur les API et FHIR au lieu de Git. Git passe donc à demain, et j’ai ajusté le reste de la semaine pour qu’il n’y ait pas de doublon.</p>
 <h3>1. Définition</h3>
 <p>Une API (Application Programming Interface, interface de programmation) est un guichet qu’un logiciel ouvre aux autres programmes. Ce n’est pas un humain qui clique : c’est un programme qui envoie une demande et reçoit une réponse structurée.</p>
@@ -993,7 +1109,7 @@ Accept: application/fhir+json</code></pre></div>
 
 <!-- FICHE 2026-11-10-git-github -->
 <section id="2026-11-10-git-github" class="fiche" aria-labelledby="t-2026-11-10-git-github">
-<header class="fiche-entete"><p class="date"><time datetime="2026-11-10">Mardi 10 novembre 2026</time></p><h2 id="t-2026-11-10-git-github">💾 Concept du jour : Git et GitHub, pour garder l’historique de tes sites web</h2></header>
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Support et méthodes</span></p><p class="date"><time datetime="2026-11-10">Mardi 10 novembre 2026</time></p><h2 id="t-2026-11-10-git-github">💾 Concept du jour : Git et GitHub, pour garder l’historique de tes sites web</h2></header>
 <p>Imagine un dossier obstétrical où chaque modification serait datée, signée et commentée, et où tu pourrais retrouver l’état exact du dossier d’il y a trois semaines. Git fait la même chose pour le code et les fichiers de tes sites.</p>
 <h3>1. Définition</h3>
 <p>Git est un système de gestion de versions décentralisé. Il enregistre l’historique complet d’un projet sous forme d’instantanés appelés commits.</p>
@@ -1087,7 +1203,7 @@ wp-content/uploads/
 
 <!-- FICHE 2026-11-11-python -->
 <section id="2026-11-11-python" class="fiche" aria-labelledby="t-2026-11-11-python">
-<header class="fiche-entete"><p class="date"><time datetime="2026-11-11">Mercredi 11 novembre 2026</time></p><h2 id="t-2026-11-11-python">🐍 Leçon du jour : Python et tes premiers scripts utiles</h2></header>
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Développement web et données</span></p><p class="date"><time datetime="2026-11-11">Mercredi 11 novembre 2026</time></p><h2 id="t-2026-11-11-python">🐍 Leçon du jour : Python et tes premiers scripts utiles</h2></header>
 <h3>1. Définition</h3>
 <p>Python est un langage de programmation généraliste, de haut niveau et interprété.</p>
 <p>Généraliste, parce qu’il sert à presque tout : automatiser des tâches, analyser des données, créer des sites web (avec les frameworks Django et Flask), faire de l’intelligence artificielle ou piloter des serveurs. De haut niveau, parce que tu n’as pas à gérer la mémoire de l’ordinateur toi-même. Interprété, parce qu’un programme appelé interpréteur exécute ton code au fur et à mesure, sans compilation préalable de ta part (le détail est au point 3).</p>
@@ -1207,7 +1323,7 @@ for fichier in DOSSIER.iterdir():
 
 <!-- FICHE 2026-11-12-interoperabilite-sante -->
 <section id="2026-11-12-interoperabilite-sante" class="fiche" aria-labelledby="t-2026-11-12-interoperabilite-sante">
-<header class="fiche-entete"><p class="date"><time datetime="2026-11-12">Jeudi 12 novembre 2026</time></p><h2 id="t-2026-11-12-interoperabilite-sante">Leçon du jeudi 12 novembre : l’interopérabilité en santé en France, avec l’INS, Mon espace santé, le DMP, MSSanté et Pro Santé Connect.</h2></header>
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Santé numérique</span></p><p class="date"><time datetime="2026-11-12">Jeudi 12 novembre 2026</time></p><h2 id="t-2026-11-12-interoperabilite-sante">Leçon du jeudi 12 novembre : l’interopérabilité en santé en France, avec l’INS, Mon espace santé, le DMP, MSSanté et Pro Santé Connect.</h2></header>
 <p>Bonjour ! ☀️   C’est l’application concrète de ce qu’on a vu lundi avec FHIR, et ce sont les services qui font fonctionner au quotidien les logiciels des sages-femmes.</p>
 <h3>1. Définition</h3>
 <p>L’interopérabilité, c’est la capacité de systèmes différents à échanger des données et à les comprendre de la même façon. Un logiciel de maternité, un logiciel libéral et un laboratoire doivent tous comprendre le même compte rendu.</p>
@@ -1306,7 +1422,7 @@ print(base, cle_nir(base)) # affiche la clé attendue</code></pre></div>
 
 <!-- FICHE 2026-11-13-mots-de-passe-2fa -->
 <section id="2026-11-13-mots-de-passe-2fa" class="fiche" aria-labelledby="t-2026-11-13-mots-de-passe-2fa">
-<header class="fiche-entete"><p class="date"><time datetime="2026-11-13">Vendredi 13 novembre 2026</time></p><h2 id="t-2026-11-13-mots-de-passe-2fa">🔐 Vendredi 13 novembre : mots de passe, hachage et double authentification</h2></header>
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Identités et sécurité</span></p><p class="date"><time datetime="2026-11-13">Vendredi 13 novembre 2026</time></p><h2 id="t-2026-11-13-mots-de-passe-2fa">🔐 Vendredi 13 novembre : mots de passe, hachage et double authentification <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></h2></header>
 <p>Hier, on a vu comment les systèmes de santé s'identifient entre eux. Aujourd'hui, on regarde comment une personne prouve qu'elle est bien elle-même, et comment un site garde les mots de passe sans jamais les connaître vraiment.</p>
 <h3>Définitions</h3>
 <p>S'authentifier, c'est prouver son identité. Il existe trois familles de « facteurs » :</p>
@@ -1439,7 +1555,7 @@ print(nb_fuites("Soleil2024!"))</code></pre></div>
 
 <!-- FICHE 2026-11-14-seo-core-web-vitals -->
 <section id="2026-11-14-seo-core-web-vitals" class="fiche" aria-labelledby="t-2026-11-14-seo-core-web-vitals">
-<header class="fiche-entete"><p class="date"><time datetime="2026-11-14">Samedi 14 novembre 2026</time></p><h2 id="t-2026-11-14-seo-core-web-vitals">💾 Concept du jour (samedi 14/11) : le SEO technique et les Core Web Vitals</h2></header>
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Développement web et données</span></p><p class="date"><time datetime="2026-11-14">Samedi 14 novembre 2026</time></p><h2 id="t-2026-11-14-seo-core-web-vitals">💾 Concept du jour (samedi 14/11) : le SEO technique et les Core Web Vitals</h2></header>
 <p>Bonjour ! Aujourd'hui, on parle de tes sites (homeocratie.com, disette.fr, reperes-sf.fr) vus par Google. Deux questions : est-ce que Google peut les trouver et les comprendre (c'est le SEO technique) ? Et est-ce qu'ils sont agréables à utiliser pour un vrai visiteur (ce sont les Core Web Vitals) ?</p>
 <h3>Définition</h3>
 <p>SEO (Search Engine Optimization), c'est le référencement naturel : tout ce qui aide un site à bien apparaître dans les résultats gratuits des moteurs de recherche. Il a trois piliers :</p>
@@ -1565,7 +1681,7 @@ for site in ["https://homeocratie.com", "https://disette.fr", "https://reperes-s
 
 <!-- FICHE 2026-11-15-support-client-itil -->
 <section id="2026-11-15-support-client-itil" class="fiche" aria-labelledby="t-2026-11-15-support-client-itil">
-<header class="fiche-entete"><p class="date"><time datetime="2026-11-15">Dimanche 15 novembre 2026</time></p><h2 id="t-2026-11-15-support-client-itil">🎧 Concept du dimanche 15 novembre : les outils de support client (ticketing, SLA et ITIL)</h2></header>
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Support et méthodes</span></p><p class="date"><time datetime="2026-11-15">Dimanche 15 novembre 2026</time></p><h2 id="t-2026-11-15-support-client-itil">🎧 Concept du dimanche 15 novembre : les outils de support client (ticketing, SLA et ITIL) <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></h2></header>
 <h3>1. Définition</h3>
 <p>Le support client (ou service desk, help desk), c'est l'organisation qui reçoit les demandes des utilisateurs et y répond : « je n'arrive pas à me connecter », « la facture est fausse », « le logiciel plante ». Trois briques en font une activité professionnelle et mesurable :</p>
 <ul>
@@ -1712,7 +1828,7 @@ GROUP BY priorite;</code></pre></div>
 
 <!-- FICHE 2026-11-17-linux-ligne-de-commande -->
 <section id="2026-11-17-linux-ligne-de-commande" class="fiche" aria-labelledby="t-2026-11-17-linux-ligne-de-commande">
-<header class="fiche-entete"><p class="date"><time datetime="2026-11-17">Mardi 17 novembre 2026</time></p><h2 id="t-2026-11-17-linux-ligne-de-commande">💻 Concept du jour (mardi 17/11) : Linux et la ligne de commande (bash, SSH)</h2></header>
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Systèmes, postes et infrastructure</span></p><p class="date"><time datetime="2026-11-17">Mardi 17 novembre 2026</time></p><h2 id="t-2026-11-17-linux-ligne-de-commande">💻 Concept du jour (mardi 17/11) : Linux et la ligne de commande (bash, SSH)</h2></header>
 <p>Bonjour ! Comme prévu dans le programme décalé, on passe aujourd'hui dans les coulisses : la machine qui fait tourner la grande majorité des serveurs web, dont très probablement ceux de tes sites.</p>
 <h3>Définition</h3>
 <p>Linux, au sens strict, c'est un noyau (kernel) : le cœur du système d'exploitation, qui gère le processeur, la mémoire, les disques et le réseau. Une distribution (Debian, Ubuntu, Red Hat Enterprise Linux, Fedora, Alpine…) réunit ce noyau, les outils GNU, un gestionnaire de paquets (apt, dnf…) et des logiciels. On l'appelle souvent « GNU/Linux ».</p>
@@ -1842,7 +1958,7 @@ grep -c "wp-login.php" "$LOG"</code></pre></div>
 
 <!-- FICHE 2026-11-18-cloud-hebergement -->
 <section id="2026-11-18-cloud-hebergement" class="fiche" aria-labelledby="t-2026-11-18-cloud-hebergement">
-<header class="fiche-entete"><p class="date"><time datetime="2026-11-18">Mercredi 18 novembre 2026</time></p><h2 id="t-2026-11-18-cloud-hebergement">☁️ Concept du jour (mercredi 18/11) : le cloud et l'hébergement web</h2></header>
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Systèmes, postes et infrastructure</span></p><p class="date"><time datetime="2026-11-18">Mercredi 18 novembre 2026</time></p><h2 id="t-2026-11-18-cloud-hebergement">☁️ Concept du jour (mercredi 18/11) : le cloud et l'hébergement web</h2></header>
 <p>Bonjour ! Hier, on a ouvert un terminal sur un serveur Linux. Aujourd'hui, on se demande où se trouve ce serveur, qui le gère et qui en est responsable. C'est tout le sujet du cloud et de l'hébergement, avec un enjeu fort en santé : la souveraineté des données.</p>
 <h3>Définition</h3>
 <p>Le cloud computing (« informatique en nuage »), c'est la location de ressources informatiques (calcul, stockage, réseau, logiciels) à la demande, via Internet, au lieu de posséder ses propres machines.</p>
@@ -1970,7 +2086,7 @@ runcmd:
 
 <!-- FICHE 2026-11-21-sauvegardes -->
 <section id="2026-11-21-sauvegardes" class="fiche" aria-labelledby="t-2026-11-21-sauvegardes">
-<header class="fiche-entete"><p class="date"><time datetime="2026-11-21">Samedi 21 novembre 2026</time></p><h2 id="t-2026-11-21-sauvegardes">💾 Concept du jour (samedi 21/11) : les sauvegardes, la règle 3-2-1 et les rançongiciels</h2></header>
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Systèmes, postes et infrastructure</span></p><p class="date"><time datetime="2026-11-21">Samedi 21 novembre 2026</time></p><h2 id="t-2026-11-21-sauvegardes">💾 Concept du jour (samedi 21/11) : les sauvegardes, la règle 3-2-1 et les rançongiciels</h2></header>
 <p>Bonjour ! Cette semaine, on a parlé de serveurs Linux, du cloud et de l'hébergement. Aujourd'hui, on se demande ce qui se passe quand tout s'arrête. Pour un hôpital, c'est la question la plus importante en cybersécurité, car une sauvegarde qu'on peut restaurer peut éviter de payer une rançon.</p>
 <h3>Définitions</h3>
 <ul>
@@ -2096,7 +2212,7 @@ wp db import /tmp/test-restau/var/backups/reperes-sf/db_*.sql --path=/var/www/te
 
 <!-- FICHE 2026-11-22-accessibilite -->
 <section id="2026-11-22-accessibilite" class="fiche" aria-labelledby="t-2026-11-22-accessibilite">
-<header class="fiche-entete"><p class="date"><time datetime="2026-11-22">Dimanche 22 novembre 2026</time></p><h2 id="t-2026-11-22-accessibilite">💾 Concept informatique du jour — L'accessibilité numérique (WCAG 2.2, RGAA, European Accessibility Act)</h2></header>
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Développement web et données</span></p><p class="date"><time datetime="2026-11-22">Dimanche 22 novembre 2026</time></p><h2 id="t-2026-11-22-accessibilite">💾 Concept informatique du jour — L'accessibilité numérique (WCAG 2.2, RGAA, European Accessibility Act)</h2></header>
 <p>(Rattrapage de la leçon du 19/11, qui n'avait pas pu partir faute de crédit. Le programme reste décalé d'un jour : Node.js demain, Docker mardi, IA en santé et AI Act mercredi.)</p>
 <h3>1. Définition</h3>
 <p>L'accessibilité numérique, c'est faire en sorte qu'un site, une application, un logiciel ou un document puisse être perçu, compris, utilisé et parcouru par tout le monde, y compris les personnes en situation de handicap :</p>
@@ -2214,7 +2330,7 @@ wp db import /tmp/test-restau/var/backups/reperes-sf/db_*.sql --path=/var/www/te
 
 <!-- FICHE 2026-11-23-nodejs -->
 <section id="2026-11-23-nodejs" class="fiche" aria-labelledby="t-2026-11-23-nodejs">
-<header class="fiche-entete"><p class="date"><time datetime="2026-11-23">Lundi 23 novembre 2026</time></p><h2 id="t-2026-11-23-nodejs">💾 Concept informatique du jour : JavaScript côté serveur avec Node.js et npm</h2></header>
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Développement web et données</span></p><p class="date"><time datetime="2026-11-23">Lundi 23 novembre 2026</time></p><h2 id="t-2026-11-23-nodejs">💾 Concept informatique du jour : JavaScript côté serveur avec Node.js et npm</h2></header>
 <p>(C'est la leçon du 20/11 qui n'avait pas pu partir. Le programme suit son cours : Docker demain, puis l'IA en santé et l'AI Act mercredi.)</p>
 <h3>1. Définition</h3>
 <p>Node.js est un environnement d'exécution (runtime) JavaScript qui tourne en dehors du navigateur : sur ton ordinateur, sur un serveur, dans un outil en ligne de commande. Ce n'est ni un langage ni un framework : le langage reste JavaScript, et Node lui ajoute ce que le navigateur interdit, comme lire et écrire des fichiers, ouvrir des ports réseau ou lancer des processus. npm (Node Package Manager) est son gestionnaire de paquets. C'est à la fois un outil en ligne de commande (npm install…) et un immense registre public de bibliothèques réutilisables, plusieurs millions de paquets.</p>
@@ -2321,7 +2437,7 @@ console.log(resultats.join("\n"));</code></pre></div>
 
 <!-- FICHE 2026-11-24-docker -->
 <section id="2026-11-24-docker" class="fiche" aria-labelledby="t-2026-11-24-docker">
-<header class="fiche-entete"><p class="date"><time datetime="2026-11-24">Mardi 24 novembre 2026</time></p><h2 id="t-2026-11-24-docker">💾 Concept informatique du jour : Docker et les conteneurs</h2></header>
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Systèmes, postes et infrastructure</span></p><p class="date"><time datetime="2026-11-24">Mardi 24 novembre 2026</time></p><h2 id="t-2026-11-24-docker">💾 Concept informatique du jour : Docker et les conteneurs</h2></header>
 <p>(Le programme de rattrapage continue : demain, l'IA en santé et l'AI Act européen, avec l'annonce des 7 jours suivants.)</p>
 <h3>1. Définition</h3>
 <p>Un conteneur est un processus isolé qui embarque son application avec tout ce dont elle a besoin pour tourner : bibliothèques, runtime (Node, PHP, Python…), fichiers de configuration. Il tourne de la même façon sur ton portable, sur un VPS ou dans un datacenter HDS. Docker est l'outil qui a rendu les conteneurs simples à utiliser.</p>
@@ -2435,7 +2551,7 @@ volumes:
 
 <!-- FICHE 2026-11-25-ia-sante-ai-act -->
 <section id="2026-11-25-ia-sante-ai-act" class="fiche" aria-labelledby="t-2026-11-25-ia-sante-ai-act">
-<header class="fiche-entete"><p class="date"><time datetime="2026-11-25">Mercredi 25 novembre 2026</time></p><h2 id="t-2026-11-25-ia-sante-ai-act">💾 Concept informatique du jour : l'IA en santé et l'AI Act européen</h2></header>
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Santé numérique</span></p><p class="date"><time datetime="2026-11-25">Mercredi 25 novembre 2026</time></p><h2 id="t-2026-11-25-ia-sante-ai-act">💾 Concept informatique du jour : l'IA en santé et l'AI Act européen</h2></header>
 <p>(Dernière leçon du programme de rattrapage. Le programme des 7 prochains jours est à la fin.)</p>
 <h3>1. Définition</h3>
 <p>L'intelligence artificielle (IA) désigne des systèmes qui produisent des prédictions, des recommandations, des contenus ou des décisions à partir de données, avec une part d'autonomie. Aujourd'hui, il s'agit surtout d'apprentissage automatique (machine learning) : on ne programme plus des règles à la main, on fait apprendre un modèle à partir d'exemples. L'AI Act (en français RIA, règlement sur l'intelligence artificielle) est le règlement (UE)</p>
@@ -2539,7 +2655,7 @@ print(f"Sensibilité {sensibilite:.0%}, spécificité {specificite:.0%}, VPP {vp
 
 <!-- FICHE 2026-11-26-reseaux-tcpip -->
 <section id="2026-11-26-reseaux-tcpip" class="fiche" aria-labelledby="t-2026-11-26-reseaux-tcpip">
-<header class="fiche-entete"><p class="date"><time datetime="2026-11-26">Jeudi 26 novembre 2026</time></p><h2 id="t-2026-11-26-reseaux-tcpip">💾 Concept informatique du jour : les réseaux, TCP/IP, adresses IP, ports et VPN</h2></header>
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Réseaux et Internet</span></p><p class="date"><time datetime="2026-11-26">Jeudi 26 novembre 2026</time></p><h2 id="t-2026-11-26-reseaux-tcpip">💾 Concept informatique du jour : les réseaux, TCP/IP, adresses IP, ports et VPN <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></h2></header>
 <p>(1er jour du nouveau programme. Demain : Active Directory, LDAP et SSO.)</p>
 <h3>1. Définition</h3>
 <p>Un réseau est un ensemble de machines qui échangent des données. TCP/IP est la famille de protocoles, c'est-à-dire de règles communes, qui fait fonctionner Internet et presque tous les réseaux d'entreprise et d'hôpital. Quatre notions suffisent pour comprendre l'essentiel :</p>
@@ -2638,7 +2754,7 @@ console.log(r.join("\n"));</code></pre></div>
 
 <!-- FICHE 2026-11-27-ad-ldap-sso -->
 <section id="2026-11-27-ad-ldap-sso" class="fiche" aria-labelledby="t-2026-11-27-ad-ldap-sso">
-<header class="fiche-entete"><p class="date"><time datetime="2026-11-27">Vendredi 27 novembre 2026</time></p><h2 id="t-2026-11-27-ad-ldap-sso">💾 Concept informatique du jour : Active Directory, LDAP et SSO</h2></header>
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Identités et sécurité</span></p><p class="date"><time datetime="2026-11-27">Vendredi 27 novembre 2026</time></p><h2 id="t-2026-11-27-ad-ldap-sso">💾 Concept informatique du jour : Active Directory, LDAP et SSO <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></h2></header>
 <p>(2e jour du programme. Demain : le PMSI vu côté informatique.)</p>
 <h3>1. Définition</h3>
 <p>Dans un hôpital, il y a des milliers de personnes, de postes, d'imprimantes et d'applications. Il faut un endroit unique qui dit qui est qui, et qui a le droit de faire quoi. C'est l'annuaire.</p>
@@ -2756,9 +2872,753 @@ for entree in conn.entries:
 <p class="retour"><a href="#sommaire">↑ Retour au sommaire</a></p>
 </section>
 
+<!-- FICHE 2026-11-28-pmsi -->
+<section id="2026-11-28-pmsi" class="fiche" aria-labelledby="t-2026-11-28-pmsi">
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Santé numérique</span></p><p class="date"><time datetime="2026-11-28">Samedi 28 novembre 2026</time></p><h2 id="t-2026-11-28-pmsi">💾 Concept informatique du jour : le PMSI vu côté informatique</h2></header>
+<p>(3e jour du programme. Demain : les expressions régulières, ou regex.)</p>
+<h3>1. Définition</h3>
+<p>Le PMSI (Programme de Médicalisation des Systèmes d'Information) est le recueil obligatoire, pour chaque séjour hospitalier, d'un petit résumé médical codé et standardisé : diagnostics, actes, âge, durée, mode d'entrée et de sortie… Un logiciel appelé groupeur range ensuite chaque séjour dans un groupe, le GHM (Groupe Homogène de Malades). Chaque GHM correspond à un tarif, le GHS. C'est à la fois la base de données médicale nationale de l'hôpital et le moteur de son financement. Côté informatique, le PMSI est un vrai pipeline de données : saisie → contrôles → groupage → anonymisation → transmission → valorisation → statistiques.</p>
+<h3>2. Origine et histoire</h3>
+<ul>
+<li>Années</li>
+<li>1970-80, États-Unis : à l'université Yale, l'équipe de Robert Fetter invente les DRG (Diagnosis Related Groups), qui classent les séjours en groupes cohérents sur le plan médical et sur le plan des coûts.</li>
+<li>1982, France : Jean de Kervasdoué, alors directeur des hôpitaux, lance le PMSI en s'inspirant des DRG.</li>
+<li>Loi du 31 juillet</li>
+<li>1991 : l'analyse de l'activité médicale devient obligatoire pour les établissements de santé.</li>
+<li>2000 : création de l'ATIH, l'agence qui gère les nomenclatures, les groupeurs et la plateforme de transmission.</li>
+<li>2004 à</li>
+<li>2008 : arrivée de la T2A (tarification à l'activité), appliquée à 100 % en MCO en</li>
+<li>2008. Le PMSI devient alors directement « de l'argent ».</li>
+<li>2009 : version 11 de la classification, avec 4 niveaux de sévérité par GHM.</li>
+<li>Aujourd'hui (2026) : depuis la réforme du financement (décret du 31 décembre</li>
+<li>2024), le MCO est financé par trois compartiments : la part activité (T2A, qui reste alimentée par le PMSI), une part objectifs de santé publique et une part missions spécifiques. Le guide méthodologique MCO</li>
+<li>2026 de l'ATIH s'applique depuis le 1er janvier</li>
+<li>2026. Il existe 4 champs : MCO (médecine, chirurgie, obstétrique), SMR (soins médicaux et de réadaptation, ex-SSR, avec ses GME), HAD et psychiatrie (RIM-P).</li>
+</ul>
+<h3>3. Fonctionnement détaillé (MCO)</h3>
+<ul>
+<li>RUM (Résumé d'Unité Médicale) : un par unité traversée. Il contient le DP (diagnostic principal, le motif qui a mobilisé l'essentiel des soins), le DR (diagnostic relié, s'il y en a un), les DAS (diagnostics associés significatifs), codés en CIM-10 FR, et les actes codés en CCAM.</li>
+<li>RSS (Résumé de Sortie Standardisé) : l'ensemble des RUM d'un séjour. C'est un fichier texte à positions fixes : chaque information occupe des colonnes précises, sans séparateur. En 2026, les formats sont 023 (RSS non groupé) et 123 (RSS groupé).</li>
+<li>Groupage : un algorithme en arbre de décision lit le DP, les actes classants, l'âge, la durée et les comorbidités. Il oriente d'abord le séjour vers une CMD (Catégorie Majeure de Diagnostic), puis vers une racine de GHM, puis vers un niveau de sévérité (1 à 4, ou T, J, Z pour les séjours très courts).</li>
+<li>Anonymisation : le logiciel GENRSA de l'ATIH transforme les RSS en RSA (Résumés de Sortie Anonymes). Le fichier VID-HOSP (au format V016 en 2026) apporte les données de facturation et d'identité. La fonction de hachage FOIN fabrique, à partir du numéro d'assuré, de la date de naissance et du sexe, une clé de chaînage irréversible : on peut relier tous les séjours d'un même patient sans connaître son identité.</li>
+<li>Transmission : le dépôt se fait sur la plateforme e-PMSI, en cumulé mensuel (M1, M2…). L'ARS et l'Assurance maladie valident, puis l'établissement est payé.</li>
+<li>Réutilisation : les bases nationales alimentent ScanSanté (<a href="https://www.scansante.fr/">scansante.fr</a>), les études (DREES…) et le SNDS.</li>
+</ul>
+<h3>4. Exemple concret : ton domaine, l'obstétrique</h3>
+<p>Une primipare accouche par voie basse, en présentation céphalique, sans complication : DP : O80 « Accouchement unique et spontané » DAS : Z37.0 (naissance unique, enfant vivant). Ce code de la catégorie Z37 est obligatoire : sans lui, le séjour n'entre pas dans un GHM d'accouchement. Acte CCAM : JQGD010 « Accouchement céphalique unique par voie naturelle, chez une primipare » (acte que la sage-femme peut réaliser).</p>
+<p>Résultat du groupage : CMD 14 (grossesses pathologiques, accouchements et post-partum), GHM 14Z13A (accouchement unique par voie basse chez une primipare, sans complication significative). Chez une multipare, ce serait la racine 14Z14. À noter : depuis la version 11d, un Z37 sans acte d'accouchement classe le séjour en erreur.</p>
+<p>Petit script Python, sur un format simplifié inventé pour l'exemple (le vrai RSS a ses propres positions, décrites par l'ATIH), qui repère ce genre d'incohérence avant envoi :</p>
+<div class="code"><span class="lang" aria-hidden="true">python</span><pre tabindex="0" role="region" aria-label="Exemple de code (python)"><code class="language-python"># Contrôle qualité "maison" : Z37 sans acte d'accouchement
+# (format d'exemple, pas le vrai RSS)
+sejours = [
+    {"id": "S1", "dp": "O80", "das": ["Z370"], "actes": ["JQGD010"]},
+    {"id": "S2", "dp": "O800", "das": ["Z370"], "actes": []},
+    {"id": "S3", "dp": "O360", "das": [], "actes": ["JQGD010"]},
+]
+ACTES_ACCOUCHEMENT = {"JQGD010", "JQGD013"}  # liste partielle, pour l'exemple
+for s in sejours:
+    a_z37 = any(code.startswith("Z37") for code in s["das"])
+    a_acte = bool(ACTES_ACCOUCHEMENT &amp; set(s["actes"]))
+    if a_z37 and not a_acte:
+        print(s["id"], "→ Z37 sans acte d'accouchement : séjour en erreur au groupage")
+    elif a_acte and not a_z37:
+        print(s["id"], "→ acte d'accouchement sans Z37 : vérifier le dossier")
+</code></pre></div>
+<p>C'est exactement le travail d'un DIM : des contrôles de cohérence avant chaque envoi mensuel, souvent en SQL sur la base PMSI de l'établissement.</p>
+<h3>5. Usages réels</h3>
+<ul>
+<li>Financement : le séjour est valorisé selon son GHS, avec des suppléments (réanimation, néonatologie…) et une borne haute ou basse selon la durée.</li>
+<li>Pilotage : case-mix (répartition des séjours par GHM), durée moyenne de séjour comparée à la moyenne nationale (IP-DMS), parts de marché.</li>
+<li>Santé publique : taux de césariennes par maternité, parcours de soins grâce au chaînage, épidémiologie.</li>
+<li>Contrôles T2A : l'Assurance maladie revient sur des dossiers. Un code non justifié dans le dossier patient peut entraîner un indu et des pénalités.</li>
+</ul>
+<h3>6. Lien avec ton profil</h3>
+<p>Le PMSI est au cœur des postes TIM / DIM que tu cibles. Ton double regard est rare : en tant que sage-femme, tu sais lire un dossier obstétrical et voir qu'un DAS manque (une hémorragie du post-partum, un diabète gestationnel). Ce DAS peut changer le niveau de sévérité et donc la valorisation. En tant que référente DPI, tu sais d'où viennent les données : un PMSI de qualité commence par un DPI bien rempli. En entretien, une phrase comme « je sais contrôler la cohérence Z37 / acte d'accouchement et repérer les DAS obstétricaux sous-codés » parle immédiatement à un médecin DIM.</p>
+<h3>7. Pièges et idées reçues</h3>
+<ul>
+<li>« Le PMSI, c'est juste de la facturation. » Faux : c'est d'abord une description médicale. La facturation en découle.</li>
+<li>« On code ce qu'on suppose. » Non : on ne code que ce qui est tracé dans le dossier. L'« optimisation » sans preuve est un risque majeur lors des contrôles.</li>
+<li>« Les données PMSI sont anonymes. » Plutôt pseudonymisées : le chaînage permet de relier les séjours et une ré-identification reste possible en croisant des données. Le RGPD s'applique donc pleinement, et l'accès au SNDS est très encadré.</li>
+<li>Confondre DP et motif d'entrée : le DP est ce qui a mobilisé l'essentiel de l'effort de soins pendant le séjour, selon les règles du guide méthodologique, et pas forcément la raison de l'admission.</li>
+<li>Les nomenclatures bougent chaque année (CIM-10 FR, CCAM, version du groupeur, formats de fichiers) : un TIM relit les notices de nouveautés à chaque campagne.</li>
+</ul>
+<h3>8. Pour aller plus loin</h3>
+<ul>
+<li>Le Guide méthodologique MCO 2026 et la notice « Nouveautés PMSI 2026 » sur le site de l'ATIH (<a href="https://www.atih.sante.fr/">atih.sante.fr</a>).</li>
+<li>ScanSanté (scansante.fr) : regarde les tableaux de bord d'une maternité de Metz ou de Nancy (GHM de la CMD 14, taux de césariennes…).</li>
+<li>Le volume 2 du manuel des GHM, CMD 14, pour suivre l'arbre de décision des accouchements. Et,</li>
+<li>pour aller vers le métier, les formations de TIM (technicien d'information médicale).</li>
+</ul>
+<h3>❓ Question de révision(Active Directory, LDAP et SSO)</h3>
+<p>Un lundi matin, une sage-femme ne peut plus se connecter : « mot de passe correct, mais authentification refusée ». Son poste affiche une heure en retard de 8 minutes. Quel protocole d'authentification d'Active Directory est en cause, et pourquoi ce décalage suffit-il à bloquer la connexion ? Bonus : quel port utilise LDAP chiffré (LDAPS) ?</p>
+<p class="retour"><a href="#sommaire">↑ Retour au sommaire</a></p>
+</section>
+
+<!-- FICHE 2026-12-01-regex -->
+<section id="2026-12-01-regex" class="fiche" aria-labelledby="t-2026-12-01-regex">
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Développement web et données</span></p><p class="date"><time datetime="2026-12-01">Mardi 1 décembre 2026</time></p><h2 id="t-2026-12-01-regex">💾 Concept du jour : les expressions régulières (regex)</h2></header>
+<p>Petit rappel : après ta pause des 29 et 30/11, le programme a été décalé de deux jours. Aucune leçon n'est sautée : aujourd'hui les regex, demain HL7 v2.</p>
+<h3>1. Définition</h3>
+<p>Une expression régulière (regular expression, d'où « regex » ou « regexp ») est un motif textuel qui décrit un ensemble de chaînes de caractères. Au lieu de chercher le texte exact « JQGD010 », tu décris sa forme : « 4 lettres majuscules suivies de 3 chiffres » → [A-Z]{4}[0-9]{3}. On s'en sert pour chercher, valider, extraire et remplacer du texte. On les trouve presque partout : grep, sed, Python, JavaScript, PHP, SQL (REGEXP), les éditeurs (VS Code, Notepad++), le .htaccess d'Apache, les extensions WordPress de redirection, les outils de supervision de logs…</p>
+<h3>2. Origine et histoire</h3>
+<ul>
+<li>1951 à</li>
+<li>1956 : les mathématiques. Le logicien Stephen Kleene formalise les « événements réguliers » pour décrire les réseaux de neurones de McCulloch et Pitts (rapport RAND de</li>
+<li>1951, publié en</li>
+<li>1956). C'est de lui que vient l'étoile de Kleene * (« zéro fois ou plus »). Les langages réguliers sont exactement ceux que reconnaît un automate fini.</li>
+<li>1968 : l'informatique. Ken Thompson (futur co-créateur d'Unix) publie dans Communications of the ACM « Regular Expression Search Algorithm » et intègre les regex à l'éditeur QED, puis à ed sous Unix.</li>
+<li>1973 : grep. La commande d'ed g/re/p (« global / regular expression / print ») devient un programme autonome : grep.</li>
+<li>Années</li>
+<li>1980 : normalisation et bibliothèques. POSIX définit deux syntaxes : BRE (basique, celle de grep) et ERE (étendue, celle de grep -E). En</li>
+<li>1986, Henry Spencer écrit une bibliothèque libre très reprise.</li>
+<li>1987 : Perl. Larry Wall fait des regex le cœur de Perl et ajoute beaucoup de choses (raccourcis \d, \w, quantificateurs paresseux, puis lookarounds). Le style « Perl » devient la norme de fait.</li>
+<li>1997 : PCRE. Philip Hazel crée PCRE (Perl Compatible Regular Expressions), utilisé par PHP (preg_match), Apache, Nginx… Plus tard, Google crée RE2 (Russ Cox), qui garantit un temps linéaire en renonçant à certaines fonctions.</li>
+</ul>
+<h3>3. Fonctionnement détaillé</h3>
+<h4>Les caractères littéraux et les métacaractères</h4>
+<p>La plupart des caractères se représentent eux-mêmes (a trouve « a »). Douze caractères ont un sens spécial : . ^ $ * + ? ( ) [ ] { } | \. Pour chercher un vrai point, on l'échappe : \..</p>
+<h4>Les briques</h4>
+<div class="table" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">Motif</th><th scope="col">Signification</th><th scope="col">Exemple</th></tr></thead><tbody><tr><th scope="row">.</th><td>n'importe quel caractère (sauf saut de ligne)</td><td>c.t → cat, cot, c9t</td></tr><tr><th scope="row">[abc]</th><td>un caractère parmi la liste</td><td>[ABC]</td></tr><tr><th scope="row">[a-z], [0-9]</th><td>une plage</td><td>[A-Z] = une majuscule</td></tr><tr><th scope="row">[^0-9]</th><td>tout sauf un chiffre</td><td></td></tr><tr><th scope="row">\d \w \s</th><td>chiffre, caractère de mot, espace (style Perl)</td><td>\d{5} = code postal</td></tr><tr><th scope="row">\D \W \S</th><td>le contraire</td><td></td></tr><tr><th scope="row">^ / $</th><td>début / fin de ligne (ou de chaîne)</td><td>^O80</td></tr><tr><th scope="row">\b</th><td>frontière de mot</td><td>\bsage\b</td></tr><tr><th scope="row">a|b</th><td>alternative</td><td>RUM|RSS|RSA</td></tr><tr><th scope="row">( … )</th><td>groupe (capture)</td><td>(\d{2})/(\d{2})</td></tr><tr><th scope="row">(?P&lt;nom&gt; … ) / (?&lt;nom&gt; … )</th><td>groupe nommé (Python / PCRE et JS)</td><td></td></tr><tr><th scope="row">(?: … )</th><td>groupe sans capture</td><td></td></tr></tbody></table></div>
+<h4>Les quantificateurs</h4>
+<ul>
+<li>* : 0 ou plus ; + : 1 ou plus ; ? : 0 ou 1</li>
+<li>{3} : exactement 3 ; {2,4} : de 2 à 4 ; {2,} : au moins 2</li>
+</ul>
+<p>Gourmand ou paresseux : par défaut, un quantificateur prend le plus possible (&lt;.*&gt; sur &lt;b&gt;gras&lt;/b&gt; capture toute la chaîne). Avec un ? derrière, il devient paresseux et prend le moins possible : &lt;.*?&gt; capture &lt;b&gt; puis &lt;/b&gt;.</p>
+<h4>Les assertions (lookarounds)</h4>
+<p>Elles testent ce qui précède ou suit sans le consommer : (?=…) lookahead positif, (?!…) négatif (?&lt;=…) lookbehind positif, (?&lt;!…) négatif Exemple : ^(?=.*\d)(?=.*[A-Z]).{12,}$ = au moins 12 caractères, avec au moins un chiffre et une majuscule (on retrouve la leçon sur les mots de passe).</p>
+<h4>Que fait le moteur ?</h4>
+<p>Que fait le moteur ? Il existe deux grandes familles :</p>
+<ul>
+<li>Automates (DFA/NFA à la Thompson) : grep, RE2, Go, Rust. Ils lisent le texte une seule fois, en temps linéaire, mais ne savent pas faire les références arrière (\1) ni certains lookarounds.</li>
+<li>Retour arrière (backtracking) : Perl, PCRE/PHP, Python re, JavaScript, Java, .NET. Le moteur essaie un chemin et, s'il échoue, revient en arrière pour en essayer un autre. C'est très puissant, mais dans le pire des cas le temps peut devenir exponentiel (voir les pièges).</li>
+</ul>
+<h3>4. Exemples concrets</h3>
+<h4>a) Python : contrôler des codes PMSI (lien direct avec la leçon du 28/11)</h4>
+
+<div class="code"><span class="lang" aria-hidden="true">python</span><pre tabindex="0" role="region" aria-label="Exemple de code (python)"><code class="language-python">import re
+CIM10 = re.compile(r"^[A-Z]\d{2}(\.?\d{1,2})?$")  # O80, Z37.0, O800
+CCAM = re.compile(r"^[A-Z]{4}\d{3}$")  # JQGD010
+for code in ["O80", "Z37.0", "Z370", "JQGD010", "o80", "JQG010"]:
+    if CIM10.match(code):
+        print(code, "→ forme CIM-10 valide")
+    elif CCAM.match(code):
+        print(code, "→ forme CCAM valide")
+    else:
+        print(code, "→ format inconnu")
+
+# Extraire toutes les dates JJ/MM/AAAA d'un compte rendu, avec des groupes nommés
+texte = "Entrée le 12/11/2026, accouchement le 13/11/2026, sortie le 16/11/2026."
+for m in re.finditer(r"(?P&lt;j&gt;\d{2})/(?P&lt;m&gt;\d{2})/(?P&lt;a&gt;\d{4})", texte):
+    print(m.group("a"), m.group("m"), m.group("j"))
+
+# Remplacer : pseudonymiser des numéros à 13 chiffres (type NIR) dans un texte
+print(re.sub(r"\b[12]\d{12}(\s?\d{2})?\b", "[NIR masqué]", "Patiente 2850957123456 78 vue ce jour"))
+</code></pre></div>
+<p>⚠️ Une regex vérifie la forme, pas la validité : Z99.9 a la forme d'un code CIM-10 sans forcément exister. Pour vérifier qu'un code existe, il faut le comparer à la nomenclature officielle de l'ATIH. Note : r"..." (raw string) évite que Python interprète lui-même les \.</p>
+<h4>b) Bash : fouiller les logs de homeocratie.com</h4>
+<p>Dans ~/ik-logs, sur la console SSH Infomaniak :</p>
+<div class="code"><span class="lang" aria-hidden="true">bash</span><pre tabindex="0" role="region" aria-label="Exemple de code (bash)"><code class="language-bash"># Toutes les erreurs 404 (le code HTTP suit la requête entre guillemets)
+grep -E '" 404 ' access.log | head
+
+# Les 10 IP qui tapent le plus sur wp-login.php (tentatives de force brute)
+grep -E 'POST /wp-login\.php' access.log | grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}' | sort | uniq -c | sort -rn | head
+
+# Les requêtes qui cherchent des fichiers sensibles
+grep -E '\.(env|git|sql|bak)(\?|/)' access.log
+</code></pre></div>
+<p>-E = syntaxe étendue (ERE), -o = n'affiche que la partie trouvée.</p>
+<h4>c) Apache .htaccess : rediriger homeocratie.fr vers homeocratie.com</h4>
+<div class="code"><span class="lang" aria-hidden="true">apache</span><pre tabindex="0" role="region" aria-label="Exemple de code (apache)"><code class="language-apache">RewriteEngine On
+RewriteCond %{HTTP_HOST} ^(www\.)?homeocratie\.fr$ [NC]
+RewriteRule ^(.*)$ https://homeocratie.com/$1 [R=301,L]
+</code></pre></div>
+<p>(.*) capture le chemin, et $1 le réutilise dans la cible. [NC] = insensible à la casse.</p>
+<h4>d) JavaScript : contrôler un champ de formulaire (reperes-parents.fr)</h4>
+<div class="code"><span class="lang" aria-hidden="true">JavaScript</span><pre tabindex="0" role="region" aria-label="Exemple de code (JavaScript)"><code class="language-javascript">const cp = /^(?:0[1-9]|[1-8]\d|9[0-8])\d{3}$/;  // code postal français, en gros
+console.log(cp.test("54000"), cp.test("00123"));  // true false
+</code></pre></div>
+<p>En HTML, c'est encore plus simple : : &lt;input pattern="\d{5}" ...&gt;, et le navigateur valide tout seul. Le serveur doit toujours revérifier.</p>
+<h3>5. Usages réels</h3>
+<ul>
+<li>Support N1/N2 : filtrer des logs applicatifs (grep -E "ERROR|FATAL"), retrouver un IPP ou un numéro de séjour dans des traces, nettoyer un export CSV.</li>
+<li>DIM/TIM : contrôler des fichiers RSS à format fixe, repérer des codes mal saisis, extraire des diagnostics dans des comptes rendus avant codage (pré-codage, première étape de beaucoup d'outils de TAL).</li>
+<li>Interopérabilité : les moteurs EAI routent les messages HL7 v2 avec des filtres de motifs (on en parle demain).</li>
+<li>Sécurité : règles de WAF (ModSecurity), règles de détection Sigma ou YARA, fail2ban (qui bannit les IP grâce à des regex appliquées aux logs).</li>
+<li>Web : réécriture d'URL, extension Redirection de WordPress, validation de formulaires.</li>
+</ul>
+<h3>6. Lien avec ton profil</h3>
+<p>Pour un poste de support de logiciel médical ou de technicien en santé numérique, savoir écrire grep -E ou un re.findall est une compétence concrète et facile à montrer en entretien (« j'analyse les logs de mes sites WordPress avec grep et des regex pour repérer les attaques sur wp-login »). Côté DIM, c'est l'outil naturel pour contrôler la forme des codes CIM-10/CCAM. Et pour tes sites, c'est ce qui fait marcher les redirections homeocratie.fr et homeopathie.lu.</p>
+<h3>7. Pièges et idées reçues</h3>
+<ul>
+<li>Le retour arrière catastrophique (ReDoS). Un motif comme (a+)+$ appliqué à « aaaaaaaaaaaaaaaaaaaaaaaa! » oblige un moteur à retour arrière à tester un nombre exponentiel de combinaisons. Cas réels : la panne de Stack Overflow en juillet 2016 (une regex qui retirait des espaces en fin de ligne, face à un message contenant des milliers d'espaces) et la panne mondiale de Cloudflare le 2 juillet 2019 (une règle WAF contenant .*(?:.*=.*) a saturé les processeurs pendant environ 27 minutes). Règle : évite les quantificateurs imbriqués et les .* en série.</li>
+<li>« On peut analyser du HTML avec des regex. » Non : le HTML est imbriqué (balises dans des balises), ce qui en fait un langage non régulier au sens de Kleene et Chomsky. Utilise un vrai parseur (BeautifulSoup, DOMParser).</li>
+<li>La regex « parfaite » pour les e-mails n'existe pas. La norme (RFC 5322) est trop riche. Un simple ^[^@\s]+@[^@\s]+\.[^@\s]+$ suffit pour attraper les fautes de frappe. La seule vraie preuve, c'est d'envoyer un e-mail de confirmation (pense à tes adresses contact@).</li>
+<li>Oublier d'échapper le point : homeocratie.com trouve aussi « homeocratieXcom ». Écris homeocratie\.com.</li>
+<li>Oublier les ancres : \d{5} trouve aussi « 123456789 ». Pour valider un champ entier, encadre avec ^…$.</li>
+<li>Les dialectes diffèrent : \d ne marche pas dans grep sans -P, le lookbehind n'existe pas partout, et en Python 3 \d reconnaît aussi d'autres chiffres Unicode (ajoute re.ASCII si tu veux uniquement 0 à 9).</li>
+<li>Lisibilité : une regex devient vite illisible. En Python, re.VERBOSE permet de l'écrire sur plusieurs lignes avec des commentaires.</li>
+</ul>
+<h3>8. Pour aller plus loin</h3>
+<ul>
+<li><a href="https://regex101.com/">regex101.com</a> : colle un motif et un texte, et le site explique chaque morceau et montre le nombre d'étapes du moteur (pratique pour repérer un ReDoS). Choisis le dialecte Python ou PCRE.</li>
+<li><a href="https://regexcrossword.com/">regexcrossword.com</a> : des mots croisés en regex, pour t'entraîner en t'amusant.</li>
+<li>Lectures : Mastering Regular Expressions de Jeffrey Friedl (O'Reilly, la référence) et la série d'articles de Russ Cox « Regular Expression Matching Can Be Simple And Fast » (<a href="https://swtch.com/~rsc/regexp/regexp1.html">swtch.com</a>), qui explique les automates de Thompson.</li>
+<li>Petit exercice : écris le grep -E qui affiche les lignes de ton access.log contenant un code HTTP 5xx.</li>
+</ul>
+<h3>🔁 Question de révision(le PMSI, leçon du 28/11)</h3>
+<p>Quelle est la différence entre un RSS et un RSA ? Quel logiciel de l'ATIH transforme l'un en l'autre, et pourquoi faut-il passer par cette étape avant de transmettre les données ?</p>
+<p>Demain (mercredi 2/12) : HL7 v2 et les moteurs d'interfaces (EAI). Ensuite : jeudi 3/12 la virtualisation des postes de travail (VDI), puis vendredi 4/12 la cybersécurité hospitalière, avec l'annonce du programme des 7 jours suivants.</p>
+<p class="retour"><a href="#sommaire">↑ Retour au sommaire</a></p>
+</section>
+
+<!-- FICHE 2026-12-02-hl7v2-eai -->
+<section id="2026-12-02-hl7v2-eai" class="fiche" aria-labelledby="t-2026-12-02-hl7v2-eai">
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Santé numérique</span></p><p class="date"><time datetime="2026-12-02">Mercredi 2 décembre 2026</time></p><h2 id="t-2026-12-02-hl7v2-eai">💾 Concept du jour : HL7 v2 et les moteurs d'interfaces (EAI)</h2></header>
+<p>Rappel : le programme reste décalé de deux jours après ta pause des 29 et 30/11. Aujourd'hui HL7 v2, demain la VDI, vendredi la cybersécurité hospitalière.</p>
+<h3>1. Définition</h3>
+<p>HL7 v2 (Health Level Seven, version 2) est une norme de messagerie qui permet aux logiciels d'un hôpital de s'envoyer des événements : « ce patient vient d'être admis », « il change de service », « voici le résultat de sa glycémie », « il sort ». Le « 7 » renvoie à la couche 7 (application) du modèle OSI dont on a parlé le 26/11.</p>
+<p>Un moteur d'interfaces (on dit aussi EAI, Enterprise Application Integration, ou integration engine) est le logiciel placé au milieu : il reçoit les messages, les vérifie, les transforme et les redistribue aux bons destinataires. C'est la « gare de triage » des flux de l'hôpital. Tu as déjà vu HL7 FHIR (leçon sur les API REST) : FHIR est le petit dernier, moderne et en JSON.</p>
+<p>HL7 v2, lui, est l'ancêtre en texte brut, et c'est encore lui qui fait tourner l'immense majorité des flux à l'intérieur des hôpitaux.</p>
+<h3>2. Origine et histoire</h3>
+<ul>
+<li>1987 : naissance. Des hôpitaux et éditeurs américains fondent HL7 pour éviter de développer une interface spécifique entre chaque paire de logiciels. Première version publiée en</li>
+<li>1987.</li>
+<li>1990 : v2.1, la première version vraiment déployée à grande échelle. Puis v2.2, v2.3 (1997), v2.3.1, v2.5 (2003), v2.5.1, v2.6, v2.7, v2.8, v2.9 (2019) et v2.9.1, publiée en septembre</li>
+<li>2024. Les versions restent rétrocompatibles : on ajoute des champs à la fin, on n'en retire pas.</li>
+<li>Années</li>
+<li>2000 : l'échec relatif de HL7 v3. Une refonte en XML, très théorique (modèle RIM), jugée trop lourde. Elle a surtout survécu à travers le CDA (documents cliniques structurés, celui des documents du DMP).</li>
+<li>2014 et après : FHIR. HL7 relance tout sur une base web (REST + JSON/XML). FHIR progresse vite pour les échanges entre établissements et vers les applis, mais v2 reste roi dans les murs.</li>
+<li>En France, l'association Interop'Santé et IHE France publient des extensions nationales, en particulier l'extension française de IHE PAM (Patient Administration Management, en HL7 v2.5), et l'ANS les reprend dans le CI-SIS (cadre d'interopérabilité).</li>
+<li>Pour les résultats de laboratoire, la France a aussi longtemps utilisé son propre format, HPRIM (HPRIM Santé, puis HPRIM XML), qu'on rencontre encore.</li>
+</ul>
+<h3>3. Fonctionnement détaillé</h3>
+<h4>3.1 La structure d'un message</h4>
+<p>Un message HL7 v2 est du texte, découpé ainsi :</p>
+<ul>
+<li>Segments : une ligne chacun, identifiée par 3 lettres (MSH, PID, PV1…). Séparateur de segment : le retour chariot \r (pas \n : piège classique !).</li>
+<li>Champs, séparés par |.</li>
+<li>Composants, séparés par ^ (ex. NOM^PRENOM).</li>
+<li>Répétitions, séparées par ~ (plusieurs identifiants, plusieurs téléphones).</li>
+<li>Sous-composants, séparés par &amp;.</li>
+<li>Caractère d'échappement : la barre oblique inverse (ex. \F\ pour écrire un | dans un texte).</li>
+</ul>
+<p>Ces délimiteurs sont déclarés au tout début, dans MSH|^~\&amp; : le message se décrit lui-même.</p>
+<h4>3.2 Les segments à connaître</h4>
+<ul>
+<li>MSH (Message Header) : expéditeur, destinataire, date, type de message (MSH-9, ex. ADT^A01^ADT_A01), identifiant unique (MSH-10), version (MSH-12), jeu de caractères (MSH-18).</li>
+<li>EVN : l'événement et sa date.</li>
+<li>PID (Patient Identification) : identifiants (PID-3), nom (PID-5), date de naissance (PID-7), sexe (PID-8), adresse… et en France le statut de l'identité (PID-32).</li>
+<li>PV1 (Patient Visit) : la venue : classe (hospitalisé, externe, urgences), unité, lit, médecin, numéro de séjour.</li>
+<li>OBR / OBX : une demande d'examen et ses résultats (une ligne OBX par résultat : code, valeur, unité, bornes, drapeau anormal).</li>
+<li>Segments Z : segments « maison » ou nationaux, qui commencent par Z. L'extension française en définit plusieurs, par exemple ZBE pour décrire chaque mouvement du patient (entrée, mutation, sortie) avec son identifiant, ce qui permet de corriger ou d'annuler un mouvement précis.</li>
+</ul>
+<h4>3.3 Les grands types de messages</h4>
+<ul>
+<li>ADT (Admission, Discharge, Transfer) : le flux administratif, le plus important. Quelques événements : A01 admission, A02 mutation, A03 sortie, A04 inscription d'un externe ou passage aux urgences, A05 pré-admission, A08 mise à jour des données, A11 annulation d'admission, A40 fusion de deux dossiers patients (doublons).</li>
+<li>ORM / OML : demandes d'examens (labo, imagerie).</li>
+<li>ORU^R01 : résultats.</li>
+<li>SIU : rendez-vous.</li>
+<li>MDM : documents.</li>
+<li>DFT : actes facturables.</li>
+</ul>
+<h4>3.4 Le transport : MLLP et accusés de réception</h4>
+<p>Les messages circulent le plus souvent sur une connexion TCP (port choisi par l'établissement) avec un mini-protocole appelé MLLP (Minimal Lower Layer Protocol) : chaque message est encadré par un octet de début 0x0B et deux octets de fin 0x1C 0x0D. On voit aussi des échanges par fichiers déposés dans des répertoires partagés ou en SFTP. Le destinataire répond par un ACK contenant un segment MSA : AA (accepté), AE (erreur : message refusé pour son contenu) ou AR (rejeté : problème technique). L'expéditeur attend souvent l'ACK avant d'envoyer le suivant : un message bloqué peut donc bloquer toute la file.</p>
+<h4>3.5 Le rôle du moteur d'interfaces</h4>
+<p>Sans moteur, 10 logiciels qui se parlent tous entre eux, ce sont jusqu'à 10 × 9 / 2 = 45 interfaces à maintenir. Avec un moteur en étoile (hub and spoke), chaque logiciel n'a qu'une connexion : vers le moteur. Le moteur fait :</p>
+<ul>
+<li>Réception (écoute MLLP, scrute un répertoire, appelle une API).</li>
+<li>Filtrage (ex. « n'envoyer au logiciel de maternité que les mouvements de l'UF obstétrique »).</li>
+<li>Transformation (mapping) : renommer des codes, déplacer un champ, convertir un HL7 v2 en FHIR ou en HPRIM, changer de jeu de caractères.</li>
+<li>Routage vers un ou plusieurs destinataires.</li>
+<li>File d'attente, rejeu et traçabilité : chaque message est journalisé ; en cas de panne d'un logiciel, les messages attendent et sont renvoyés ensuite.</li>
+<li>Supervision et alertes (file qui grossit, ACK en erreur).</li>
+<li>Produits courants : Mirth Connect (NextGen ; très répandu car longtemps open source, mais depuis la version 4.6 de mars 2025, il est passé sous licence commerciale uniquement ; la communauté a lancé un fork libre, Open Integration Engine, sous licence MPL 2.0), InterSystems (Ensemble / HealthShare / IRIS for Health), Rhapsody, Infor Cloverleaf, et en France Enovacom (groupe Orange), très présent dans les hôpitaux.</li>
+</ul>
+<h3>4. Exemple concret</h3>
+<h4>4.1 Une admission en maternité (patiente fictive)</h4>
+
+<div class="code"><span class="lang" aria-hidden="true">HL7 v2</span><pre tabindex="0" role="region" aria-label="Exemple de code (HL7 v2)"><code class="language-plaintext">MSH|^~\&amp;|GAM|CHU-EXEMPLE|MATERNITE|CHU-EXEMPLE|20261202091500||ADT^A01^ADT_A01|MSG000123|P|2.5|||||FRA|8859/15
+EVN||20261202091200
+PID|1||123456^^^CHU-EXEMPLE^PI||MARTIN^JULIE^^^^^L||19920314|F|||12 RUE DES LILAS^^NANCY^^54000^FRA
+PV1|1|I|OBST^SDN^12^^^|||^DUPONT^CLAIRE||||||||||||||||S2026120001
+</code></pre></div>
+<p>Lecture : le logiciel de gestion administrative des malades (GAM) annonce au logiciel de maternité que Julie Martin, née le 14/03/1992, identifiant interne (IPP) 123456, est hospitalisée (I) en obstétrique, salle de naissance, lit 12, pour le séjour S2026120001. Si son identité est qualifiée grâce au téléservice INSi, PID-3 contiendra en plus son matricule INS avec l'OID officiel 1.2.250.1.213.1.4.8 (ASIP-SANTE-INS-NIR), et PID-32 vaudra VALI.</p>
+<p>Règle importante du CI-SIS : on ne transmet le matricule INS que si l'identité est qualifiée ; sinon seuls les traits d'identité partent. L'accusé de réception renvoyé par la maternité : MSH ^~\&amp; MATERNITE CHU-EXEMPLE GAM CHU-EXEMPLE 20261202091501 ACK^A01^ACK ACK000987 P 2.5 MSA AA MSG000123 MSA-2 reprend le MSH-10 du message d'origine : c'est comme ça qu'on relie la réponse à la question.</p>
+<p>L'accusé de réception renvoyé par la maternité :</p>
+<div class="code"><span class="lang" aria-hidden="true">HL7 v2</span><pre tabindex="0" role="region" aria-label="Exemple de code (HL7 v2)"><code class="language-plaintext">MSH|^~\&amp;|MATERNITE|CHU-EXEMPLE|GAM|CHU-EXEMPLE|20261202091501||ACK^A01^ACK|ACK000987|P|2.5
+MSA|AA|MSG000123
+</code></pre></div>
+<p>MSA-2 reprend le MSH-10 du message d'origine : c'est comme ça qu'on relie la réponse à la question.</p>
+<h4>4.2 Lire un message en Python (sans bibliothèque)</h4>
+<div class="code"><span class="lang" aria-hidden="true">python</span><pre tabindex="0" role="region" aria-label="Exemple de code (python)"><code class="language-python">msg = open("adt_a01.hl7", encoding="iso-8859-15").read()
+segments = [s for s in msg.replace("\n", "\r").split("\r") if s]
+
+def champ(segment, n):
+    """Champ n au sens HL7 (MSH est décalé d'un cran car MSH-1 est le '|')."""
+    parts = segment.split("|")
+    if segment.startswith("MSH"):
+        n -= 1
+    return parts[n] if n &lt; len(parts) else ""
+
+for seg in segments:
+    nom = seg[:3]
+    if nom == "MSH":
+        print("Type :", champ(seg, 9), "  ID :", champ(seg, 10))
+    elif nom == "PID":
+        nom_famille, prenom = champ(seg, 5).split("^")[:2]
+        print("Patiente :", prenom, nom_famille, "  née le", champ(seg, 7))
+    elif nom == "PV1":
+        print("Classe :", champ(seg, 2), "  Lieu :", champ(seg, 3).replace("^", " / "))
+</code></pre></div>
+<p>Résultat : Type : ADT^A01^ADT_A01 ID : MSG000123, puis Patiente : JULIE MARTIN née le 19920314, puis Classe : I Lieu : OBST / SDN / 12.</p>
+<p>Pour du vrai travail, on utilise une bibliothèque : python-hl7 ou hl7apy en Python, HAPI en Java (la référence), et des visualiseurs comme HL7 Soup ou 7Edit.</p>
+<h3>5. Usages réels</h3>
+<ul>
+<li>Tous les hôpitaux : le GAM (souvent couplé au serveur d'identités) diffuse les ADT vers le DPI, le laboratoire (SIL), l'imagerie (RIS/PACS), la pharmacie, le bloc, la maternité, le PMSI… Les résultats de laboratoire remontent dans le DPI en ORU (ou en HPRIM).</li>
+<li>Lien avec le PMSI (leçon du 28/11) : les mouvements ADT alimentent les RUM ; un mouvement mal saisi (mutation oubliée, date de sortie fausse) donne un RUM faux, donc potentiellement un GHM faux.</li>
+<li>Identitovigilance : une fusion A40 mal faite peut mélanger les dossiers de deux patients. C'est un sujet de sécurité des soins, pas seulement d'informatique.</li>
+</ul>
+<h3>6. Lien avec ton profil</h3>
+<p>En tant que Référente DPI, tu as sûrement déjà vu les effets d'une interface en panne : « la patiente n'apparaît pas dans le logiciel », « les résultats ne remontent pas », « mauvais lit affiché ». En support N2, la cause est très souvent là : il faut savoir retrouver le message dans le moteur, lire MSH, PID et PV1, regarder l'ACK (AA ou AE ?) et le rejouer après correction.</p>
+<p>Les offres d'intégrateur, ingénieur interopérabilité ou chargé d'interfaces demandent presque toujours « HL7 v2, HPRIM, FHIR, Mirth ou Enovacom ». Savoir lire un message ADT à l'œil nu est un vrai atout en entretien.</p>
+<p>Ton expérience de sage-femme te donne le sens clinique qui manque souvent aux purs techniciens : comprendre qu'une mutation de la salle de naissance vers les suites de couches, ou la création du dossier du nouveau-né rattaché à sa mère, doit générer les bons messages, dans le bon ordre.</p>
+<h3>7. Pièges et idées reçues</h3>
+<ul>
+<li>« HL7 = FHIR » : non. HL7 est l'organisation ; v2, v3/CDA et FHIR sont trois normes différentes, et la plupart des flux internes restent en v2.</li>
+<li>« Compatible HL7, donc ça marchera » : HL7 v2 est très souple (beaucoup de champs facultatifs, segments Z). Deux logiciels « compatibles HL7 » ne se comprennent pas forcément : il faut un profil (IHE PAM, extension française) et une spécification d'interface écrite et testée.</li>
+<li>\r contre \n : un message recopié dans un éditeur peut voir ses fins de ligne changées, et le destinataire le rejette.</li>
+<li>Les accents : un message déclaré en ISO-8859-15 mais envoyé en UTF-8 donne des « Ã© » dans les noms des patients. Vérifier MSH-18.</li>
+<li>L'ordre des messages compte : une mutation (A02) qui arrive avant l'admission (A01) sera rejetée. C'est pour ça que beaucoup d'interfaces traitent les messages un par un, dans l'ordre, au prix d'un blocage si l'un d'eux est en erreur.</li>
+<li>Les annulations (A11, A12, A13…) et les fusions (A40) sont les messages les plus délicats à tester, et les plus souvent oubliés.</li>
+<li>Données de santé en clair : MLLP n'est pas chiffré. Sur un réseau interne segmenté c'est encore courant, mais dès qu'on sort de l'établissement il faut un tunnel (VPN, TLS) : ça rejoint tes leçons sur les réseaux et sur le RGPD/HDS.</li>
+<li>« Mirth est gratuit » : ce n'est plus vrai depuis la 4.6 ; un établissement qui veut rester en libre doit rester en 4.5.2 ou migrer vers Open Integration Engine.</li>
+</ul>
+<h3>8. Pour aller plus loin</h3>
+<ul>
+<li>L'extension française de IHE PAM (publiée par Interop'Santé, en PDF sur <a href="https://www.interopsante.org/">interopsante.org</a>) : lis surtout les parties sur PID, PV1, ZBE et l'INS.</li>
+<li>Pratique : lance Open Integration Engine dans un conteneur Docker (leçon du 24/11 !), crée un canal qui écoute en MLLP, envoie-lui le message ADT ci-dessus et transforme-le en JSON. C'est exactement le genre d'exercice qu'on peut te demander en entretien technique.</li>
+<li>Le CI-SIS sur <a href="https://esante.gouv.fr/produits-services/ci-sis">esante.gouv.fr</a> et la plateforme de tests Gazelle (<a href="https://interop.esante.gouv.fr/">interop.esante.gouv.fr</a>), où les éditeurs testent leurs messages HL7 v2 (par exemple la création d'une identité avec INS).</li>
+</ul>
+<h3>🔁 Question de révision(les expressions régulières, leçon du 1/12)</h3>
+<p>Que trouve exactement la regex ^\d{5}$ ? Et pourquoi, sans les ancres ^ et $, trouverait-elle aussi une correspondance dans « 123456789 » ? Bonus en lien avec aujourd'hui : écris une regex qui reconnaît un type de message comme ADT^A01 ou ADT^A40 (attention : ^ est un caractère spécial en regex !).</p>
+<p>Demain (jeudi 3/12) : la virtualisation des postes de travail (VDI). Vendredi 4/12 : la cybersécurité hospitalière, avec l'annonce du programme des 7 jours suivants.</p>
+<p class="retour"><a href="#sommaire">↑ Retour au sommaire</a></p>
+</section>
+
+<!-- FICHE 2026-12-03-vdi -->
+<section id="2026-12-03-vdi" class="fiche" aria-labelledby="t-2026-12-03-vdi">
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Systèmes, postes et infrastructure</span></p><p class="date"><time datetime="2026-12-03">Jeudi 3 décembre 2026</time></p><h2 id="t-2026-12-03-vdi">💾 Concept du jour : la VDI, ou virtualisation des postes de travail <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></h2></header>
+<p>Rappel : le programme reste décalé de deux jours après ta pause des 29 et 30/11. Aujourd'hui la VDI, demain (vendredi 4/12) la cybersécurité hospitalière, avec le programme des 7 jours suivants.</p>
+<h3>1. Définition</h3>
+<p>La VDI (Virtual Desktop Infrastructure, ou infrastructure de bureaux virtuels) consiste à faire tourner le poste de travail Windows (ou Linux) non pas sur l'ordinateur posé sur le bureau, mais sur un serveur du datacenter. L'appareil de l'utilisateur ne fait plus qu'afficher l'image de l'écran et envoyer le clavier, la souris, le son et les périphériques (imprimante, lecteur de carte, scanner). Il faut distinguer trois familles qu'on regroupe souvent sous le nom de « virtualisation du poste » :</p>
+<ul>
+<li>VDI au sens strict : une machine virtuelle (VM) par utilisateur, avec son propre Windows 10/11.</li>
+<li>Bureaux ou applications publiés (RDS, Citrix Virtual Apps) : un seul Windows Server partagé par des dizaines d'utilisateurs, chacun avec sa session. Moins cher, mais tout le monde partage le même système.</li>
+<li>DaaS (Desktop as a Service) : la même chose, louée dans le cloud (Azure Virtual Desktop, Windows 365, Amazon WorkSpaces). Ça rejoint ta leçon sur IaaS/PaaS/SaaS.</li>
+</ul>
+<h3>2. Origine et histoire</h3>
+<ul>
+<li>Années</li>
+<li>1960-1980 : le modèle « terminal + ordinateur central ». Des terminaux « idiots » (comme le VT100) affichent ce que calcule un mainframe. La VDI, c'est un retour à cette idée, avec une interface graphique.</li>
+<li>1989 : création de Citrix par Ed Iacobucci, un ancien d'IBM. Citrix sort WinFrame (1995), qui permet à plusieurs utilisateurs d'ouvrir des sessions sur un même Windows NT, puis MetaFrame. Microsoft rachète une licence de cette technologie pour créer Windows NT 4.0 Terminal Server Edition (1998), ancêtre des services RDS et du protocole RDP.</li>
+<li>Années</li>
+<li>2000 : les hyperviseurs. VMware (ESX) rend la virtualisation des serveurs banale ; on se dit alors : « et si on virtualisait aussi chaque PC ? ». VMware lance sa solution VDI vers</li>
+<li>2006-2008, qui deviendra VMware View puis Horizon. Citrix répond avec XenDesktop.</li>
+<li>Années</li>
+<li>2010-2020 : le cloud et le télétravail. Microsoft lance Windows Virtual Desktop (2019), renommé Azure Virtual Desktop, puis Windows 365 (2021). La crise du Covid en</li>
+<li>2020 fait exploser les déploiements.</li>
+<li>Ces dernières années, le marché a beaucoup bougé : Broadcom a racheté VMware fin</li>
+<li>2023 et a revendu la branche postes de travail, qui est devenue Omnissa en</li>
+<li>2024 (Horizon s'appelle donc désormais Omnissa Horizon). Citrix a été racheté et fusionné avec Tibco dans Cloud Software Group (2022). Les deux changements ont amené des hausses de prix et des changements de licences, et poussé certains hôpitaux à réfléchir à d'autres solutions.</li>
+</ul>
+<h3>3. Fonctionnement détaillé</h3>
+<p>Une architecture VDI typique comprend ces briques, de l'utilisateur vers le datacenter :</p>
+<ul>
+<li>Le client : un client léger (thin client, de marques comme IGEL, Dell Wyse ou HP), un vieux PC recyclé, un portable, ou un simple navigateur (client HTML5). Il fait tourner un récepteur : Citrix Workspace App, Omnissa Horizon Client, Windows App / client Bureau à distance.</li>
+<li>La passerelle (Citrix NetScaler Gateway, Unified Access Gateway chez Omnissa, RD Gateway chez Microsoft) : la seule porte exposée vers Internet pour le télétravail. Elle chiffre les flux en TLS sur le port 443 (leçon HTTPS !).</li>
+<li>Le broker (courtier de connexions : Citrix Delivery Controller, Horizon Connection Server, RD Connection Broker) : il authentifie l'utilisateur via l'Active Directory (leçon du 27/11 : Kerberos, groupes, GPO), regarde à quels bureaux il a droit, et l'envoie vers une VM libre ou vers sa session déjà ouverte.</li>
+<li>Les hôtes de virtualisation : des serveurs physiques avec un hyperviseur de type 1 (VMware ESXi, Microsoft Hyper-V, Citrix Hypervisor, Nutanix AHV, ou KVM/Proxmox côté libre). Ils font tourner les VM des utilisateurs. Un hyperviseur de type 1 s'installe directement sur le matériel ; un type 2 (VirtualBox) s'installe dans un système existant.</li>
+<li>Le stockage, très sollicité (souvent du SSD/NVMe ou de l'hyperconvergé), et les profils utilisateurs (souvent FSLogix, qui range tout le profil Windows dans un disque virtuel VHDX monté à l'ouverture de session).</li>
+</ul>
+<h4>Persistant ou non persistant ?</h4>
+
+<ul>
+<li>Persistant : chaque utilisateur garde « sa » VM, avec ses modifications. C'est simple à comprendre mais ça coûte cher en stockage et en mises à jour.</li>
+<li>Non persistant (pooled) : toutes les VM sont des clones d'une image maître (golden image). À la déconnexion, la VM est remise à zéro ; seul le profil (FSLogix) suit l'utilisateur. Pour mettre à jour 500 postes, on met à jour une seule image et on redéploie. C'est le modèle le plus courant à l'hôpital.</li>
+</ul>
+<h4>Le protocole d'affichage, le cœur du système</h4>
+<p>Ce qui voyage sur le réseau, ce n'est pas le fichier ou l'application, mais des images compressées de l'écran dans un sens, les frappes et clics dans l'autre.</p>
+<p>Les principaux protocoles :</p>
+<div class="table" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">Protocole</th><th scope="col">Éditeur</th><th scope="col">Port(s) par défaut</th></tr></thead><tbody><tr><th scope="row">RDP</th><td>Microsoft</td><td>TCP/UDP 3389</td></tr><tr><th scope="row">ICA / HDX</th><td>Citrix</td><td>TCP 1494, 2598 (fiabilité de session), UDP (EDT)</td></tr><tr><th scope="row">Blast Extreme (et l'ancien PCoIP)</th><td>Omnissa (ex-VMware)</td><td>443 / 8443, PCoIP 4172</td></tr></tbody></table></div>
+<p>Ces protocoles savent passer en UDP quand le réseau le permet (leçon du 26/11 : UDP pardonne mieux la latence pour de l'affichage en continu) et rediriger les périphériques : USB, impression, micro, webcam, lecteurs de cartes à puce.</p>
+<h3>4. Exemple concret</h3>
+<h4>a) Se connecter à un bureau Windows depuis ton Ubuntu</h4>
+<div class="code"><span class="lang" aria-hidden="true">bash</span><pre tabindex="0" role="region" aria-label="Exemple de code (bash)"><code class="language-bash">sudo apt install freerdp2-x11   # ou Remmina, plus graphique
+xfreerdp /v:bureau.exemple.local /u:bmaestria /d:HOPITAL /dynamic-resolution /smartcard
+</code></pre></div>
+<p>/v: le serveur, /u: l'identifiant, /d: le domaine Active Directory ; /dynamic-resolution adapte l'écran quand tu redimensionnes la fenêtre ; /smartcard redirige ton lecteur de carte, exactement le mécanisme utilisé pour la carte CPS.</p>
+<h4>b) Premier diagnostic de support N2 : « le bureau virtuel ne s'ouvre pas »</h4>
+<p>Un petit script Python qui teste si les ports de la chaîne VDI répondent (même logique que ss ou curl vus le 26/11) :</p>
+<div class="code"><span class="lang" aria-hidden="true">python</span><pre tabindex="0" role="region" aria-label="Exemple de code (python)"><code class="language-python">import socket
+
+cibles = [
+    ("passerelle.hopital.fr", 443),   # passerelle / portail
+    ("vda01.hopital.local", 1494),    # Citrix ICA
+    ("vda01.hopital.local", 2598),    # Citrix session reliability
+    ("rds01.hopital.local", 3389),    # RDP
+]
+for hote, port in cibles:
+    try:
+        with socket.create_connection((hote, port), timeout=3):
+            print(f"OK    {hote}:{port}")
+    except OSError as e:
+        print(f"ÉCHEC {hote}:{port} -&gt; {e}")
+</code></pre></div>
+<p>C'est exactement le raisonnement « par couches » qu'on attend d'un technicien N2.</p>
+<h3>5. Usages réels, surtout à l'hôpital</h3>
+<p>La VDI est très répandue dans les hôpitaux français, souvent avec Citrix :</p>
+<ul>
+<li>La session qui suit le soignant (follow-me desktop, ou session itinérante) : tu te connectes en salle de naissance, tu passes ta carte ou ton badge sur le lecteur d'un autre poste aux urgences gynécologiques… et tu retrouves exactement ta session, DPI ouvert sur le même dossier. Des solutions comme Imprivata (tap-and-go) ou les e-SSO vus le 27/11 automatisent cette reconnexion.</li>
+<li>La carte CPS en VDI : la carte est lue sur le poste physique, mais le DPI tourne dans la VM. Il faut donc une redirection de carte à puce, et les bons composants (Cryptolib CPS, ou e-CPS / Pro Santé Connect) installés dans l'image maître. C'est une source classique de tickets : « ma CPS n'est pas reconnue depuis la mise à jour de l'image ».</li>
+<li>Postes partagés 24 h/24 : un seul poste en salle de soins, utilisé à tour de rôle par toute l'équipe, sans laisser de données en local.</li>
+<li>Accès à distance pour les médecins d'astreinte ou le personnel administratif (codage PMSI, DIM) en télétravail : les données de santé ne quittent jamais le datacenter (ou l'hébergeur HDS), seule l'image de l'écran sort.</li>
+<li>Applications anciennes : un vieux logiciel de laboratoire qui ne tourne que sur un ancien Windows peut être « publié » depuis une VM isolée.</li>
+</ul>
+<h3>6. Lien avec ton profil</h3>
+<p>En tant que Référente DPI et formatrice, tu as très probablement déjà utilisé un DPI « dans Citrix » sans le savoir : l'icône du récepteur, le message « Connexion en cours… », la session figée quand le Wi-Fi décroche. Pour un poste de support N1/N2 en santé numérique, la VDI est un incontournable des fiches de poste : « connaissance des environnements Citrix / VMware Horizon / RDS appréciée ».</p>
+<p>Savoir expliquer la différence entre un problème du poste, du réseau, de la session ou de l'application, c'est un vrai atout en entretien. Formulation utilisable sur un CV : « Accompagnement des utilisateurs du DPI en environnement virtualisé (bureaux publiés) : diagnostic de premier niveau des problèmes d'ouverture de session et de redirection de carte CPS. », uniquement si ça correspond à ce que tu as réellement vécu.</p>
+<h3>7. Pièges et idées reçues</h3>
+<ul>
+<li>« La VDI coûte moins cher que des PC. » Rarement vrai : serveurs, stockage rapide, licences (Citrix/Omnissa, plus les licences Windows spécifiques à la VDI) et compétences. On la choisit pour la centralisation, la sécurité et la mobilité, pas pour économiser.</li>
+<li>« La VDI protège de tout. » Non. Si l'Active Directory est compromis, toutes les sessions le sont. Et la passerelle exposée sur Internet est une cible de choix : la faille « Citrix Bleed » (CVE-2023-4966, NetScaler) a permis en 2023 de voler des jetons de session et a été utilisée par des groupes de rançongiciels. Sans les correctifs, c'est la porte d'entrée idéale (on en reparle demain).</li>
+<li>La latence est l'ennemie. Au-delà d'environ 100-150 ms, la frappe paraît « collante ». Le Wi-Fi saturé d'un service est souvent le vrai coupable, pas le serveur.</li>
+<li>Les « tempêtes » de démarrage et de connexion (boot storm / logon storm) : à 7 h, au changement d'équipe, tout le monde se connecte en même temps et le stockage s'écroule. On anticipe en pré-démarrant les VM.</li>
+<li>Visio, webcam, vidéo : le flux vidéo qui fait l'aller-retour vers le datacenter sature tout. Il faut des optimisations spécifiques (par exemple pour Teams), sinon la téléconsultation devient impossible.</li>
+<li>Profils corrompus : un profil FSLogix verrouillé ou plein est l'une des premières causes de « session temporaire » ou de bureau vide. Un grand classique en N2.</li>
+<li>Périphériques : imprimantes d'étiquettes, lecteurs de codes-barres, signature électronique… chaque périphérique redirigé est un point de panne potentiel.</li>
+</ul>
+<h3>8. Pour aller plus loin</h3>
+<ul>
+<li>Pratique sur ton Ubuntu : installe Remmina et connecte-toi en RDP à une VM Windows d'évaluation (Microsoft en propose des gratuites pendant 90 jours) lancée dans VirtualBox. Observe la différence entre un affichage à 30 ms et une connexion volontairement ralentie.</li>
+<li>Formations gratuites : le <a href="https://learn.microsoft.com/fr-fr/training/paths/azure-virtual-desktop/">parcours Microsoft Learn sur Azure Virtual Desktop</a> (concepts : pool d'hôtes, image, FSLogix), très bien fait et en français.</li>
+<li>Côté santé : cherche les retours d'expérience de DSI hospitalières (GHT, CHU) sur la « session itinérante » et l'authentification par carte CPS en environnement virtualisé ; regarde aussi la doctrine de l'ANS sur la e-CPS et Pro Santé Connect, qui simplifient l'authentification en VDI.</li>
+</ul>
+<h3>🔁 Question de révision(HL7 v2 et les moteurs d'interfaces, leçon du 2/12)</h3>
+<p>Dans le segment PID|1||123456^^^HOPITAL^PI|DUPONT^MARIE, quel est le rôle des caractères | et ^ ? Dans quel champ se trouve le nom du patient ? Un moteur d'interfaces reçoit un message ADT^A03. De quel événement s'agit-il, et que veulent dire les accusés de réception AA et AE ? Bonus : pourquoi le flux MLLP qui transporte ces messages ne doit-il jamais traverser Internet sans protection ?</p>
+<p>Demain (vendredi 4/12) : la cybersécurité hospitalière, avec l'annonce du programme des 7 jours suivants.</p>
+<p class="retour"><a href="#sommaire">↑ Retour au sommaire</a></p>
+</section>
+
+<!-- FICHE 2026-12-04-cybersecurite-hospitaliere -->
+<section id="2026-12-04-cybersecurite-hospitaliere" class="fiche" aria-labelledby="t-2026-12-04-cybersecurite-hospitaliere">
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Identités et sécurité</span></p><p class="date"><time datetime="2026-12-04">Vendredi 4 décembre 2026</time></p><h2 id="t-2026-12-04-cybersecurite-hospitaliere">💾 Concept du jour : la cybersécurité hospitalière <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></h2></header>
+<p>Rappel : c'est la dernière leçon du programme décalé après ta pause des 29 et 30/11. Le programme des 7 prochains jours est à la fin.</p>
+<h3>1. Définition</h3>
+<p>La cybersécurité hospitalière regroupe tout ce qu'un établissement de santé fait pour protéger son système d'information (SI) et, à travers lui, la continuité des soins. On vise les trois mêmes objectifs que partout ailleurs, la triade DIC :</p>
+<ul>
+<li>Disponibilité : le DPI, le PACS (imagerie), le labo, la pharmacie doivent marcher 24 h/24 ;</li>
+<li>Intégrité : une dose, un résultat, une allergie ne doivent pas être modifiés à l'insu de tous ;</li>
+<li>Confidentialité : les données de santé sont des données « sensibles » au sens du RGPD (leçon HDS/RGPD).</li>
+</ul>
+<p>La particularité de l'hôpital : ici, une panne informatique peut devenir un risque pour les patients. Le premier critère n'est pas « combien ça coûte », mais « est-ce qu'on peut encore soigner, et comment ».</p>
+<h3>2. Origine et histoire</h3>
+<ul>
+<li>Mai</li>
+<li>2017 : WannaCry. Un ver rançongiciel exploite une faille de Windows (SMBv1) et paralyse des dizaines d'établissements du NHS britannique : opérations annulées, ambulances déroutées. Le monde de la santé découvre qu'il n'est pas épargné.</li>
+<li>2016, en France : la déclaration devient obligatoire. Le décret n°</li>
+<li>2016-1214 oblige les établissements à signaler leurs incidents graves de sécurité des SI. Les signalements arrivent à l'ANS, où le CERT Santé les analyse et aide les établissements touchés.</li>
+<li>2018 : directive NIS 1. Les plus gros établissements deviennent « opérateurs de services essentiels », avec des règles de sécurité imposées par l'ANSSI.</li>
+<li>Novembre</li>
+<li>2019 : CHU de Rouen. Rançongiciel, retour au papier pendant plusieurs jours.</li>
+<li>Septembre</li>
+<li>2020 : Düsseldorf. Une patiente meurt pendant un transfert lié à une cyberattaque. L'enquête n'a finalement pas établi de lien de cause à effet, mais l'affaire a marqué les esprits.</li>
+<li>Février</li>
+<li>2021 : Dax et Villefranche-sur-Saône. Deux hôpitaux touchés à quelques jours d'écart, en pleine crise Covid.</li>
+<li>Août</li>
+<li>2022 : Corbeil-Essonnes (CHSF). Le groupe LockBit réclame 10 millions de dollars, puis 1 million. L'hôpital ne paie pas ; des données de patients et de personnels sont publiées.</li>
+<li>2024 : Armentières (février) et Cannes (avril). À Cannes, après le refus de payer, LockBit publie 61 Go de données : bilans médicaux, cartes d'identité, RIB, bulletins de salaire.</li>
+<li>Décembre</li>
+<li>2023 : programme CaRE (Cybersécurité accélération et Résilience des Établissements). Objectif affiché : 750 M€ d'ici</li>
+<li>2027, piloté par la DNS et l'ANS, relayé par les ARS. Les financements sont versés quand des objectifs vérifiés sont atteints : annuaires techniques et exposition sur Internet (domaine 1), continuité et reprise d'activité (domaine 2), identification électronique (HospiConnect).</li>
+<li>Novembre</li>
+<li>2026 : l'actualité. Le CHU de la Guadeloupe est en plan blanc depuis le 22/11 après un rançongiciel confirmé par l'ANSSI. Chirurgie, chimiothérapie et radiothérapie sont perturbées, et une piste évoque un prestataire compromis. Le CHU de Bordeaux a subi une intrusion le 23/11 : environ 30 Go exfiltrés, dont 2 Go issus du dossier patient informatisé, sans arrêt des soins.</li>
+<li>Côté loi : la directive européenne NIS 2 (2022/2555) fait passer le nombre d'entités concernées en France d'environ 500 à environ 15 000, dont beaucoup d'établissements de santé. Le projet de loi « Résilience » qui la transpose a été adopté par le Sénat le 12/03/2025, puis par l'Assemblée avec modifications le 17/11/2026. Une commission mixte paritaire est prévue le 10 décembre. Au 4/12, la loi n'est donc pas encore promulguée. Les chiffres (rapport</li>
+<li>2025 de l'Observatoire du CERT Santé) : 764 signalements venant de 606 établissements, environ 400 incidents d'origine malveillante (+22 %), 28 rançongiciels (−30 %). 38 % des signalements ont entraîné un mode dégradé ou une interruption des soins. Pourquoi l'hôpital est une cible facile Un SI très hétérogène : des centaines d'applications, des logiciels métiers anciens, et des équipements biomédicaux (échographes, automates, IRM) qui tournent parfois sur des Windows plus mis à jour, car le fabricant ne certifie pas les correctifs. Le 24 h/24 : on ne peut pas tout couper pour patcher un dimanche. Chaque arrêt doit être négocié avec les services. Beaucoup de prestataires avec des accès à distance (maintenance biomédicale, éditeurs), d'où la piste guadeloupéenne. Les comptes partagés (« IDE_URGENCES », mot de passe sur un post-it) et la pression du temps clinique. Des données qui ont de la valeur : un dossier médical se revend et sert au chantage, contrairement à une carte bancaire qu'on peut faire opposer. Des budgets et des équipes réduits : beaucoup d'établissements n'ont pas de RSSI à plein temps.</li>
+</ul>
+<h3>3. Fonctionnement détaillé d'une attaque par rançongiciel</h3>
+<p>On décrit souvent l'attaque comme une chaîne (kill chain). La casser à n'importe quel maillon suffit.</p>
+<ul>
+<li>Accès initial. Hameçonnage (leçon HTTPS/hameçonnage), identifiants volés par un infostealer sur un PC personnel, VPN ou portail sans double authentification, faille sur un équipement exposé. Exemple : Citrix Bleed (leçon VDI d'hier).</li>
+<li>Installation et reconnaissance. L'attaquant pose un outil de contrôle à distance, puis cartographie le réseau et l'Active Directory (leçon du 27/11) : qui est admin, où sont les serveurs, où sont les sauvegardes.</li>
+<li>Élévation de privilèges et mouvement latéral. Il vole des mots de passe en mémoire, rebondit de poste en poste (RDP, SMB) jusqu'à obtenir un compte admin du domaine.</li>
+<li>Exfiltration. Il copie des dizaines de Go vers l'extérieur. C'est la double extorsion : « paie, sinon on publie » (Corbeil, Cannes, sans doute Bordeaux).</li>
+<li>Sabotage des sauvegardes. Il supprime les clichés, chiffre les serveurs de sauvegarde accessibles en ligne (leçon 3-2-1).</li>
+<li>Chiffrement. Souvent la nuit ou le week-end, pour un maximum de dégâts avant la réaction. Tout s'arrête : DPI, labo, imagerie, téléphonie sur IP, badges.</li>
+</ul>
+<p>Entre l'étape 1 et l'étape 6, il peut se passer des jours ou des semaines. C'est autant de temps pendant lequel on peut détecter l'attaque. Comment on se défend L'hygiène de base (guide d'hygiène informatique de l'ANSSI, 42 mesures) : correctifs, inventaire, suppression des comptes inutiles, mots de passe uniques.</p>
+<p>La double authentification partout où on entre de l'extérieur (VPN, messagerie, VDI, accès prestataires), et pour tous les comptes d'administration. Réduire l'exposition sur Internet (domaine 1 de CaRE) : ne rien laisser exposé sans raison, surveiller ce qui l'est. La segmentation réseau : VLAN séparés pour le biomédical, la bureautique, les serveurs, le Wi-Fi invité, avec un pare-feu entre eux (leçon TCP/IP).</p>
+<p>Le modèle en tiers de l'AD : un compte admin du domaine ne se connecte jamais sur un poste utilisateur. La détection : EDR sur les postes, centralisation des journaux, SOC (interne ou mutualisé au niveau régional). Des sauvegardes hors ligne et testées, avec un PCA/PRA (domaine 2 de CaRE, RPO/RTO de la leçon 3-2-1).</p>
+<p>Le mode dégradé : procédures papier prêtes à l'emploi (prescriptions, plans de soins, identitovigilance), exercices de crise réguliers, liste des patients et des traitements imprimée ou sur un poste isolé. L'encadrement des prestataires : accès nominatifs, limités dans le temps, tracés, avec double authentification.</p>
+<p>Les bons réflexes en cas d'incident : isoler sans éteindre (on garde des traces), signaler au CERT Santé, prévenir l'ARS, l'ANSSI et la CNIL (72 h en cas de violation de données), porter plainte. Et ne pas payer : c'est la doctrine officielle française.</p>
+<h4>Comment on se défend</h4>
+<ul>
+<li>L'hygiène de base (guide d'hygiène informatique de l'ANSSI, 42 mesures) : correctifs, inventaire, suppression des comptes inutiles, mots de passe uniques.</li>
+<li>La double authentification partout où on entre de l'extérieur (VPN, messagerie, VDI, accès prestataires), et pour tous les comptes d'administration.</li>
+<li>Réduire l'exposition sur Internet (domaine 1 de CaRE) : ne rien laisser exposé sans raison, surveiller ce qui l'est.</li>
+<li>La segmentation réseau : VLAN séparés pour le biomédical, la bureautique, les serveurs, le Wi-Fi invité, avec un pare-feu entre eux (leçon TCP/IP).</li>
+<li>Le modèle en tiers de l'AD : un compte admin du domaine ne se connecte jamais sur un poste utilisateur.</li>
+<li>La détection : EDR sur les postes, centralisation des journaux, SOC (interne ou mutualisé au niveau régional).</li>
+<li>Des sauvegardes hors ligne et testées, avec un PCA/PRA (domaine 2 de CaRE, RPO/RTO de la leçon 3-2-1).</li>
+<li>Le mode dégradé : procédures papier prêtes à l'emploi (prescriptions, plans de soins, identitovigilance), exercices de crise réguliers, liste des patients et des traitements imprimée ou sur un poste isolé.</li>
+<li>L'encadrement des prestataires : accès nominatifs, limités dans le temps, tracés, avec double authentification.</li>
+<li>Les bons réflexes en cas d'incident : isoler sans éteindre (on garde des traces), signaler au CERT Santé, prévenir l'ARS, l'ANSSI et la CNIL (72 h en cas de violation de données), porter plainte. Et ne pas payer : c'est la doctrine officielle française.</li>
+</ul>
+<h3>4. Exemple concret : repérer une « pulvérisation de mots de passe »</h3>
+<p>Le password spraying consiste à tester un seul mot de passe courant (« Hopital2026! ») sur des centaines de comptes, pour ne jamais déclencher le verrouillage d'un compte. Sous Windows, chaque échec de connexion laisse un événement 4625 dans le journal de sécurité (4624 pour une connexion réussie, 4740 pour un verrouillage). Imaginons un export CSV des événements 4625 du contrôleur de domaine (horodatage;compte;ip_source) :</p>
+<div class="code"><span class="lang" aria-hidden="true">python</span><pre tabindex="0" role="region" aria-label="Exemple de code (python)"><code class="language-python">import csv
+from collections import defaultdict
+from datetime import datetime, timedelta
+
+FENETRE = timedelta(minutes=30)
+SEUIL_COMPTES = 15  # au-delà, une IP qui échoue sur autant de comptes est suspecte
+
+echecs = defaultdict(list)  # ip -&gt; liste de (heure, compte)
+with open("echecs_4625.csv", newline="", encoding="utf-8") as f:
+    for ligne in csv.DictReader(f, delimiter=";"):
+        heure = datetime.fromisoformat(ligne["horodatage"])
+        echecs[ligne["ip_source"]].append((heure, ligne["compte"].lower()))
+
+for ip, evenements in echecs.items():
+    evenements.sort()
+    debut = 0
+    for fin in range(len(evenements)):
+        # on fait glisser une fenêtre de 30 minutes
+        while evenements[fin][0] - evenements[debut][0] &gt; FENETRE:
+            debut += 1
+        comptes = {c for _, c in evenements[debut:fin + 1]}
+        if len(comptes) &gt;= SEUIL_COMPTES:
+            print(f"⚠️ {ip} : échecs sur {len(comptes)} comptes différents "
+                  f"entre {evenements[debut][0]:%H:%M} et {evenements[fin][0]:%H:%M}")
+            break
+</code></pre></div>
+<p>Ce qu'il faut retenir : une IP qui échoue 50 fois sur un seul compte, c'est souvent un utilisateur qui a oublié son mot de passe (ou un vieux mot de passe resté enregistré sur un smartphone). Une IP qui échoue 1 ou 2 fois sur 40 comptes différents, c'est une attaque. Un SOC fait exactement ce genre de corrélation, mais à grande échelle et en temps réel.</p>
+<h3>6. Lien avec ton profil</h3>
+<ul>
+<li>Référente DPI : c'est toi qui sais comment le service soigne quand le DPI tombe. Les procédures dégradées, l'identitovigilance sur papier puis la ressaisie au redémarrage (et ses erreurs), c'est un vrai sujet de cybersécurité, et un argument fort en entretien.</li>
+<li>Support N1/N2 : le support est souvent le premier détecteur. « Plusieurs utilisateurs ont leur compte verrouillé ce matin », « un e-mail bizarre de la DRH », « mon écran affiche un message en anglais »… Savoir escalader vite vers le RSSI fait partie du métier. En entretien, on peut te demander : « Que faites-vous si un utilisateur vous signale qu'il a cliqué sur un lien suspect ? » Bonne réponse : débrancher le câble réseau ou couper le Wi-Fi sans éteindre le poste, changer le mot de passe depuis un autre poste, prévenir le RSSI, tracer dans le ticket.</li>
+<li>DIM/PMSI : les données du DIM sont parmi les plus sensibles de l'hôpital, et un arrêt du SI bloque aussi le codage et donc la facturation (T2A).</li>
+<li>Tes sites : les mêmes mécanismes s'appliquent en petit. Les tentatives sur wp-login.php de homeocratie.com dans ~/ik-logs, c'est du brute force ou du spraying. Et tes adresses contact@ de reperes-sf et REPERES-parents recevront tôt ou tard de l'hameçonnage ciblé.</li>
+</ul>
+<h3>7. Pièges et idées reçues</h3>
+<ul>
+<li>« On est trop petits pour intéresser les pirates. » Faux : la plupart des attaques sont opportunistes. Le rapport 2025 montre que les rançongiciels touchent surtout le médico-social (EHPAD, structures plus petites).</li>
+<li>« La cybersécurité, c'est l'affaire de la DSI. » La majorité des accès initiaux passent par un humain ou un identifiant.</li>
+<li>« Nos sauvegardes nous protègent. » Seulement si elles sont hors ligne, testées et restaurables dans un délai compatible avec les soins. Et elles ne servent à rien contre la publication des données volées.</li>
+<li>« Payer permet de tout récupérer. » Rien ne le garantit, les données peuvent quand même fuiter, et on finance la prochaine attaque.</li>
+<li>« Un incident à impact sur les soins, c'est forcément un pirate. » Non : selon le CERT Santé, seulement 25 % des incidents qui ont dégradé les soins en 2025 étaient malveillants. Le reste, ce sont des pannes, des erreurs, des défaillances de prestataires. La résilience compte autant que la défense.</li>
+<li>« On a un antivirus, on est protégés. » L'attaquant utilise surtout des outils légitimes (RDP, PowerShell, comptes valides). Il faut détecter des comportements, pas seulement des fichiers.</li>
+<li>« Le mode dégradé, on verra le jour J. » Sans exercice, personne ne retrouve le classeur papier à 3 h du matin.</li>
+</ul>
+<h3>8. Pour aller plus loin</h3>
+<ul>
+<li>Le rapport 2025 de l'Observatoire des incidents sur <a href="https://cyberveille.esante.gouv.fr/">cyberveille.esante.gouv.fr</a> (portail du CERT Santé) : chiffres, exemples anonymisés, recommandations. Tu y trouveras aussi les alertes de vulnérabilités hebdomadaires.</li>
+<li>Le <a href="https://cyber.gouv.fr/publications/guide-dhygiene-informatique">guide d'hygiène informatique de l'ANSSI</a> (cyber.gouv.fr) et le MOOC gratuit <a href="https://secnumacademie.gouv.fr/">SecNumacadémie</a> de l'ANSSI, qui donne une attestation à valoriser sur ton CV.</li>
+<li>Suivre le dossier CaRE sur <a href="https://esante.gouv.fr/produits-services/cybersecurite/programme-care">esante.gouv.fr</a> et la fin du parcours de la loi Résilience/NIS 2 (CMP le 10/12) : tu pourras en parler en entretien, c'est d'actualité.</li>
+</ul>
+<h3>🔁 Question de révision(la VDI, leçon du 3/12)</h3>
+<p>Quelle est la différence entre un bureau virtuel persistant et un bureau non persistant ? Lequel est le plus adapté à un poste partagé aux urgences, et pourquoi ? Bonus en lien avec aujourd'hui : pourquoi une faille comme Citrix Bleed est-elle si dangereuse pour un hôpital qui a centralisé tous ses bureaux en VDI ?</p>
+<h3>📅 Programme des 7 prochains jours</h3>
+<ul>
+<li>Samedi 5/12 : l'e-mail sous le capot (SMTP, IMAP, et SPF/DKIM/DMARC pour tes adresses contact@)</li>
+<li>Dimanche 6/12 : PowerShell et l'administration Windows</li>
+<li>Lundi 7/12 : la supervision et les journaux (syslog, Zabbix, Grafana)</li>
+<li>Mardi 8/12 : déployer un logiciel de santé (environnements, recette, mise en production, maintien en condition opérationnelle)</li>
+<li>Mercredi 9/12 : Unicode et les encodages (pourquoi « Ã© » apparaît à la place de « é »)</li>
+<li>Jeudi 10/12 : les terminologies de santé (SNOMED CT, LOINC, CIM-11)</li>
+<li>Vendredi 11/12 : Excel avancé et Power Query pour le DIM, avec le programme de la semaine suivante</li>
+</ul>
+<p class="retour"><a href="#sommaire">↑ Retour au sommaire</a></p>
+</section>
+
+<!-- FICHE 2026-12-05-email-smtp-spf-dkim-dmarc -->
+<section id="2026-12-05-email-smtp-spf-dkim-dmarc" class="fiche" aria-labelledby="t-2026-12-05-email-smtp-spf-dkim-dmarc">
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Réseaux et Internet</span></p><p class="date"><time datetime="2026-12-05">Samedi 5 décembre 2026</time></p><h2 id="t-2026-12-05-email-smtp-spf-dkim-dmarc">💾 Concept du jour : l'e-mail sous le capot (SMTP, IMAP, SPF, DKIM, DMARC) <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></h2></header>
+<p>Première leçon du programme annoncé hier : aujourd'hui l'e-mail, demain PowerShell.</p>
+<h3>1. Définition</h3>
+<p>Un e-mail n'est pas un message qui « part » de ta boîte et « arrive » chez quelqu'un. Il passe de serveur en serveur, et chaque étape suit un protocole : SMTP (Simple Mail Transfer Protocol) sert à envoyer et à transporter le message de serveur en serveur. IMAP (Internet Message Access Protocol) et POP3 servent à lire le courrier déposé dans ta boîte.</p>
+<p>SPF, DKIM et DMARC sont trois enregistrements DNS (ta leçon du DNS sert ici) qui permettent au destinataire de vérifier qu'un message envoyé « au nom de » reperes-sf.fr vient vraiment de reperes-sf.fr. Une image utile : SMTP, c'est La Poste. IMAP, c'est ta boîte aux lettres, que tu consultes depuis plusieurs endroits.</p>
+<p>SPF, DKIM et DMARC, ce sont le registre des facteurs autorisés, le cachet de cire sur l'enveloppe et la consigne donnée au guichet en cas de fraude.</p>
+<h3>2. Origine et histoire</h3>
+<ul>
+<li>1971 : Ray Tomlinson envoie le premier courrier entre deux machines d'ARPANET et choisit le @ pour séparer l'utilisateur de la machine.</li>
+<li>1982 : SMTP (RFC 821, Jon Postel). Le protocole est conçu pour un réseau de chercheurs qui se font confiance : aucune vérification de l'expéditeur. Tout le spam et l'hameçonnage d'aujourd'hui viennent de ce péché originel.</li>
+<li>Version actuelle : RFC</li>
+<li>5321 (2008).</li>
+<li>1984 : POP (puis POP3 en</li>
+<li>1996).</li>
+<li>1986 : IMAP, créé par Mark Crispin à Stanford. IMAP4rev1 (RFC</li>
+<li>3501,</li>
+<li>2003), puis IMAP4rev2 (RFC</li>
+<li>9051,</li>
+<li>2021).</li>
+<li>1996 : MIME (RFC</li>
+<li>2045 et suivantes) permet les accents, les pièces jointes et le HTML dans un format prévu au départ pour du texte ASCII.</li>
+<li>2006 : SPF (RFC</li>
+<li>4408, révisé en RFC</li>
+<li>7208 en</li>
+<li>2014).</li>
+<li>2007 : DKIM, fusion de DomainKeys (Yahoo) et Identified Internet Mail (Cisco).</li>
+<li>Version actuelle : RFC</li>
+<li>6376 (2011).</li>
+<li>2012 : DMARC, créé par un consortium (Google, Microsoft, Yahoo, PayPal…), publié en RFC</li>
+<li>7489 en</li>
+<li>2015, mais seulement comme document « informationnel ».</li>
+<li>Février</li>
+<li>2024 : Gmail et Yahoo exigent SPF, DKIM et DMARC de tout expéditeur qui envoie plus de 5 000 messages par jour.</li>
+<li>Mai</li>
+<li>2025 : Outlook.com fait de même (erreur 550 5.7.515).</li>
+<li>Novembre</li>
+<li>2025 : Gmail durcit l'application et rejette davantage les messages non conformes.</li>
+<li>Mai</li>
+<li>2026 : « DMARCbis ». L'IETF publie enfin DMARC comme vraie norme (Proposed Standard) : RFC</li>
+<li>9989 (le cœur), RFC</li>
+<li>9990 (rapports agrégés), RFC</li>
+<li>9991 (rapports d'échec). Elle remplace la RFC</li>
+<li>7489.</li>
+</ul>
+<h3>3. Fonctionnement détaillé</h3>
+<h4>a) Le trajet d'un e-mail</h4>
+<p>Quand tu écris depuis contact@reperes-sf.fr à une maternité : MUA (Mail User Agent, ton logiciel : Thunderbird, l'appli Infomaniak, Outlook) envoie le message à MSA (Mail Submission Agent), le serveur d'envoi de ton fournisseur, après t'avoir authentifiée (identifiant + mot de passe), sur le port 587 (STARTTLS) ou 465 (TLS direct).</p>
+<p>Le MTA (Mail Transfer Agent) de ton fournisseur interroge le DNS : « quel est l'enregistrement MX du domaine destinataire ? » Il obtient le nom du serveur qui reçoit le courrier de ce domaine. Il lui parle en SMTP sur le port 25 (serveur à serveur). Le serveur destinataire vérifie SPF, DKIM et DMARC, passe le message à l'antispam, puis le MDA (Mail Delivery Agent) le dépose dans la boîte.</p>
+<p>Le destinataire le lit avec IMAP (port 993 en TLS) : les messages restent sur le serveur, synchronisés entre téléphone et ordinateur. POP3 (port 995) les télécharge et, souvent, les efface du serveur : à éviter si on lit sur plusieurs appareils.</p>
+<h4>b) Le dialogue SMTP (oui, c'est du texte !)</h4>
+
+<div class="code"><span class="lang" aria-hidden="true">texte</span><pre tabindex="0" role="region" aria-label="Exemple de code (texte)"><code class="language-plaintext">S: 220 mx.maternite-exemple.fr ESMTP
+C: EHLO mail.infomaniak.com
+S: 250-STARTTLS
+C: STARTTLS                    ← le canal passe en chiffré
+C: MAIL FROM:&lt;bounce@reperes-sf.fr&gt;    ← l'ENVELOPPE (adresse de retour)
+S: 250 OK
+C: RCPT TO:&lt;secretariat@maternite-exemple.fr&gt;
+S: 250 OK
+C: DATA
+S: 354 Go ahead
+C: From: "Repères SF" &lt;contact@reperes-sf.fr&gt;   ← l'EN-TÊTE, ce que l'on voit
+C: To: secretariat@maternite-exemple.fr
+C: Subject: Fiche de transmission
+C:
+C: Bonjour, ...
+C: .
+S: 250 Queued
+C: QUIT
+</code></pre></div>
+<p>Point capital : il y a deux expéditeurs. L'adresse de l'enveloppe (MAIL FROM, aussi appelée Return-Path) sert aux retours d'erreur. L'adresse de l'en-tête (From:) est celle qu'affiche le logiciel. Rien, dans SMTP, n'oblige les deux à correspondre, ni même à être vraies. C'est exactement ce qu'exploitent les escrocs.</p>
+<h4>c) SPF : « qui a le droit d'envoyer pour mon domaine ? »</h4>
+<p>Un enregistrement TXT dans le DNS liste les serveurs autorisés :</p>
+<div class="code"><span class="lang" aria-hidden="true">dns</span><pre tabindex="0" role="region" aria-label="Exemple de code (dns)"><code class="language-plaintext">reperes-sf.fr.  TXT  "v=spf1 include:spf.infomaniak.ch -all"
+</code></pre></div>
+<p>-all : tout le reste doit échouer (fail). ~all = échec « doux » (softfail), ?all = neutre. Le serveur destinataire compare l'IP qui lui parle avec cette liste, pour le domaine de l'enveloppe (MAIL FROM), pas pour le From: visible. Limite : 10 requêtes DNS maximum (chaque include, a, mx compte). Au-delà : erreur permanente.</p>
+<h4>d) DKIM : la signature cryptographique</h4>
+<p>Le serveur d'envoi signe certains en-têtes et le corps du message avec une clé privée. Il ajoute un en-tête :</p>
+<div class="code"><span class="lang" aria-hidden="true">texte</span><pre tabindex="0" role="region" aria-label="Exemple de code (texte)"><code class="language-plaintext">DKIM-Signature: v=1; a=rsa-sha256; d=reperes-sf.fr; s=20241120; h=from:to:subject:date; bh=...; b=...
+</code></pre></div>
+<p>d= : le domaine qui signe ; s= : le sélecteur, qui permet d'avoir plusieurs clés. Le destinataire va chercher la clé publique dans le DNS, à l'adresse &lt;sélecteur&gt;._domainkey.reperes-sf.fr, puis vérifie la signature. Tu reconnais le hachage (SHA-256) de ta leçon sur les mots de passe, et la cryptographie à clé publique de ta leçon sur HTTPS. Si quelqu'un modifie le sujet ou le texte en route, la signature casse.</p>
+<h4>e) DMARC : relier les deux au From: visible, et donner une consigne</h4>
+<p>SPF vérifie l'enveloppe, DKIM vérifie le domaine d=. Aucun des deux ne parle du From: que voit l'humain. DMARC ajoute la notion d'alignement : le message passe DMARC si SPF passe ET son domaine correspond au From:, ou si DKIM passe ET d= correspond au From:.</p>
+<div class="code"><span class="lang" aria-hidden="true">dns</span><pre tabindex="0" role="region" aria-label="Exemple de code (dns)"><code class="language-plaintext">_dmarc.reperes-sf.fr. TXT "v=DMARC1; p=none; rua=mailto:dmarc@reperes-sf.fr"
+</code></pre></div>
+<p>p= : la consigne en cas d'échec : none (ne rien faire, juste observer), quarantine (mettre en spam), reject (refuser). rua= : adresse qui reçoit chaque jour des rapports XML des grands fournisseurs : « voici toutes les IP qui ont envoyé au nom de ton domaine, et leur résultat ». Alignement relaxed (par défaut : news.reperes-sf.fr est aligné avec reperes-sf.fr) ou strict (adkim=s, aspf=s).</p>
+<p>Nouveautés de la RFC 9989 : la balise pct= (appliquer la règle à un pourcentage du courrier) disparaît, remplacée par t=y (mode test) ; une balise np= vise les sous-domaines qui n'existent pas ; le « domaine organisationnel » se trouve désormais par une remontée dans l'arbre DNS et non plus avec la Public Suffix List.</p>
+<h4>f) Le verdict, lisible dans chaque message</h4>
+<p>Dans Gmail (« Afficher l'original ») ou Thunderbird (« Source du message »), cherche l'en-tête :</p>
+<div class="code"><span class="lang" aria-hidden="true">texte</span><pre tabindex="0" role="region" aria-label="Exemple de code (texte)"><code class="language-plaintext">Authentication-Results: mx.google.com; dkim=pass header.d=reperes-sf.fr; spf=pass smtp.mailfrom=reperes-sf.fr; dmarc=pass (p=NONE) header.from=reperes-sf.fr
+</code></pre></div>
+<p>Et les lignes Received: se lisent de bas en haut : c'est le trajet du message, serveur par serveur.</p>
+<h3>4. Exemple concret</h3>
+<h4>a) Contrôler tes domaines depuis ton terminal Ubuntu</h4>
+<div class="code"><span class="lang" aria-hidden="true">bash</span><pre tabindex="0" role="region" aria-label="Exemple de code (bash)"><code class="language-bash">dig +short MX reperes-sf.fr                  # qui reçoit le courrier ?
+dig +short TXT reperes-sf.fr | grep spf1     # l'enregistrement SPF
+dig +short TXT _dmarc.reperes-sf.fr          # la politique DMARC
+
+# La clé DKIM : il faut connaître le sélecteur (visible dans le s= d'un message reçu)
+dig +short TXT &lt;selecteur&gt;._domainkey.reperes-sf.fr
+
+# Voir le serveur d'envoi négocier le chiffrement :
+openssl s_client -connect mail.infomaniak.com:587 -starttls smtp -quiet
+</code></pre></div>
+<p>Fais-le pour les quatre domaines(homeocratie.com, disette.fr, reperes-sf.fr, reperes-parents.fr). Un domaine qui n'envoie jamais de mail (homeocratie.fr ou homeopathie.lu, qui ne font que rediriger) devrait publier v=spf1 -all et v=DMARC1; p=reject : ainsi personne ne peut envoyer d'hameçonnage en son nom.</p>
+<h4>b) Script Python : lire le verdict d'un e-mail</h4>
+<p>Enregistre un message reçu au format .eml (Thunderbird : « Enregistrer sous » ; Gmail : « Télécharger le message »), puis :</p>
+<div class="code"><span class="lang" aria-hidden="true">python</span><pre tabindex="0" role="region" aria-label="Exemple de code (python)"><code class="language-python">#!/usr/bin/env python3
+"""verdict_mail.py : affiche le trajet et l'authentification d'un e-mail (.eml)."""
+import re
+import sys
+from email import policy
+from email.parser import BytesParser
+
+with open(sys.argv[1], "rb") as f:
+    msg = BytesParser(policy=policy.default).parse(f)
+
+print("From (visible) :", msg["From"])
+print("Return-Path    :", msg["Return-Path"])
+print("\n--- Trajet (du premier au dernier serveur) ---")
+for i, hop in enumerate(reversed(msg.get_all("Received", [])), 1):
+    print(f"{i}. {' '.join(str(hop).split())[:110]}")
+
+print("\n--- Verdicts ---")
+for ar in msg.get_all("Authentication-Results", []):
+    for proto in ("spf", "dkim", "dmarc"):
+        m = re.search(rf"\b{proto}=(\w+)", str(ar))
+        if m:
+            print(f"{proto.upper():5} : {m.group(1)}")
+
+sig = msg["DKIM-Signature"]
+if sig:
+    d = re.search(r"\bd=([^;\s]+)", str(sig))
+    s = re.search(r"\bs=([^;\s]+)", str(sig))
+    print("DKIM signé par :", d and d.group(1), "  sélecteur :", s and s.group(1))
+</code></pre></div>
+<p>python3 verdict_mail.py message.eml : tu retrouves ta regex du 1/12, et tu as le sélecteur DKIM pour la commande dig ci-dessus.</p>
+<h3>5. Usages réels</h3>
+<ul>
+<li>Support N1/N2 : « mes mails arrivent en spam », « l'hôpital ne reçoit pas nos comptes rendus », « un patient a reçu un faux mail de notre part » : ce sont des tickets quotidiens. Le réflexe pro : demander l'en-tête complet du message, lire Authentication-Results et le code de rejet (550 5.7.x).</li>
+<li>Logiciels médicaux : beaucoup envoient des notifications (rappels de rendez-vous, alertes) via un serveur SMTP « relais ». Si l'éditeur envoie au nom du domaine de l'hôpital sans être dans son SPF ni signer en DKIM, les mails partent en spam ou sont rejetés.</li>
+<li>MSSanté (ta leçon sur l'interopérabilité) : c'est de la messagerie SMTP/IMAP classique, mais dans un espace de confiance fermé : seuls les opérateurs agréés y échangent, avec des certificats et l'Annuaire Santé. C'est pourquoi on ne doit jamais envoyer de données de santé depuis une adresse Gmail ordinaire.</li>
+<li>Cybersécurité : l'hameçonnage est la première porte d'entrée des rançongiciels à l'hôpital (ta leçon d'hier). DMARC en p=reject empêche l'usurpation exacte du domaine de l'établissement.</li>
+</ul>
+<h3>6. Lien avec ton profil</h3>
+<ul>
+<li>Tes adresses contact@ de reperes-sf.fr et reperes-parents.fr : vérifie que SPF, DKIM (activé automatiquement chez Infomaniak quand le DNS y est géré) et un DMARC au moins en p=none avec rua sont en place. Après quelques semaines de rapports propres, passe en quarantine, puis en reject.</li>
+<li>WordPress (homeocratie.com, disette.fr) : les formulaires de contact utilisent par défaut la fonction PHP mail() du serveur. Le message part alors d'un serveur d'hébergement, souvent avec une enveloppe qui n'est pas alignée sur ton domaine. Résultat : spam. La solution classique : une extension SMTP (par exemple WP Mail SMTP) qui envoie par le port 587 de ta vraie boîte, avec authentification.</li>
+<li>Entretien d'embauche : savoir expliquer la différence entre MAIL FROM et From:, et lire un Authentication-Results, montre tout de suite un niveau N2.</li>
+</ul>
+<h3>7. Pièges et idées reçues</h3>
+<ul>
+<li>« J'ai mis SPF, je suis protégée. » Non : SPF seul ne vérifie que l'enveloppe. Un escroc peut mettre ton adresse dans le From: visible avec sa propre enveloppe. Seul DMARC relie le tout.</li>
+<li>Deux enregistrements SPF sur le même domaine = erreur (permerror). Il faut un seul enregistrement qui regroupe tous les include.</li>
+<li>Le transfert automatique casse SPF (le serveur qui fait suivre n'est pas dans ta liste). DKIM, lui, survit, sauf si une liste de diffusion modifie le sujet (« [Liste] … ») ou ajoute un pied de page. Le protocole ARC (RFC 8617) aide dans ces cas.</li>
+<li>Passer directement en p=reject sans lire les rapports : tu risques de bloquer un service légitime oublié (newsletter, logiciel de facturation, formulaire WordPress).</li>
+<li>« TLS = chiffré de bout en bout. » Non : STARTTLS chiffre chaque tronçon entre deux serveurs, mais chaque serveur voit le message en clair. Pour un vrai bout en bout : S/MIME ou OpenPGP.</li>
+<li>DMARC ne protège pas contre les domaines sosies : reperes-sf.com, reperes-5f.fr ou contact-reperessf@gmail.com passent tous leurs propres contrôles. Il faut toujours regarder le domaine réel.</li>
+<li>Clé DKIM de 1024 bits : aujourd'hui, on recommande 2048 bits.</li>
+<li>Le port 25 est souvent bloqué chez les fournisseurs d'accès et dans le cloud : pour envoyer depuis un logiciel, on utilise le 587 avec authentification.</li>
+</ul>
+<h3>8. Pour aller plus loin</h3>
+<ul>
+<li>Teste ton domaine : envoie un mail à l'adresse fournie par <a href="https://www.mail-tester.com/">mail-tester.com</a> (note sur 10 et explication détaillée), ou utilise <a href="https://internet.nl/">internet.nl</a> (outil néerlandais public) pour un bilan SPF/DKIM/DMARC/TLS de reperes-sf.fr. Infomaniak propose aussi une vérification automatique dans son Manager.</li>
+<li>Lis un rapport DMARC : une fois rua en place, ouvre un fichier XML reçu et repère les &lt;source_ip&gt; et les résultats &lt;dkim&gt; et &lt;spf&gt;. Bon exercice Python (module xml.etree.ElementTree).</li>
+<li>Lectures : le <a href="https://cyber.gouv.fr/publications/recommandations-pour-la-securisation-des-messageries">guide de l'ANSSI sur la sécurisation de la messagerie</a>, et la FAQ « <a href="https://support.google.com/mail/answer/14229414">Email sender guidelines</a> » de Google (support.google.com/mail/answer/14229414).</li>
+</ul>
+<h3>🔁 Question de révision(la cybersécurité hospitalière, leçon du 4/12)</h3>
+<p>Qu'appelle-t-on la double extorsion, et pourquoi de bonnes sauvegardes (ta règle 3-2-1) ne suffisent-elles plus à elles seules face à un rançongiciel ? Dans les journaux Windows, que signale l'événement 4625 ? Quel motif dans ces événements fait penser à du password spraying plutôt qu'à une attaque par force brute classique ?</p>
+<p>Demain (dimanche 6/12) : PowerShell et l'administration Windows.</p>
+<p class="retour"><a href="#sommaire">↑ Retour au sommaire</a></p>
+</section>
+
 <!-- FICHE 2026-12-05-entretien-support-windows-m365-ad -->
 <section id="2026-12-05-entretien-support-windows-m365-ad" class="fiche" aria-labelledby="t-2026-12-05-entretien-support-windows-m365-ad">
-<header class="fiche-entete"><p class="date"><time datetime="2026-12-05">Samedi 5 décembre 2026</time></p><h2 id="t-2026-12-05-entretien-support-windows-m365-ad">Préparer un entretien de support N1/N2 : Windows, Microsoft 365 et Active Directory</h2></header>
+<header class="fiche-entete"><p class="fiche-meta"><span class="etiquette">Aquarium</span></p><p class="date"><time datetime="2026-12-05">Samedi 5 décembre 2026</time></p><h2 id="t-2026-12-05-entretien-support-windows-m365-ad">Préparer un entretien de support N1/N2 : Windows, Microsoft 365 et Active Directory <span class="prio" title="Fiche essentielle" aria-label="Fiche essentielle">⭐</span></h2></header>
 <p>Fiche de préparation à un entretien pour un poste de technicien support informatique au Luxembourg, rédigée pour un profil en reconversion vers la santé numérique et le support. Trois parties techniques, puis une partie d'entraînement.</p>
 <nav class="plan-fiche" aria-label="Plan de la fiche"><p class="precision-titre">Plan de la fiche</p><ol class="plan-l1">
 <li><a href="#ent-intro"><strong>Introduction — comment utiliser cette fiche</strong></a><ul>
@@ -3336,17 +4196,27 @@ window.addEventListener('load', function () {
   var norm = function (s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
   var input = document.getElementById('filtre');
   var statut = document.getElementById('filtre-statut');
-  var items = Array.prototype.map.call(document.querySelectorAll('#toc li'), function (li) {
+  var items = Array.prototype.map.call(document.querySelectorAll('#sommaire ol li'), function (li) {
     var a = li.querySelector('a');
-    var sec = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    var href = a && a.getAttribute('href') || '';
+    var sec = href.charAt(0) === '#' ? document.getElementById(decodeURIComponent(href.slice(1))) : null;
     return { li: li, texte: norm(a.textContent + ' ' + (sec ? sec.textContent : '')) };
   });
+  var groupes = Array.prototype.slice.call(document.querySelectorAll('#sommaire .sommaire-groupe, #sommaire-chrono'));
   input.addEventListener('input', function () {
     var mots = norm(input.value.trim()).split(/\s+/).filter(Boolean);
+    var seen = {};
     var n = 0;
     items.forEach(function (it) {
       var ok = mots.every(function (m) { return it.texte.indexOf(m) !== -1; });
-      it.li.hidden = !ok; if (ok) n++;
+      it.li.hidden = !ok;
+      var a = it.li.querySelector('a');
+      var id = a && a.getAttribute('href');
+      if (ok && id && !seen[id]) { seen[id] = true; n++; }
+    });
+    groupes.forEach(function (g) {
+      var visible = Array.prototype.some.call(g.querySelectorAll('li'), function (li) { return !li.hidden; });
+      g.hidden = mots.length > 0 && !visible;
     });
     statut.textContent = mots.length ? (n === 0 ? 'Aucune fiche ne correspond.' : n + (n > 1 ? ' fiches correspondent.' : ' fiche correspond.')) : '';
   });

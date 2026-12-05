@@ -12,7 +12,8 @@ from spec_c import L as LC
 LESSONS = {**LA, **LB, **LC}
 from links import LINKS
 for _lid, _ls in LINKS.items():
-    LESSONS[_lid].setdefault('links', []).extend((c, t, u) for c, t, u, _o in _ls)
+    if _lid in LESSONS:
+        LESSONS[_lid].setdefault('links', []).extend((c, t, u) for c, t, u, _o in _ls)
 
 # Petites restaurations de caractères perdus lors de l'aplatissement du texte
 # (barres verticales, astérisques, soulignés) : uniquement là où c'est certain.
@@ -164,20 +165,243 @@ def toc_entry(lid, spec):
     return (f'<li><a href="#{lid}"><time datetime="{spec["date"]}">{dt.day:02d}/{dt.month:02d}</time> '
             f'<span>{esc(spec["toc"])}</span></a></li>')
 
-# Fiches déjà rédigées en HTML (src/<id>.html = <section>, src/<id>.toc.html = entrée de sommaire)
-RAW = ['2026-12-05-entretien-support-windows-m365-ad']
+
+# Fiches déjà rédigées en HTML (src/<id>.html = <section> ; le sommaire est
+# généré ici pour appliquer étoiles, libellés et regroupements).
+RAW_META = {
+    '2026-11-28-pmsi': {
+        'date': '2026-11-28',
+        'toc': 'Le PMSI vu côté informatique',
+    },
+    '2026-12-01-regex': {
+        'date': '2026-12-01',
+        'toc': 'Les expressions régulières (regex)',
+    },
+    '2026-12-02-hl7v2-eai': {
+        'date': '2026-12-02',
+        'toc': "HL7 v2 et les moteurs d'interfaces (EAI)",
+    },
+    '2026-12-03-vdi': {
+        'date': '2026-12-03',
+        'toc': 'La VDI, ou virtualisation des postes de travail',
+    },
+    '2026-12-04-cybersecurite-hospitaliere': {
+        'date': '2026-12-04',
+        'toc': 'La cybersécurité hospitalière',
+    },
+    '2026-12-05-email-smtp-spf-dkim-dmarc': {
+        'date': '2026-12-05',
+        'toc': "L'e-mail sous le capot (SMTP, IMAP, SPF, DKIM, DMARC)",
+    },
+    '2026-12-05-entretien-support-windows-m365-ad': {
+        'date': '2026-12-05',
+        'toc': 'Windows, Microsoft 365 et Active Directory',
+    },
+}
+RAW = list(RAW_META)
+
+# Fiches à relire en priorité (étoile dans le sommaire et le titre).
+PRIORITE = [
+    '2026-12-05-entretien-support-windows-m365-ad',
+    '2026-11-27-ad-ldap-sso',
+    '2026-11-26-reseaux-tcpip',
+    '2026-11-15-support-client-itil',
+    '2026-11-13-mots-de-passe-2fa',
+    '2026-11-02-dns',
+    '2026-11-08-https-certificats',
+    '2026-12-03-vdi',
+    '2026-12-04-cybersecurite-hospitaliere',
+    '2026-12-05-email-smtp-spf-dkim-dmarc',
+]
+PRIORITE_SET = set(PRIORITE)
+
+# Une fiche appartient à exactement une catégorie. Le groupe « Les essentiels »
+# les reprend en plus, en tête de sommaire.
+CATEGORIES = [
+    ('aquarium', 'Aquarium', [
+        '2026-12-05-entretien-support-windows-m365-ad',
+    ]),
+    ('reseaux', 'Réseaux et Internet', [
+        '2026-11-02-dns',
+        '2026-11-08-https-certificats',
+        '2026-11-26-reseaux-tcpip',
+        '2026-12-05-email-smtp-spf-dkim-dmarc',
+    ]),
+    ('systemes', 'Systèmes, postes et infrastructure', [
+        '2026-11-17-linux-ligne-de-commande',
+        '2026-11-18-cloud-hebergement',
+        '2026-11-21-sauvegardes',
+        '2026-11-24-docker',
+        '2026-12-03-vdi',
+    ]),
+    ('identites', 'Identités et sécurité', [
+        '2026-11-13-mots-de-passe-2fa',
+        '2026-11-27-ad-ldap-sso',
+        '2026-12-04-cybersecurite-hospitaliere',
+    ]),
+    ('support', 'Support et méthodes', [
+        '2026-11-10-git-github',
+        '2026-11-15-support-client-itil',
+    ]),
+    ('sante', 'Santé numérique', [
+        '2026-11-05-hds-rgpd',
+        '2026-11-09-api-rest-fhir',
+        '2026-11-12-interoperabilite-sante',
+        '2026-11-25-ia-sante-ai-act',
+        '2026-11-28-pmsi',
+        '2026-12-02-hl7v2-eai',
+    ]),
+    ('dev', 'Développement web et données', [
+        '2026-11-03-html-css-js',
+        '2026-11-04-php-wordpress',
+        '2026-11-06-sql',
+        '2026-11-07-llm',
+        '2026-11-11-python',
+        '2026-11-14-seo-core-web-vitals',
+        '2026-11-22-accessibilite',
+        '2026-11-23-nodejs',
+        '2026-12-01-regex',
+    ]),
+]
+
+STAR = ('<span class="prio" title="Fiche essentielle" '
+        'aria-label="Fiche essentielle">⭐</span>')
+
+CAT_BY_ID = {}
+for _cid, _clabel, _ids in CATEGORIES:
+    for _id in _ids:
+        if _id in CAT_BY_ID:
+            errors.append(f'fiche {_id} déjà dans {CAT_BY_ID[_id][0]}')
+        CAT_BY_ID[_id] = (_cid, _clabel)
 
 def load_raw(lid, ext):
     with open(os.path.join(ROOT, 'src', lid + ext), encoding='utf-8') as f:
         return f.read().strip()
 
+def fiche_date(lid):
+    if lid in RAW_META:
+        return RAW_META[lid]['date']
+    return LESSONS[lid]['date']
+
+def fiche_toc(lid):
+    if lid in RAW_META:
+        return RAW_META[lid]['toc']
+    return LESSONS[lid]['toc']
+
+def star_html(lid):
+    return (' ' + STAR) if lid in PRIORITE_SET else ''
+
+def toc_li(lid):
+    d = fiche_date(lid)
+    dt = datetime.date.fromisoformat(d)
+    return (f'<li><a href="#{lid}"><time datetime="{d}">{dt.day:02d}/{dt.month:02d}</time> '
+            f'<span>{esc(fiche_toc(lid))}{star_html(lid)}</span></a></li>')
+
+def raw_links(lid):
+    if lid in LESSONS:
+        return LESSONS[lid].get('links', [])
+    return [(c, t, u) for c, t, u, _o in LINKS.get(lid, [])]
+
+def apply_links(lid, body):
+    for ctx, lt, url in raw_links(lid):
+        c = esc(ctx)
+        k = body.find(c)
+        if k < 0:
+            errors.append(f'{lid}: lien, contexte introuvable {ctx!r}')
+            continue
+        new = c.replace(esc(lt), f'<a href="{html.escape(url)}">{esc(lt)}</a>', 1)
+        body = body[:k] + new + body[k + len(c):]
+    return body
+
+def decorate_section(lid, section):
+    """Ajoute étoile et étiquette de catégorie, sans modifier le fond de la fiche."""
+    cat = CAT_BY_ID.get(lid)
+    badge = ''
+    if cat:
+        badge = (f'<p class="fiche-meta"><span class="etiquette">{esc(cat[1])}</span></p>')
+    star = star_html(lid)
+    def repl_h2(m):
+        return f'{m.group(1)}{m.group(2)}{star}{m.group(3)}'
+    section = re.sub(
+        r'(<h2 id="t-' + re.escape(lid) + r'">)(.*?)(</h2>)',
+        repl_h2, section, count=1, flags=re.S)
+    if badge:
+        # Place the label just after the opening header, near the title.
+        section = re.sub(
+            r'(<header class="fiche-entete">)',
+            r'\1' + badge,
+            section, count=1)
+    if lid in RAW_META:
+        section = apply_links(lid, section)
+    return section
+
+def build_toc(ids):
+    parts = []
+    # Groupe des essentiels (en plus de la catégorie d'appartenance)
+    ess_ids = sorted((i for i in ids if i in PRIORITE_SET),
+                     key=lambda i: (fiche_date(i), i))
+    parts.append('<section class="sommaire-groupe" id="sommaire-essentiels" '
+                 'aria-labelledby="titre-essentiels">')
+    parts.append('<h3 id="titre-essentiels">⭐ Les essentiels</h3>')
+    parts.append('<ol>')
+    parts.extend(toc_li(i) for i in ess_ids)
+    parts.append('</ol></section>')
+    for cid, clabel, cids in CATEGORIES:
+        present = [i for i in sorted(cids, key=lambda x: (fiche_date(x), x)) if i in ids]
+        parts.append(f'<section class="sommaire-groupe" id="sommaire-{cid}" '
+                     f'aria-labelledby="titre-{cid}">')
+        parts.append(f'<h3 id="titre-{cid}">{esc(clabel)}</h3>')
+        parts.append('<ol>')
+        parts.extend(toc_li(i) for i in present)
+        parts.append('</ol></section>')
+    # Liste chronologique compacte, repliée
+    chrono = sorted(ids, key=lambda i: (fiche_date(i), i))
+    parts.append('<details id="sommaire-chrono">')
+    parts.append('<summary>Toutes les fiches par date</summary>')
+    parts.append('<ol>')
+    parts.extend(toc_li(i) for i in chrono)
+    parts.append('</ol></details>')
+    return '\n'.join(parts)
+
+def build_catnav():
+    items = [('<li><a href="#sommaire-essentiels">⭐ Les essentiels</a></li>')]
+    for cid, clabel, _ in CATEGORIES:
+        items.append(f'<li><a href="#sommaire-{cid}">{esc(clabel)}</a></li>')
+    items.append('<li><a href="#sommaire-chrono">Toutes les fiches par date</a></li>')
+    return '\n'.join(items)
+
 def main():
     ids = sorted(list(LESSONS) + RAW)
-    sections = '\n\n'.join(load_raw(i, '.html') if i in RAW else build_section(i, LESSONS[i]) for i in ids)
-    toc = '\n'.join(load_raw(i, '.toc.html') if i in RAW else toc_entry(i, LESSONS[i]) for i in ids)
+    # Vérifier le partitionnement des catégories
+    cat_ids = [i for _c, _l, group in CATEGORIES for i in group]
+    if len(cat_ids) != len(set(cat_ids)):
+        errors.append('identifiant en double dans CATEGORIES')
+    missing = set(ids) - set(cat_ids)
+    extra = set(cat_ids) - set(ids)
+    if missing:
+        errors.append('fiches sans catégorie : ' + ', '.join(sorted(missing)))
+    if extra:
+        errors.append('catégories avec id inconnu : ' + ', '.join(sorted(extra)))
+    unknown_prio = [i for i in PRIORITE if i not in ids]
+    if unknown_prio:
+        errors.append('PRIORITE inconnu : ' + ', '.join(unknown_prio))
+
+    sections = []
+    for i in ids:
+        if i in RAW_META:
+            html_sec = load_raw(i, '.html')
+        else:
+            html_sec = build_section(i, LESSONS[i])
+        sections.append(decorate_section(i, html_sec))
+    sections_html = '\n\n'.join(sections)
+    toc = build_toc(ids)
+    catnav = build_catnav()
     with open(os.path.join(HERE, 'template.html'), encoding='utf-8') as f:
         tpl = f.read()
-    out = tpl.replace('{{TOC}}', toc).replace('{{SECTIONS}}', sections).replace('{{COUNT}}', str(len(ids)))
+    out = (tpl.replace('{{CATNAV}}', catnav)
+              .replace('{{TOC}}', toc)
+              .replace('{{SECTIONS}}', sections_html)
+              .replace('{{COUNT}}', str(len(ids))))
     with open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(out)
     if errors:

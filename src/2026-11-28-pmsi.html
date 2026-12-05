@@ -1,0 +1,81 @@
+<!-- FICHE 2026-11-28-pmsi -->
+<section id="2026-11-28-pmsi" class="fiche" aria-labelledby="t-2026-11-28-pmsi">
+<header class="fiche-entete"><p class="date"><time datetime="2026-11-28">Samedi 28 novembre 2026</time></p><h2 id="t-2026-11-28-pmsi">💾 Concept informatique du jour : le PMSI vu côté informatique</h2></header>
+<p>(3e jour du programme. Demain : les expressions régulières, ou regex.)</p>
+<h3>1. Définition</h3>
+<p>Le PMSI (Programme de Médicalisation des Systèmes d'Information) est le recueil obligatoire, pour chaque séjour hospitalier, d'un petit résumé médical codé et standardisé : diagnostics, actes, âge, durée, mode d'entrée et de sortie… Un logiciel appelé groupeur range ensuite chaque séjour dans un groupe, le GHM (Groupe Homogène de Malades). Chaque GHM correspond à un tarif, le GHS. C'est à la fois la base de données médicale nationale de l'hôpital et le moteur de son financement. Côté informatique, le PMSI est un vrai pipeline de données : saisie → contrôles → groupage → anonymisation → transmission → valorisation → statistiques.</p>
+<h3>2. Origine et histoire</h3>
+<ul>
+<li>Années</li>
+<li>1970-80, États-Unis : à l'université Yale, l'équipe de Robert Fetter invente les DRG (Diagnosis Related Groups), qui classent les séjours en groupes cohérents sur le plan médical et sur le plan des coûts.</li>
+<li>1982, France : Jean de Kervasdoué, alors directeur des hôpitaux, lance le PMSI en s'inspirant des DRG.</li>
+<li>Loi du 31 juillet</li>
+<li>1991 : l'analyse de l'activité médicale devient obligatoire pour les établissements de santé.</li>
+<li>2000 : création de l'ATIH, l'agence qui gère les nomenclatures, les groupeurs et la plateforme de transmission.</li>
+<li>2004 à</li>
+<li>2008 : arrivée de la T2A (tarification à l'activité), appliquée à 100 % en MCO en</li>
+<li>2008. Le PMSI devient alors directement « de l'argent ».</li>
+<li>2009 : version 11 de la classification, avec 4 niveaux de sévérité par GHM.</li>
+<li>Aujourd'hui (2026) : depuis la réforme du financement (décret du 31 décembre</li>
+<li>2024), le MCO est financé par trois compartiments : la part activité (T2A, qui reste alimentée par le PMSI), une part objectifs de santé publique et une part missions spécifiques. Le guide méthodologique MCO</li>
+<li>2026 de l'ATIH s'applique depuis le 1er janvier</li>
+<li>2026. Il existe 4 champs : MCO (médecine, chirurgie, obstétrique), SMR (soins médicaux et de réadaptation, ex-SSR, avec ses GME), HAD et psychiatrie (RIM-P).</li>
+</ul>
+<h3>3. Fonctionnement détaillé (MCO)</h3>
+<ul>
+<li>RUM (Résumé d'Unité Médicale) : un par unité traversée. Il contient le DP (diagnostic principal, le motif qui a mobilisé l'essentiel des soins), le DR (diagnostic relié, s'il y en a un), les DAS (diagnostics associés significatifs), codés en CIM-10 FR, et les actes codés en CCAM.</li>
+<li>RSS (Résumé de Sortie Standardisé) : l'ensemble des RUM d'un séjour. C'est un fichier texte à positions fixes : chaque information occupe des colonnes précises, sans séparateur. En 2026, les formats sont 023 (RSS non groupé) et 123 (RSS groupé).</li>
+<li>Groupage : un algorithme en arbre de décision lit le DP, les actes classants, l'âge, la durée et les comorbidités. Il oriente d'abord le séjour vers une CMD (Catégorie Majeure de Diagnostic), puis vers une racine de GHM, puis vers un niveau de sévérité (1 à 4, ou T, J, Z pour les séjours très courts).</li>
+<li>Anonymisation : le logiciel GENRSA de l'ATIH transforme les RSS en RSA (Résumés de Sortie Anonymes). Le fichier VID-HOSP (au format V016 en 2026) apporte les données de facturation et d'identité. La fonction de hachage FOIN fabrique, à partir du numéro d'assuré, de la date de naissance et du sexe, une clé de chaînage irréversible : on peut relier tous les séjours d'un même patient sans connaître son identité.</li>
+<li>Transmission : le dépôt se fait sur la plateforme e-PMSI, en cumulé mensuel (M1, M2…). L'ARS et l'Assurance maladie valident, puis l'établissement est payé.</li>
+<li>Réutilisation : les bases nationales alimentent ScanSanté (scansante.fr), les études (DREES…) et le SNDS.</li>
+</ul>
+<h3>4. Exemple concret : ton domaine, l'obstétrique</h3>
+<p>Une primipare accouche par voie basse, en présentation céphalique, sans complication : DP : O80 « Accouchement unique et spontané » DAS : Z37.0 (naissance unique, enfant vivant). Ce code de la catégorie Z37 est obligatoire : sans lui, le séjour n'entre pas dans un GHM d'accouchement. Acte CCAM : JQGD010 « Accouchement céphalique unique par voie naturelle, chez une primipare » (acte que la sage-femme peut réaliser).</p>
+<p>Résultat du groupage : CMD 14 (grossesses pathologiques, accouchements et post-partum), GHM 14Z13A (accouchement unique par voie basse chez une primipare, sans complication significative). Chez une multipare, ce serait la racine 14Z14. À noter : depuis la version 11d, un Z37 sans acte d'accouchement classe le séjour en erreur.</p>
+<p>Petit script Python, sur un format simplifié inventé pour l'exemple (le vrai RSS a ses propres positions, décrites par l'ATIH), qui repère ce genre d'incohérence avant envoi :</p>
+<div class="code"><span class="lang" aria-hidden="true">python</span><pre tabindex="0" role="region" aria-label="Exemple de code (python)"><code class="language-python"># Contrôle qualité "maison" : Z37 sans acte d'accouchement
+# (format d'exemple, pas le vrai RSS)
+sejours = [
+    {"id": "S1", "dp": "O80", "das": ["Z370"], "actes": ["JQGD010"]},
+    {"id": "S2", "dp": "O800", "das": ["Z370"], "actes": []},
+    {"id": "S3", "dp": "O360", "das": [], "actes": ["JQGD010"]},
+]
+ACTES_ACCOUCHEMENT = {"JQGD010", "JQGD013"}  # liste partielle, pour l'exemple
+for s in sejours:
+    a_z37 = any(code.startswith("Z37") for code in s["das"])
+    a_acte = bool(ACTES_ACCOUCHEMENT &amp; set(s["actes"]))
+    if a_z37 and not a_acte:
+        print(s["id"], "→ Z37 sans acte d'accouchement : séjour en erreur au groupage")
+    elif a_acte and not a_z37:
+        print(s["id"], "→ acte d'accouchement sans Z37 : vérifier le dossier")
+</code></pre></div>
+<p>C'est exactement le travail d'un DIM : des contrôles de cohérence avant chaque envoi mensuel, souvent en SQL sur la base PMSI de l'établissement.</p>
+<h3>5. Usages réels</h3>
+<ul>
+<li>Financement : le séjour est valorisé selon son GHS, avec des suppléments (réanimation, néonatologie…) et une borne haute ou basse selon la durée.</li>
+<li>Pilotage : case-mix (répartition des séjours par GHM), durée moyenne de séjour comparée à la moyenne nationale (IP-DMS), parts de marché.</li>
+<li>Santé publique : taux de césariennes par maternité, parcours de soins grâce au chaînage, épidémiologie.</li>
+<li>Contrôles T2A : l'Assurance maladie revient sur des dossiers. Un code non justifié dans le dossier patient peut entraîner un indu et des pénalités.</li>
+</ul>
+<h3>6. Lien avec ton profil</h3>
+<p>Le PMSI est au cœur des postes TIM / DIM que tu cibles. Ton double regard est rare : en tant que sage-femme, tu sais lire un dossier obstétrical et voir qu'un DAS manque (une hémorragie du post-partum, un diabète gestationnel). Ce DAS peut changer le niveau de sévérité et donc la valorisation. En tant que référente DPI, tu sais d'où viennent les données : un PMSI de qualité commence par un DPI bien rempli. En entretien, une phrase comme « je sais contrôler la cohérence Z37 / acte d'accouchement et repérer les DAS obstétricaux sous-codés » parle immédiatement à un médecin DIM.</p>
+<h3>7. Pièges et idées reçues</h3>
+<ul>
+<li>« Le PMSI, c'est juste de la facturation. » Faux : c'est d'abord une description médicale. La facturation en découle.</li>
+<li>« On code ce qu'on suppose. » Non : on ne code que ce qui est tracé dans le dossier. L'« optimisation » sans preuve est un risque majeur lors des contrôles.</li>
+<li>« Les données PMSI sont anonymes. » Plutôt pseudonymisées : le chaînage permet de relier les séjours et une ré-identification reste possible en croisant des données. Le RGPD s'applique donc pleinement, et l'accès au SNDS est très encadré.</li>
+<li>Confondre DP et motif d'entrée : le DP est ce qui a mobilisé l'essentiel de l'effort de soins pendant le séjour, selon les règles du guide méthodologique, et pas forcément la raison de l'admission.</li>
+<li>Les nomenclatures bougent chaque année (CIM-10 FR, CCAM, version du groupeur, formats de fichiers) : un TIM relit les notices de nouveautés à chaque campagne.</li>
+</ul>
+<h3>8. Pour aller plus loin</h3>
+<ul>
+<li>Le Guide méthodologique MCO 2026 et la notice « Nouveautés PMSI 2026 » sur le site de l'ATIH (atih.sante.fr).</li>
+<li>ScanSanté (scansante.fr) : regarde les tableaux de bord d'une maternité de Metz ou de Nancy (GHM de la CMD 14, taux de césariennes…).</li>
+<li>Le volume 2 du manuel des GHM, CMD 14, pour suivre l'arbre de décision des accouchements. Et,</li>
+<li>pour aller vers le métier, les formations de TIM (technicien d'information médicale).</li>
+</ul>
+<h3>❓ Question de révision(Active Directory, LDAP et SSO)</h3>
+<p>Un lundi matin, une sage-femme ne peut plus se connecter : « mot de passe correct, mais authentification refusée ». Son poste affiche une heure en retard de 8 minutes. Quel protocole d'authentification d'Active Directory est en cause, et pourquoi ce décalage suffit-il à bloquer la connexion ? Bonus : quel port utilise LDAP chiffré (LDAPS) ?</p>
+<p class="retour"><a href="#sommaire">↑ Retour au sommaire</a></p>
+</section>

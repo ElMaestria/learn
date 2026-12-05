@@ -1,0 +1,117 @@
+<!-- FICHE 2026-12-01-regex -->
+<section id="2026-12-01-regex" class="fiche" aria-labelledby="t-2026-12-01-regex">
+<header class="fiche-entete"><p class="date"><time datetime="2026-12-01">Mardi 1 décembre 2026</time></p><h2 id="t-2026-12-01-regex">💾 Concept du jour : les expressions régulières (regex)</h2></header>
+<p>Petit rappel : après ta pause des 29 et 30/11, le programme a été décalé de deux jours. Aucune leçon n'est sautée : aujourd'hui les regex, demain HL7 v2.</p>
+<h3>1. Définition</h3>
+<p>Une expression régulière (regular expression, d'où « regex » ou « regexp ») est un motif textuel qui décrit un ensemble de chaînes de caractères. Au lieu de chercher le texte exact « JQGD010 », tu décris sa forme : « 4 lettres majuscules suivies de 3 chiffres » → [A-Z]{4}[0-9]{3}. On s'en sert pour chercher, valider, extraire et remplacer du texte. On les trouve presque partout : grep, sed, Python, JavaScript, PHP, SQL (REGEXP), les éditeurs (VS Code, Notepad++), le .htaccess d'Apache, les extensions WordPress de redirection, les outils de supervision de logs…</p>
+<h3>2. Origine et histoire</h3>
+<ul>
+<li>1951 à</li>
+<li>1956 : les mathématiques. Le logicien Stephen Kleene formalise les « événements réguliers » pour décrire les réseaux de neurones de McCulloch et Pitts (rapport RAND de</li>
+<li>1951, publié en</li>
+<li>1956). C'est de lui que vient l'étoile de Kleene * (« zéro fois ou plus »). Les langages réguliers sont exactement ceux que reconnaît un automate fini.</li>
+<li>1968 : l'informatique. Ken Thompson (futur co-créateur d'Unix) publie dans Communications of the ACM « Regular Expression Search Algorithm » et intègre les regex à l'éditeur QED, puis à ed sous Unix.</li>
+<li>1973 : grep. La commande d'ed g/re/p (« global / regular expression / print ») devient un programme autonome : grep.</li>
+<li>Années</li>
+<li>1980 : normalisation et bibliothèques. POSIX définit deux syntaxes : BRE (basique, celle de grep) et ERE (étendue, celle de grep -E). En</li>
+<li>1986, Henry Spencer écrit une bibliothèque libre très reprise.</li>
+<li>1987 : Perl. Larry Wall fait des regex le cœur de Perl et ajoute beaucoup de choses (raccourcis \d, \w, quantificateurs paresseux, puis lookarounds). Le style « Perl » devient la norme de fait.</li>
+<li>1997 : PCRE. Philip Hazel crée PCRE (Perl Compatible Regular Expressions), utilisé par PHP (preg_match), Apache, Nginx… Plus tard, Google crée RE2 (Russ Cox), qui garantit un temps linéaire en renonçant à certaines fonctions.</li>
+</ul>
+<h3>3. Fonctionnement détaillé</h3>
+<h4>Les caractères littéraux et les métacaractères</h4>
+<p>La plupart des caractères se représentent eux-mêmes (a trouve « a »). Douze caractères ont un sens spécial : . ^ $ * + ? ( ) [ ] { } | \. Pour chercher un vrai point, on l'échappe : \..</p>
+<h4>Les briques</h4>
+<div class="table" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">Motif</th><th scope="col">Signification</th><th scope="col">Exemple</th></tr></thead><tbody><tr><th scope="row">.</th><td>n'importe quel caractère (sauf saut de ligne)</td><td>c.t → cat, cot, c9t</td></tr><tr><th scope="row">[abc]</th><td>un caractère parmi la liste</td><td>[ABC]</td></tr><tr><th scope="row">[a-z], [0-9]</th><td>une plage</td><td>[A-Z] = une majuscule</td></tr><tr><th scope="row">[^0-9]</th><td>tout sauf un chiffre</td><td></td></tr><tr><th scope="row">\d \w \s</th><td>chiffre, caractère de mot, espace (style Perl)</td><td>\d{5} = code postal</td></tr><tr><th scope="row">\D \W \S</th><td>le contraire</td><td></td></tr><tr><th scope="row">^ / $</th><td>début / fin de ligne (ou de chaîne)</td><td>^O80</td></tr><tr><th scope="row">\b</th><td>frontière de mot</td><td>\bsage\b</td></tr><tr><th scope="row">a|b</th><td>alternative</td><td>RUM|RSS|RSA</td></tr><tr><th scope="row">( … )</th><td>groupe (capture)</td><td>(\d{2})/(\d{2})</td></tr><tr><th scope="row">(?P&lt;nom&gt; … ) / (?&lt;nom&gt; … )</th><td>groupe nommé (Python / PCRE et JS)</td><td></td></tr><tr><th scope="row">(?: … )</th><td>groupe sans capture</td><td></td></tr></tbody></table></div>
+<h4>Les quantificateurs</h4>
+<ul>
+<li>* : 0 ou plus ; + : 1 ou plus ; ? : 0 ou 1</li>
+<li>{3} : exactement 3 ; {2,4} : de 2 à 4 ; {2,} : au moins 2</li>
+</ul>
+<p>Gourmand ou paresseux : par défaut, un quantificateur prend le plus possible (&lt;.*&gt; sur &lt;b&gt;gras&lt;/b&gt; capture toute la chaîne). Avec un ? derrière, il devient paresseux et prend le moins possible : &lt;.*?&gt; capture &lt;b&gt; puis &lt;/b&gt;.</p>
+<h4>Les assertions (lookarounds)</h4>
+<p>Elles testent ce qui précède ou suit sans le consommer : (?=…) lookahead positif, (?!…) négatif (?&lt;=…) lookbehind positif, (?&lt;!…) négatif Exemple : ^(?=.*\d)(?=.*[A-Z]).{12,}$ = au moins 12 caractères, avec au moins un chiffre et une majuscule (on retrouve la leçon sur les mots de passe).</p>
+<h4>Que fait le moteur ?</h4>
+<p>Que fait le moteur ? Il existe deux grandes familles :</p>
+<ul>
+<li>Automates (DFA/NFA à la Thompson) : grep, RE2, Go, Rust. Ils lisent le texte une seule fois, en temps linéaire, mais ne savent pas faire les références arrière (\1) ni certains lookarounds.</li>
+<li>Retour arrière (backtracking) : Perl, PCRE/PHP, Python re, JavaScript, Java, .NET. Le moteur essaie un chemin et, s'il échoue, revient en arrière pour en essayer un autre. C'est très puissant, mais dans le pire des cas le temps peut devenir exponentiel (voir les pièges).</li>
+</ul>
+<h3>4. Exemples concrets</h3>
+<h4>a) Python : contrôler des codes PMSI (lien direct avec la leçon du 28/11)</h4>
+
+<div class="code"><span class="lang" aria-hidden="true">python</span><pre tabindex="0" role="region" aria-label="Exemple de code (python)"><code class="language-python">import re
+CIM10 = re.compile(r"^[A-Z]\d{2}(\.?\d{1,2})?$")  # O80, Z37.0, O800
+CCAM = re.compile(r"^[A-Z]{4}\d{3}$")  # JQGD010
+for code in ["O80", "Z37.0", "Z370", "JQGD010", "o80", "JQG010"]:
+    if CIM10.match(code):
+        print(code, "→ forme CIM-10 valide")
+    elif CCAM.match(code):
+        print(code, "→ forme CCAM valide")
+    else:
+        print(code, "→ format inconnu")
+
+# Extraire toutes les dates JJ/MM/AAAA d'un compte rendu, avec des groupes nommés
+texte = "Entrée le 12/11/2026, accouchement le 13/11/2026, sortie le 16/11/2026."
+for m in re.finditer(r"(?P&lt;j&gt;\d{2})/(?P&lt;m&gt;\d{2})/(?P&lt;a&gt;\d{4})", texte):
+    print(m.group("a"), m.group("m"), m.group("j"))
+
+# Remplacer : pseudonymiser des numéros à 13 chiffres (type NIR) dans un texte
+print(re.sub(r"\b[12]\d{12}(\s?\d{2})?\b", "[NIR masqué]", "Patiente 2850957123456 78 vue ce jour"))
+</code></pre></div>
+<p>⚠️ Une regex vérifie la forme, pas la validité : Z99.9 a la forme d'un code CIM-10 sans forcément exister. Pour vérifier qu'un code existe, il faut le comparer à la nomenclature officielle de l'ATIH. Note : r"..." (raw string) évite que Python interprète lui-même les \.</p>
+<h4>b) Bash : fouiller les logs de homeocratie.com</h4>
+<p>Dans ~/ik-logs, sur la console SSH Infomaniak :</p>
+<div class="code"><span class="lang" aria-hidden="true">bash</span><pre tabindex="0" role="region" aria-label="Exemple de code (bash)"><code class="language-bash"># Toutes les erreurs 404 (le code HTTP suit la requête entre guillemets)
+grep -E '" 404 ' access.log | head
+
+# Les 10 IP qui tapent le plus sur wp-login.php (tentatives de force brute)
+grep -E 'POST /wp-login\.php' access.log | grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}' | sort | uniq -c | sort -rn | head
+
+# Les requêtes qui cherchent des fichiers sensibles
+grep -E '\.(env|git|sql|bak)(\?|/)' access.log
+</code></pre></div>
+<p>-E = syntaxe étendue (ERE), -o = n'affiche que la partie trouvée.</p>
+<h4>c) Apache .htaccess : rediriger homeocratie.fr vers homeocratie.com</h4>
+<div class="code"><span class="lang" aria-hidden="true">apache</span><pre tabindex="0" role="region" aria-label="Exemple de code (apache)"><code class="language-apache">RewriteEngine On
+RewriteCond %{HTTP_HOST} ^(www\.)?homeocratie\.fr$ [NC]
+RewriteRule ^(.*)$ https://homeocratie.com/$1 [R=301,L]
+</code></pre></div>
+<p>(.*) capture le chemin, et $1 le réutilise dans la cible. [NC] = insensible à la casse.</p>
+<h4>d) JavaScript : contrôler un champ de formulaire (reperes-parents.fr)</h4>
+<div class="code"><span class="lang" aria-hidden="true">JavaScript</span><pre tabindex="0" role="region" aria-label="Exemple de code (JavaScript)"><code class="language-javascript">const cp = /^(?:0[1-9]|[1-8]\d|9[0-8])\d{3}$/;  // code postal français, en gros
+console.log(cp.test("54000"), cp.test("00123"));  // true false
+</code></pre></div>
+<p>En HTML, c'est encore plus simple : : &lt;input pattern="\d{5}" ...&gt;, et le navigateur valide tout seul. Le serveur doit toujours revérifier.</p>
+<h3>5. Usages réels</h3>
+<ul>
+<li>Support N1/N2 : filtrer des logs applicatifs (grep -E "ERROR|FATAL"), retrouver un IPP ou un numéro de séjour dans des traces, nettoyer un export CSV.</li>
+<li>DIM/TIM : contrôler des fichiers RSS à format fixe, repérer des codes mal saisis, extraire des diagnostics dans des comptes rendus avant codage (pré-codage, première étape de beaucoup d'outils de TAL).</li>
+<li>Interopérabilité : les moteurs EAI routent les messages HL7 v2 avec des filtres de motifs (on en parle demain).</li>
+<li>Sécurité : règles de WAF (ModSecurity), règles de détection Sigma ou YARA, fail2ban (qui bannit les IP grâce à des regex appliquées aux logs).</li>
+<li>Web : réécriture d'URL, extension Redirection de WordPress, validation de formulaires.</li>
+</ul>
+<h3>6. Lien avec ton profil</h3>
+<p>Pour un poste de support de logiciel médical ou de technicien en santé numérique, savoir écrire grep -E ou un re.findall est une compétence concrète et facile à montrer en entretien (« j'analyse les logs de mes sites WordPress avec grep et des regex pour repérer les attaques sur wp-login »). Côté DIM, c'est l'outil naturel pour contrôler la forme des codes CIM-10/CCAM. Et pour tes sites, c'est ce qui fait marcher les redirections homeocratie.fr et homeopathie.lu.</p>
+<h3>7. Pièges et idées reçues</h3>
+<ul>
+<li>Le retour arrière catastrophique (ReDoS). Un motif comme (a+)+$ appliqué à « aaaaaaaaaaaaaaaaaaaaaaaa! » oblige un moteur à retour arrière à tester un nombre exponentiel de combinaisons. Cas réels : la panne de Stack Overflow en juillet 2016 (une regex qui retirait des espaces en fin de ligne, face à un message contenant des milliers d'espaces) et la panne mondiale de Cloudflare le 2 juillet 2019 (une règle WAF contenant .*(?:.*=.*) a saturé les processeurs pendant environ 27 minutes). Règle : évite les quantificateurs imbriqués et les .* en série.</li>
+<li>« On peut analyser du HTML avec des regex. » Non : le HTML est imbriqué (balises dans des balises), ce qui en fait un langage non régulier au sens de Kleene et Chomsky. Utilise un vrai parseur (BeautifulSoup, DOMParser).</li>
+<li>La regex « parfaite » pour les e-mails n'existe pas. La norme (RFC 5322) est trop riche. Un simple ^[^@\s]+@[^@\s]+\.[^@\s]+$ suffit pour attraper les fautes de frappe. La seule vraie preuve, c'est d'envoyer un e-mail de confirmation (pense à tes adresses contact@).</li>
+<li>Oublier d'échapper le point : homeocratie.com trouve aussi « homeocratieXcom ». Écris homeocratie\.com.</li>
+<li>Oublier les ancres : \d{5} trouve aussi « 123456789 ». Pour valider un champ entier, encadre avec ^…$.</li>
+<li>Les dialectes diffèrent : \d ne marche pas dans grep sans -P, le lookbehind n'existe pas partout, et en Python 3 \d reconnaît aussi d'autres chiffres Unicode (ajoute re.ASCII si tu veux uniquement 0 à 9).</li>
+<li>Lisibilité : une regex devient vite illisible. En Python, re.VERBOSE permet de l'écrire sur plusieurs lignes avec des commentaires.</li>
+</ul>
+<h3>8. Pour aller plus loin</h3>
+<ul>
+<li>regex101.com : colle un motif et un texte, et le site explique chaque morceau et montre le nombre d'étapes du moteur (pratique pour repérer un ReDoS). Choisis le dialecte Python ou PCRE.</li>
+<li>regexcrossword.com : des mots croisés en regex, pour t'entraîner en t'amusant.</li>
+<li>Lectures : Mastering Regular Expressions de Jeffrey Friedl (O'Reilly, la référence) et la série d'articles de Russ Cox « Regular Expression Matching Can Be Simple And Fast » (swtch.com), qui explique les automates de Thompson.</li>
+<li>Petit exercice : écris le grep -E qui affiche les lignes de ton access.log contenant un code HTTP 5xx.</li>
+</ul>
+<h3>🔁 Question de révision(le PMSI, leçon du 28/11)</h3>
+<p>Quelle est la différence entre un RSS et un RSA ? Quel logiciel de l'ATIH transforme l'un en l'autre, et pourquoi faut-il passer par cette étape avant de transmettre les données ?</p>
+<p>Demain (mercredi 2/12) : HL7 v2 et les moteurs d'interfaces (EAI). Ensuite : jeudi 3/12 la virtualisation des postes de travail (VDI), puis vendredi 4/12 la cybersécurité hospitalière, avec l'annonce du programme des 7 jours suivants.</p>
+<p class="retour"><a href="#sommaire">↑ Retour au sommaire</a></p>
+</section>

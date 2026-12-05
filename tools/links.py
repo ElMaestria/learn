@@ -134,4 +134,34 @@ LINKS = {
  ('avec la bibliothèque ldap3', 'ldap3', 'https://ldap3.readthedocs.io/', 'off'),
 ],
 
+'2026-11-28-pmsi': [
+ ('sur le site de l\'ATIH (atih.sante.fr)', 'atih.sante.fr', 'https://www.atih.sante.fr/', 'off'),
+ ('ScanSanté (scansante.fr)', 'scansante.fr', 'https://www.scansante.fr/', 'off'),
+],
+'2026-12-01-regex': [
+ ('regex101.com :', 'regex101.com', 'https://regex101.com/', 'off'),
+ ('regexcrossword.com :', 'regexcrossword.com', 'https://regexcrossword.com/', 'off'),
+ ('« Regular Expression Matching Can Be Simple And Fast » (swtch.com)', 'swtch.com', 'https://swtch.com/~rsc/regexp/regexp1.html', 'off'),
+],
+'2026-12-02-hl7v2-eai': [
+ ("en PDF sur interopsante.org", 'interopsante.org', 'https://www.interopsante.org/', 'off'),
+ ('Le CI-SIS sur esante.gouv.fr', 'esante.gouv.fr', 'https://esante.gouv.fr/produits-services/ci-sis', 'off'),
+ ('la plateforme de tests Gazelle (interop.esante.gouv.fr)', 'interop.esante.gouv.fr', 'https://interop.esante.gouv.fr/', 'off'),
+],
+'2026-12-03-vdi': [
+ ('le parcours Microsoft Learn sur Azure Virtual Desktop', 'parcours Microsoft Learn sur Azure Virtual Desktop', 'https://learn.microsoft.com/fr-fr/training/paths/azure-virtual-desktop/', 'off'),
+],
+'2026-12-04-cybersecurite-hospitaliere': [
+ ("sur cyberveille.esante.gouv.fr (portail du CERT Santé)", 'cyberveille.esante.gouv.fr', 'https://cyberveille.esante.gouv.fr/', 'off'),
+ ("Le guide d'hygiène informatique de l'ANSSI (cyber.gouv.fr)", "guide d'hygiène informatique de l'ANSSI", 'https://cyber.gouv.fr/publications/guide-dhygiene-informatique', 'off'),
+ ("le MOOC gratuit SecNumacadémie de l'ANSSI", 'SecNumacadémie', 'https://secnumacademie.gouv.fr/', 'off'),
+ ('le dossier CaRE sur esante.gouv.fr', 'esante.gouv.fr', 'https://esante.gouv.fr/produits-services/cybersecurite/programme-care', 'off'),
+],
+'2026-12-05-email-smtp-spf-dkim-dmarc': [
+ ('par mail-tester.com', 'mail-tester.com', 'https://www.mail-tester.com/', 'off'),
+ ('ou utilise internet.nl', 'internet.nl', 'https://internet.nl/', 'off'),
+ ("le guide de l'ANSSI sur la sécurisation de la messagerie", "guide de l'ANSSI sur la sécurisation de la messagerie", 'https://cyber.gouv.fr/publications/recommandations-pour-la-securisation-des-messageries', 'off'),
+ ("la FAQ « Email sender guidelines » de Google (support.google.com/mail/answer/14229414)", 'Email sender guidelines', 'https://support.google.com/mail/answer/14229414', 'off'),
+],
+
 }

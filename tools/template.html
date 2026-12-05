@@ -62,7 +62,7 @@ footer{color:var(--muted);font-size:.9rem;border-top:2px solid var(--line);paddi
 @media (max-width:30rem){body{font-size:1rem}.fiche{padding:1rem .85rem .5rem;border-radius:10px}pre{font-size:.82rem}}
 @media print{.haut,.filtre,#filtre-statut,.skip{display:none}.fiche{break-inside:auto;border:0}}
 
-/* template-css-optionnel : encadrés fiche entretien */
+/* template-css-optionnel : encadrés (dire / piège) */
 /* À ajouter dans <style> de tools/template.html (optionnel : sans ça, les encadrés restent ambre, distingués par leur titre) */
 .precision.dire{background:#eaf3ff;border-left-color:#0b57d0}
 .precision.piege{background:#fdecea;border-left-color:#c62828}
@@ -74,6 +74,29 @@ footer{color:var(--muted);font-size:.9rem;border-top:2px solid var(--line);paddi
 .plan-fiche li{margin:.15rem 0}
 td ul{margin:0;padding-left:1.1rem}
 
+
+.legende-ess{font-size:.95rem;color:var(--muted);margin:.15rem 0 .85rem}
+.cat-nav{display:flex;flex-wrap:wrap;gap:.4rem .55rem;margin:1rem 0 0;padding:0;list-style:none}
+.cat-nav a{display:inline-block;padding:.3rem .7rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);text-decoration:none;font-size:.92rem;font-weight:600}
+.cat-nav a:hover{border-color:var(--accent);color:var(--accent)}
+.sommaire-groupe{margin:1rem 0 1.15rem}
+.sommaire-groupe h3{font-size:1.05rem;margin:0 0 .35rem;color:var(--accent)}
+.sommaire-groupe ol{list-style:none;margin:0;padding:0}
+.sommaire-groupe li{border-top:1px solid var(--line)}
+.sommaire-groupe li:first-child{border-top:0}
+.sommaire-groupe a{display:flex;gap:.75rem;padding:.55rem .25rem;text-decoration:none;color:var(--fg)}
+.sommaire-groupe a:hover span{text-decoration:underline}
+.sommaire-groupe time{flex:0 0 3.2rem;font-variant-numeric:tabular-nums;color:var(--accent);font-weight:700}
+#sommaire-chrono{margin:1rem 0 .25rem;border-top:1px solid var(--line);padding-top:.8rem}
+#sommaire-chrono summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+#sommaire-chrono ol{list-style:none;margin:.5rem 0 0;padding:0}
+.prio{font-style:normal;margin-left:.2em}
+.fiche-meta{margin:.15rem 0 .7rem;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+.etiquette{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.01em;padding:.12rem .55rem;border:1px solid var(--line);border-radius:999px;background:var(--code-bg);color:var(--muted)}
+@media print{
+  .cat-nav,#sommaire-chrono,.filtre,#filtre-statut,.skip,.haut{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -81,21 +104,24 @@ td ul{margin:0;padding-left:1.1rem}
 <div class="page">
 <header class="site-entete" id="top">
 <h1>LEARN It 💾 — Concepts informatiques</h1>
-<p>Les fiches « Concept informatique du jour » envoyées chaque jour depuis le 2 novembre 2026, dans l'ordre chronologique.</p>
+<p>Les fiches « Concept informatique du jour » envoyées chaque jour depuis le 2 novembre 2026, regroupées par thèmes.</p>
 <p><span id="nb-fiches">{{COUNT}}</span> fiches.</p>
+<nav class="cat-nav-wrap" aria-label="Catégories du sommaire">
+<ul class="cat-nav">
+{{CATNAV}}
+</ul>
+</nav>
 </header>
 
 <nav id="sommaire" aria-labelledby="sommaire-titre">
 <h2 id="sommaire-titre">Sommaire</h2>
+<p class="legende-ess">⭐ = fiche essentielle à relire en priorité</p>
 <div class="filtre">
 <label for="filtre">Filtrer les fiches (titre ou mot du texte)</label>
 <input type="search" id="filtre" placeholder="ex. FHIR, cron, RGPD…" autocomplete="off" aria-describedby="filtre-statut">
 </div>
 <p id="filtre-statut" role="status" aria-live="polite"></p>
-<ol id="toc">
 {{TOC}}
-<!-- NOUVELLE-ENTREE-SOMMAIRE -->
-</ol>
 </nav>
 
 <main id="fiches">
@@ -122,17 +148,27 @@ window.addEventListener('load', function () {
   var norm = function (s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
   var input = document.getElementById('filtre');
   var statut = document.getElementById('filtre-statut');
-  var items = Array.prototype.map.call(document.querySelectorAll('#toc li'), function (li) {
+  var items = Array.prototype.map.call(document.querySelectorAll('#sommaire ol li'), function (li) {
     var a = li.querySelector('a');
-    var sec = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    var href = a && a.getAttribute('href') || '';
+    var sec = href.charAt(0) === '#' ? document.getElementById(decodeURIComponent(href.slice(1))) : null;
     return { li: li, texte: norm(a.textContent + ' ' + (sec ? sec.textContent : '')) };
   });
+  var groupes = Array.prototype.slice.call(document.querySelectorAll('#sommaire .sommaire-groupe, #sommaire-chrono'));
   input.addEventListener('input', function () {
     var mots = norm(input.value.trim()).split(/\s+/).filter(Boolean);
+    var seen = {};
     var n = 0;
     items.forEach(function (it) {
       var ok = mots.every(function (m) { return it.texte.indexOf(m) !== -1; });
-      it.li.hidden = !ok; if (ok) n++;
+      it.li.hidden = !ok;
+      var a = it.li.querySelector('a');
+      var id = a && a.getAttribute('href');
+      if (ok && id && !seen[id]) { seen[id] = true; n++; }
+    });
+    groupes.forEach(function (g) {
+      var visible = Array.prototype.some.call(g.querySelectorAll('li'), function (li) { return !li.hidden; });
+      g.hidden = mots.length > 0 && !visible;
     });
     statut.textContent = mots.length ? (n === 0 ? 'Aucune fiche ne correspond.' : n + (n > 1 ? ' fiches correspondent.' : ' fiche correspond.')) : '';
   });

@@ -1,0 +1,103 @@
+<!-- FICHE 2026-12-03-vdi -->
+<section id="2026-12-03-vdi" class="fiche" aria-labelledby="t-2026-12-03-vdi">
+<header class="fiche-entete"><p class="date"><time datetime="2026-12-03">Jeudi 3 décembre 2026</time></p><h2 id="t-2026-12-03-vdi">💾 Concept du jour : la VDI, ou virtualisation des postes de travail</h2></header>
+<p>Rappel : le programme reste décalé de deux jours après ta pause des 29 et 30/11. Aujourd'hui la VDI, demain (vendredi 4/12) la cybersécurité hospitalière, avec le programme des 7 jours suivants.</p>
+<h3>1. Définition</h3>
+<p>La VDI (Virtual Desktop Infrastructure, ou infrastructure de bureaux virtuels) consiste à faire tourner le poste de travail Windows (ou Linux) non pas sur l'ordinateur posé sur le bureau, mais sur un serveur du datacenter. L'appareil de l'utilisateur ne fait plus qu'afficher l'image de l'écran et envoyer le clavier, la souris, le son et les périphériques (imprimante, lecteur de carte, scanner). Il faut distinguer trois familles qu'on regroupe souvent sous le nom de « virtualisation du poste » :</p>
+<ul>
+<li>VDI au sens strict : une machine virtuelle (VM) par utilisateur, avec son propre Windows 10/11.</li>
+<li>Bureaux ou applications publiés (RDS, Citrix Virtual Apps) : un seul Windows Server partagé par des dizaines d'utilisateurs, chacun avec sa session. Moins cher, mais tout le monde partage le même système.</li>
+<li>DaaS (Desktop as a Service) : la même chose, louée dans le cloud (Azure Virtual Desktop, Windows 365, Amazon WorkSpaces). Ça rejoint ta leçon sur IaaS/PaaS/SaaS.</li>
+</ul>
+<h3>2. Origine et histoire</h3>
+<ul>
+<li>Années</li>
+<li>1960-1980 : le modèle « terminal + ordinateur central ». Des terminaux « idiots » (comme le VT100) affichent ce que calcule un mainframe. La VDI, c'est un retour à cette idée, avec une interface graphique.</li>
+<li>1989 : création de Citrix par Ed Iacobucci, un ancien d'IBM. Citrix sort WinFrame (1995), qui permet à plusieurs utilisateurs d'ouvrir des sessions sur un même Windows NT, puis MetaFrame. Microsoft rachète une licence de cette technologie pour créer Windows NT 4.0 Terminal Server Edition (1998), ancêtre des services RDS et du protocole RDP.</li>
+<li>Années</li>
+<li>2000 : les hyperviseurs. VMware (ESX) rend la virtualisation des serveurs banale ; on se dit alors : « et si on virtualisait aussi chaque PC ? ». VMware lance sa solution VDI vers</li>
+<li>2006-2008, qui deviendra VMware View puis Horizon. Citrix répond avec XenDesktop.</li>
+<li>Années</li>
+<li>2010-2020 : le cloud et le télétravail. Microsoft lance Windows Virtual Desktop (2019), renommé Azure Virtual Desktop, puis Windows 365 (2021). La crise du Covid en</li>
+<li>2020 fait exploser les déploiements.</li>
+<li>Ces dernières années, le marché a beaucoup bougé : Broadcom a racheté VMware fin</li>
+<li>2023 et a revendu la branche postes de travail, qui est devenue Omnissa en</li>
+<li>2024 (Horizon s'appelle donc désormais Omnissa Horizon). Citrix a été racheté et fusionné avec Tibco dans Cloud Software Group (2022). Les deux changements ont amené des hausses de prix et des changements de licences, et poussé certains hôpitaux à réfléchir à d'autres solutions.</li>
+</ul>
+<h3>3. Fonctionnement détaillé</h3>
+<p>Une architecture VDI typique comprend ces briques, de l'utilisateur vers le datacenter :</p>
+<ul>
+<li>Le client : un client léger (thin client, de marques comme IGEL, Dell Wyse ou HP), un vieux PC recyclé, un portable, ou un simple navigateur (client HTML5). Il fait tourner un récepteur : Citrix Workspace App, Omnissa Horizon Client, Windows App / client Bureau à distance.</li>
+<li>La passerelle (Citrix NetScaler Gateway, Unified Access Gateway chez Omnissa, RD Gateway chez Microsoft) : la seule porte exposée vers Internet pour le télétravail. Elle chiffre les flux en TLS sur le port 443 (leçon HTTPS !).</li>
+<li>Le broker (courtier de connexions : Citrix Delivery Controller, Horizon Connection Server, RD Connection Broker) : il authentifie l'utilisateur via l'Active Directory (leçon du 27/11 : Kerberos, groupes, GPO), regarde à quels bureaux il a droit, et l'envoie vers une VM libre ou vers sa session déjà ouverte.</li>
+<li>Les hôtes de virtualisation : des serveurs physiques avec un hyperviseur de type 1 (VMware ESXi, Microsoft Hyper-V, Citrix Hypervisor, Nutanix AHV, ou KVM/Proxmox côté libre). Ils font tourner les VM des utilisateurs. Un hyperviseur de type 1 s'installe directement sur le matériel ; un type 2 (VirtualBox) s'installe dans un système existant.</li>
+<li>Le stockage, très sollicité (souvent du SSD/NVMe ou de l'hyperconvergé), et les profils utilisateurs (souvent FSLogix, qui range tout le profil Windows dans un disque virtuel VHDX monté à l'ouverture de session).</li>
+</ul>
+<h4>Persistant ou non persistant ?</h4>
+
+<ul>
+<li>Persistant : chaque utilisateur garde « sa » VM, avec ses modifications. C'est simple à comprendre mais ça coûte cher en stockage et en mises à jour.</li>
+<li>Non persistant (pooled) : toutes les VM sont des clones d'une image maître (golden image). À la déconnexion, la VM est remise à zéro ; seul le profil (FSLogix) suit l'utilisateur. Pour mettre à jour 500 postes, on met à jour une seule image et on redéploie. C'est le modèle le plus courant à l'hôpital.</li>
+</ul>
+<h4>Le protocole d'affichage, le cœur du système</h4>
+<p>Ce qui voyage sur le réseau, ce n'est pas le fichier ou l'application, mais des images compressées de l'écran dans un sens, les frappes et clics dans l'autre.</p>
+<p>Les principaux protocoles :</p>
+<div class="table" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">Protocole</th><th scope="col">Éditeur</th><th scope="col">Port(s) par défaut</th></tr></thead><tbody><tr><th scope="row">RDP</th><td>Microsoft</td><td>TCP/UDP 3389</td></tr><tr><th scope="row">ICA / HDX</th><td>Citrix</td><td>TCP 1494, 2598 (fiabilité de session), UDP (EDT)</td></tr><tr><th scope="row">Blast Extreme (et l'ancien PCoIP)</th><td>Omnissa (ex-VMware)</td><td>443 / 8443, PCoIP 4172</td></tr></tbody></table></div>
+<p>Ces protocoles savent passer en UDP quand le réseau le permet (leçon du 26/11 : UDP pardonne mieux la latence pour de l'affichage en continu) et rediriger les périphériques : USB, impression, micro, webcam, lecteurs de cartes à puce.</p>
+<h3>4. Exemple concret</h3>
+<h4>a) Se connecter à un bureau Windows depuis ton Ubuntu</h4>
+<div class="code"><span class="lang" aria-hidden="true">bash</span><pre tabindex="0" role="region" aria-label="Exemple de code (bash)"><code class="language-bash">sudo apt install freerdp2-x11   # ou Remmina, plus graphique
+xfreerdp /v:bureau.exemple.local /u:bmaestria /d:HOPITAL /dynamic-resolution /smartcard
+</code></pre></div>
+<p>/v: le serveur, /u: l'identifiant, /d: le domaine Active Directory ; /dynamic-resolution adapte l'écran quand tu redimensionnes la fenêtre ; /smartcard redirige ton lecteur de carte, exactement le mécanisme utilisé pour la carte CPS.</p>
+<h4>b) Premier diagnostic de support N2 : « le bureau virtuel ne s'ouvre pas »</h4>
+<p>Un petit script Python qui teste si les ports de la chaîne VDI répondent (même logique que ss ou curl vus le 26/11) :</p>
+<div class="code"><span class="lang" aria-hidden="true">python</span><pre tabindex="0" role="region" aria-label="Exemple de code (python)"><code class="language-python">import socket
+
+cibles = [
+    ("passerelle.hopital.fr", 443),   # passerelle / portail
+    ("vda01.hopital.local", 1494),    # Citrix ICA
+    ("vda01.hopital.local", 2598),    # Citrix session reliability
+    ("rds01.hopital.local", 3389),    # RDP
+]
+for hote, port in cibles:
+    try:
+        with socket.create_connection((hote, port), timeout=3):
+            print(f"OK    {hote}:{port}")
+    except OSError as e:
+        print(f"ÉCHEC {hote}:{port} -&gt; {e}")
+</code></pre></div>
+<p>C'est exactement le raisonnement « par couches » qu'on attend d'un technicien N2.</p>
+<h3>5. Usages réels, surtout à l'hôpital</h3>
+<p>La VDI est très répandue dans les hôpitaux français, souvent avec Citrix :</p>
+<ul>
+<li>La session qui suit le soignant (follow-me desktop, ou session itinérante) : tu te connectes en salle de naissance, tu passes ta carte ou ton badge sur le lecteur d'un autre poste aux urgences gynécologiques… et tu retrouves exactement ta session, DPI ouvert sur le même dossier. Des solutions comme Imprivata (tap-and-go) ou les e-SSO vus le 27/11 automatisent cette reconnexion.</li>
+<li>La carte CPS en VDI : la carte est lue sur le poste physique, mais le DPI tourne dans la VM. Il faut donc une redirection de carte à puce, et les bons composants (Cryptolib CPS, ou e-CPS / Pro Santé Connect) installés dans l'image maître. C'est une source classique de tickets : « ma CPS n'est pas reconnue depuis la mise à jour de l'image ».</li>
+<li>Postes partagés 24 h/24 : un seul poste en salle de soins, utilisé à tour de rôle par toute l'équipe, sans laisser de données en local.</li>
+<li>Accès à distance pour les médecins d'astreinte ou le personnel administratif (codage PMSI, DIM) en télétravail : les données de santé ne quittent jamais le datacenter (ou l'hébergeur HDS), seule l'image de l'écran sort.</li>
+<li>Applications anciennes : un vieux logiciel de laboratoire qui ne tourne que sur un ancien Windows peut être « publié » depuis une VM isolée.</li>
+</ul>
+<h3>6. Lien avec ton profil</h3>
+<p>En tant que Référente DPI et formatrice, tu as très probablement déjà utilisé un DPI « dans Citrix » sans le savoir : l'icône du récepteur, le message « Connexion en cours… », la session figée quand le Wi-Fi décroche. Pour un poste de support N1/N2 en santé numérique, la VDI est un incontournable des fiches de poste : « connaissance des environnements Citrix / VMware Horizon / RDS appréciée ».</p>
+<p>Savoir expliquer la différence entre un problème du poste, du réseau, de la session ou de l'application, c'est un vrai atout en entretien. Formulation utilisable sur un CV : « Accompagnement des utilisateurs du DPI en environnement virtualisé (bureaux publiés) : diagnostic de premier niveau des problèmes d'ouverture de session et de redirection de carte CPS. », uniquement si ça correspond à ce que tu as réellement vécu.</p>
+<h3>7. Pièges et idées reçues</h3>
+<ul>
+<li>« La VDI coûte moins cher que des PC. » Rarement vrai : serveurs, stockage rapide, licences (Citrix/Omnissa, plus les licences Windows spécifiques à la VDI) et compétences. On la choisit pour la centralisation, la sécurité et la mobilité, pas pour économiser.</li>
+<li>« La VDI protège de tout. » Non. Si l'Active Directory est compromis, toutes les sessions le sont. Et la passerelle exposée sur Internet est une cible de choix : la faille « Citrix Bleed » (CVE-2023-4966, NetScaler) a permis en 2023 de voler des jetons de session et a été utilisée par des groupes de rançongiciels. Sans les correctifs, c'est la porte d'entrée idéale (on en reparle demain).</li>
+<li>La latence est l'ennemie. Au-delà d'environ 100-150 ms, la frappe paraît « collante ». Le Wi-Fi saturé d'un service est souvent le vrai coupable, pas le serveur.</li>
+<li>Les « tempêtes » de démarrage et de connexion (boot storm / logon storm) : à 7 h, au changement d'équipe, tout le monde se connecte en même temps et le stockage s'écroule. On anticipe en pré-démarrant les VM.</li>
+<li>Visio, webcam, vidéo : le flux vidéo qui fait l'aller-retour vers le datacenter sature tout. Il faut des optimisations spécifiques (par exemple pour Teams), sinon la téléconsultation devient impossible.</li>
+<li>Profils corrompus : un profil FSLogix verrouillé ou plein est l'une des premières causes de « session temporaire » ou de bureau vide. Un grand classique en N2.</li>
+<li>Périphériques : imprimantes d'étiquettes, lecteurs de codes-barres, signature électronique… chaque périphérique redirigé est un point de panne potentiel.</li>
+</ul>
+<h3>8. Pour aller plus loin</h3>
+<ul>
+<li>Pratique sur ton Ubuntu : installe Remmina et connecte-toi en RDP à une VM Windows d'évaluation (Microsoft en propose des gratuites pendant 90 jours) lancée dans VirtualBox. Observe la différence entre un affichage à 30 ms et une connexion volontairement ralentie.</li>
+<li>Formations gratuites : le parcours Microsoft Learn sur Azure Virtual Desktop (concepts : pool d'hôtes, image, FSLogix), très bien fait et en français.</li>
+<li>Côté santé : cherche les retours d'expérience de DSI hospitalières (GHT, CHU) sur la « session itinérante » et l'authentification par carte CPS en environnement virtualisé ; regarde aussi la doctrine de l'ANS sur la e-CPS et Pro Santé Connect, qui simplifient l'authentification en VDI.</li>
+</ul>
+<h3>🔁 Question de révision(HL7 v2 et les moteurs d'interfaces, leçon du 2/12)</h3>
+<p>Dans le segment PID|1||123456^^^HOPITAL^PI|DUPONT^MARIE, quel est le rôle des caractères | et ^ ? Dans quel champ se trouve le nom du patient ? Un moteur d'interfaces reçoit un message ADT^A03. De quel événement s'agit-il, et que veulent dire les accusés de réception AA et AE ? Bonus : pourquoi le flux MLLP qui transporte ces messages ne doit-il jamais traverser Internet sans protection ?</p>
+<p>Demain (vendredi 4/12) : la cybersécurité hospitalière, avec l'annonce du programme des 7 jours suivants.</p>
+<p class="retour"><a href="#sommaire">↑ Retour au sommaire</a></p>
+</section>

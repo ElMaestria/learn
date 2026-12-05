@@ -1,0 +1,174 @@
+<!-- FICHE 2026-12-05-email-smtp-spf-dkim-dmarc -->
+<section id="2026-12-05-email-smtp-spf-dkim-dmarc" class="fiche" aria-labelledby="t-2026-12-05-email-smtp-spf-dkim-dmarc">
+<header class="fiche-entete"><p class="date"><time datetime="2026-12-05">Samedi 5 décembre 2026</time></p><h2 id="t-2026-12-05-email-smtp-spf-dkim-dmarc">💾 Concept du jour : l'e-mail sous le capot (SMTP, IMAP, SPF, DKIM, DMARC)</h2></header>
+<p>Première leçon du programme annoncé hier : aujourd'hui l'e-mail, demain PowerShell.</p>
+<h3>1. Définition</h3>
+<p>Un e-mail n'est pas un message qui « part » de ta boîte et « arrive » chez quelqu'un. Il passe de serveur en serveur, et chaque étape suit un protocole : SMTP (Simple Mail Transfer Protocol) sert à envoyer et à transporter le message de serveur en serveur. IMAP (Internet Message Access Protocol) et POP3 servent à lire le courrier déposé dans ta boîte.</p>
+<p>SPF, DKIM et DMARC sont trois enregistrements DNS (ta leçon du DNS sert ici) qui permettent au destinataire de vérifier qu'un message envoyé « au nom de » reperes-sf.fr vient vraiment de reperes-sf.fr. Une image utile : SMTP, c'est La Poste. IMAP, c'est ta boîte aux lettres, que tu consultes depuis plusieurs endroits.</p>
+<p>SPF, DKIM et DMARC, ce sont le registre des facteurs autorisés, le cachet de cire sur l'enveloppe et la consigne donnée au guichet en cas de fraude.</p>
+<h3>2. Origine et histoire</h3>
+<ul>
+<li>1971 : Ray Tomlinson envoie le premier courrier entre deux machines d'ARPANET et choisit le @ pour séparer l'utilisateur de la machine.</li>
+<li>1982 : SMTP (RFC 821, Jon Postel). Le protocole est conçu pour un réseau de chercheurs qui se font confiance : aucune vérification de l'expéditeur. Tout le spam et l'hameçonnage d'aujourd'hui viennent de ce péché originel.</li>
+<li>Version actuelle : RFC</li>
+<li>5321 (2008).</li>
+<li>1984 : POP (puis POP3 en</li>
+<li>1996).</li>
+<li>1986 : IMAP, créé par Mark Crispin à Stanford. IMAP4rev1 (RFC</li>
+<li>3501,</li>
+<li>2003), puis IMAP4rev2 (RFC</li>
+<li>9051,</li>
+<li>2021).</li>
+<li>1996 : MIME (RFC</li>
+<li>2045 et suivantes) permet les accents, les pièces jointes et le HTML dans un format prévu au départ pour du texte ASCII.</li>
+<li>2006 : SPF (RFC</li>
+<li>4408, révisé en RFC</li>
+<li>7208 en</li>
+<li>2014).</li>
+<li>2007 : DKIM, fusion de DomainKeys (Yahoo) et Identified Internet Mail (Cisco).</li>
+<li>Version actuelle : RFC</li>
+<li>6376 (2011).</li>
+<li>2012 : DMARC, créé par un consortium (Google, Microsoft, Yahoo, PayPal…), publié en RFC</li>
+<li>7489 en</li>
+<li>2015, mais seulement comme document « informationnel ».</li>
+<li>Février</li>
+<li>2024 : Gmail et Yahoo exigent SPF, DKIM et DMARC de tout expéditeur qui envoie plus de 5 000 messages par jour.</li>
+<li>Mai</li>
+<li>2025 : Outlook.com fait de même (erreur 550 5.7.515).</li>
+<li>Novembre</li>
+<li>2025 : Gmail durcit l'application et rejette davantage les messages non conformes.</li>
+<li>Mai</li>
+<li>2026 : « DMARCbis ». L'IETF publie enfin DMARC comme vraie norme (Proposed Standard) : RFC</li>
+<li>9989 (le cœur), RFC</li>
+<li>9990 (rapports agrégés), RFC</li>
+<li>9991 (rapports d'échec). Elle remplace la RFC</li>
+<li>7489.</li>
+</ul>
+<h3>3. Fonctionnement détaillé</h3>
+<h4>a) Le trajet d'un e-mail</h4>
+<p>Quand tu écris depuis contact@reperes-sf.fr à une maternité : MUA (Mail User Agent, ton logiciel : Thunderbird, l'appli Infomaniak, Outlook) envoie le message à MSA (Mail Submission Agent), le serveur d'envoi de ton fournisseur, après t'avoir authentifiée (identifiant + mot de passe), sur le port 587 (STARTTLS) ou 465 (TLS direct).</p>
+<p>Le MTA (Mail Transfer Agent) de ton fournisseur interroge le DNS : « quel est l'enregistrement MX du domaine destinataire ? » Il obtient le nom du serveur qui reçoit le courrier de ce domaine. Il lui parle en SMTP sur le port 25 (serveur à serveur). Le serveur destinataire vérifie SPF, DKIM et DMARC, passe le message à l'antispam, puis le MDA (Mail Delivery Agent) le dépose dans la boîte.</p>
+<p>Le destinataire le lit avec IMAP (port 993 en TLS) : les messages restent sur le serveur, synchronisés entre téléphone et ordinateur. POP3 (port 995) les télécharge et, souvent, les efface du serveur : à éviter si on lit sur plusieurs appareils.</p>
+<h4>b) Le dialogue SMTP (oui, c'est du texte !)</h4>
+
+<div class="code"><span class="lang" aria-hidden="true">texte</span><pre tabindex="0" role="region" aria-label="Exemple de code (texte)"><code class="language-plaintext">S: 220 mx.maternite-exemple.fr ESMTP
+C: EHLO mail.infomaniak.com
+S: 250-STARTTLS
+C: STARTTLS                    ← le canal passe en chiffré
+C: MAIL FROM:&lt;bounce@reperes-sf.fr&gt;    ← l'ENVELOPPE (adresse de retour)
+S: 250 OK
+C: RCPT TO:&lt;secretariat@maternite-exemple.fr&gt;
+S: 250 OK
+C: DATA
+S: 354 Go ahead
+C: From: "Repères SF" &lt;contact@reperes-sf.fr&gt;   ← l'EN-TÊTE, ce que l'on voit
+C: To: secretariat@maternite-exemple.fr
+C: Subject: Fiche de transmission
+C:
+C: Bonjour, ...
+C: .
+S: 250 Queued
+C: QUIT
+</code></pre></div>
+<p>Point capital : il y a deux expéditeurs. L'adresse de l'enveloppe (MAIL FROM, aussi appelée Return-Path) sert aux retours d'erreur. L'adresse de l'en-tête (From:) est celle qu'affiche le logiciel. Rien, dans SMTP, n'oblige les deux à correspondre, ni même à être vraies. C'est exactement ce qu'exploitent les escrocs.</p>
+<h4>c) SPF : « qui a le droit d'envoyer pour mon domaine ? »</h4>
+<p>Un enregistrement TXT dans le DNS liste les serveurs autorisés :</p>
+<div class="code"><span class="lang" aria-hidden="true">dns</span><pre tabindex="0" role="region" aria-label="Exemple de code (dns)"><code class="language-plaintext">reperes-sf.fr.  TXT  "v=spf1 include:spf.infomaniak.ch -all"
+</code></pre></div>
+<p>-all : tout le reste doit échouer (fail). ~all = échec « doux » (softfail), ?all = neutre. Le serveur destinataire compare l'IP qui lui parle avec cette liste, pour le domaine de l'enveloppe (MAIL FROM), pas pour le From: visible. Limite : 10 requêtes DNS maximum (chaque include, a, mx compte). Au-delà : erreur permanente.</p>
+<h4>d) DKIM : la signature cryptographique</h4>
+<p>Le serveur d'envoi signe certains en-têtes et le corps du message avec une clé privée. Il ajoute un en-tête :</p>
+<div class="code"><span class="lang" aria-hidden="true">texte</span><pre tabindex="0" role="region" aria-label="Exemple de code (texte)"><code class="language-plaintext">DKIM-Signature: v=1; a=rsa-sha256; d=reperes-sf.fr; s=20241120; h=from:to:subject:date; bh=...; b=...
+</code></pre></div>
+<p>d= : le domaine qui signe ; s= : le sélecteur, qui permet d'avoir plusieurs clés. Le destinataire va chercher la clé publique dans le DNS, à l'adresse &lt;sélecteur&gt;._domainkey.reperes-sf.fr, puis vérifie la signature. Tu reconnais le hachage (SHA-256) de ta leçon sur les mots de passe, et la cryptographie à clé publique de ta leçon sur HTTPS. Si quelqu'un modifie le sujet ou le texte en route, la signature casse.</p>
+<h4>e) DMARC : relier les deux au From: visible, et donner une consigne</h4>
+<p>SPF vérifie l'enveloppe, DKIM vérifie le domaine d=. Aucun des deux ne parle du From: que voit l'humain. DMARC ajoute la notion d'alignement : le message passe DMARC si SPF passe ET son domaine correspond au From:, ou si DKIM passe ET d= correspond au From:.</p>
+<div class="code"><span class="lang" aria-hidden="true">dns</span><pre tabindex="0" role="region" aria-label="Exemple de code (dns)"><code class="language-plaintext">_dmarc.reperes-sf.fr. TXT "v=DMARC1; p=none; rua=mailto:dmarc@reperes-sf.fr"
+</code></pre></div>
+<p>p= : la consigne en cas d'échec : none (ne rien faire, juste observer), quarantine (mettre en spam), reject (refuser). rua= : adresse qui reçoit chaque jour des rapports XML des grands fournisseurs : « voici toutes les IP qui ont envoyé au nom de ton domaine, et leur résultat ». Alignement relaxed (par défaut : news.reperes-sf.fr est aligné avec reperes-sf.fr) ou strict (adkim=s, aspf=s).</p>
+<p>Nouveautés de la RFC 9989 : la balise pct= (appliquer la règle à un pourcentage du courrier) disparaît, remplacée par t=y (mode test) ; une balise np= vise les sous-domaines qui n'existent pas ; le « domaine organisationnel » se trouve désormais par une remontée dans l'arbre DNS et non plus avec la Public Suffix List.</p>
+<h4>f) Le verdict, lisible dans chaque message</h4>
+<p>Dans Gmail (« Afficher l'original ») ou Thunderbird (« Source du message »), cherche l'en-tête :</p>
+<div class="code"><span class="lang" aria-hidden="true">texte</span><pre tabindex="0" role="region" aria-label="Exemple de code (texte)"><code class="language-plaintext">Authentication-Results: mx.google.com; dkim=pass header.d=reperes-sf.fr; spf=pass smtp.mailfrom=reperes-sf.fr; dmarc=pass (p=NONE) header.from=reperes-sf.fr
+</code></pre></div>
+<p>Et les lignes Received: se lisent de bas en haut : c'est le trajet du message, serveur par serveur.</p>
+<h3>4. Exemple concret</h3>
+<h4>a) Contrôler tes domaines depuis ton terminal Ubuntu</h4>
+<div class="code"><span class="lang" aria-hidden="true">bash</span><pre tabindex="0" role="region" aria-label="Exemple de code (bash)"><code class="language-bash">dig +short MX reperes-sf.fr                  # qui reçoit le courrier ?
+dig +short TXT reperes-sf.fr | grep spf1     # l'enregistrement SPF
+dig +short TXT _dmarc.reperes-sf.fr          # la politique DMARC
+
+# La clé DKIM : il faut connaître le sélecteur (visible dans le s= d'un message reçu)
+dig +short TXT &lt;selecteur&gt;._domainkey.reperes-sf.fr
+
+# Voir le serveur d'envoi négocier le chiffrement :
+openssl s_client -connect mail.infomaniak.com:587 -starttls smtp -quiet
+</code></pre></div>
+<p>Fais-le pour les quatre domaines(homeocratie.com, disette.fr, reperes-sf.fr, reperes-parents.fr). Un domaine qui n'envoie jamais de mail (homeocratie.fr ou homeopathie.lu, qui ne font que rediriger) devrait publier v=spf1 -all et v=DMARC1; p=reject : ainsi personne ne peut envoyer d'hameçonnage en son nom.</p>
+<h4>b) Script Python : lire le verdict d'un e-mail</h4>
+<p>Enregistre un message reçu au format .eml (Thunderbird : « Enregistrer sous » ; Gmail : « Télécharger le message »), puis :</p>
+<div class="code"><span class="lang" aria-hidden="true">python</span><pre tabindex="0" role="region" aria-label="Exemple de code (python)"><code class="language-python">#!/usr/bin/env python3
+"""verdict_mail.py : affiche le trajet et l'authentification d'un e-mail (.eml)."""
+import re
+import sys
+from email import policy
+from email.parser import BytesParser
+
+with open(sys.argv[1], "rb") as f:
+    msg = BytesParser(policy=policy.default).parse(f)
+
+print("From (visible) :", msg["From"])
+print("Return-Path    :", msg["Return-Path"])
+print("\n--- Trajet (du premier au dernier serveur) ---")
+for i, hop in enumerate(reversed(msg.get_all("Received", [])), 1):
+    print(f"{i}. {' '.join(str(hop).split())[:110]}")
+
+print("\n--- Verdicts ---")
+for ar in msg.get_all("Authentication-Results", []):
+    for proto in ("spf", "dkim", "dmarc"):
+        m = re.search(rf"\b{proto}=(\w+)", str(ar))
+        if m:
+            print(f"{proto.upper():5} : {m.group(1)}")
+
+sig = msg["DKIM-Signature"]
+if sig:
+    d = re.search(r"\bd=([^;\s]+)", str(sig))
+    s = re.search(r"\bs=([^;\s]+)", str(sig))
+    print("DKIM signé par :", d and d.group(1), "  sélecteur :", s and s.group(1))
+</code></pre></div>
+<p>python3 verdict_mail.py message.eml : tu retrouves ta regex du 1/12, et tu as le sélecteur DKIM pour la commande dig ci-dessus.</p>
+<h3>5. Usages réels</h3>
+<ul>
+<li>Support N1/N2 : « mes mails arrivent en spam », « l'hôpital ne reçoit pas nos comptes rendus », « un patient a reçu un faux mail de notre part » : ce sont des tickets quotidiens. Le réflexe pro : demander l'en-tête complet du message, lire Authentication-Results et le code de rejet (550 5.7.x).</li>
+<li>Logiciels médicaux : beaucoup envoient des notifications (rappels de rendez-vous, alertes) via un serveur SMTP « relais ». Si l'éditeur envoie au nom du domaine de l'hôpital sans être dans son SPF ni signer en DKIM, les mails partent en spam ou sont rejetés.</li>
+<li>MSSanté (ta leçon sur l'interopérabilité) : c'est de la messagerie SMTP/IMAP classique, mais dans un espace de confiance fermé : seuls les opérateurs agréés y échangent, avec des certificats et l'Annuaire Santé. C'est pourquoi on ne doit jamais envoyer de données de santé depuis une adresse Gmail ordinaire.</li>
+<li>Cybersécurité : l'hameçonnage est la première porte d'entrée des rançongiciels à l'hôpital (ta leçon d'hier). DMARC en p=reject empêche l'usurpation exacte du domaine de l'établissement.</li>
+</ul>
+<h3>6. Lien avec ton profil</h3>
+<ul>
+<li>Tes adresses contact@ de reperes-sf.fr et reperes-parents.fr : vérifie que SPF, DKIM (activé automatiquement chez Infomaniak quand le DNS y est géré) et un DMARC au moins en p=none avec rua sont en place. Après quelques semaines de rapports propres, passe en quarantine, puis en reject.</li>
+<li>WordPress (homeocratie.com, disette.fr) : les formulaires de contact utilisent par défaut la fonction PHP mail() du serveur. Le message part alors d'un serveur d'hébergement, souvent avec une enveloppe qui n'est pas alignée sur ton domaine. Résultat : spam. La solution classique : une extension SMTP (par exemple WP Mail SMTP) qui envoie par le port 587 de ta vraie boîte, avec authentification.</li>
+<li>Entretien d'embauche : savoir expliquer la différence entre MAIL FROM et From:, et lire un Authentication-Results, montre tout de suite un niveau N2.</li>
+</ul>
+<h3>7. Pièges et idées reçues</h3>
+<ul>
+<li>« J'ai mis SPF, je suis protégée. » Non : SPF seul ne vérifie que l'enveloppe. Un escroc peut mettre ton adresse dans le From: visible avec sa propre enveloppe. Seul DMARC relie le tout.</li>
+<li>Deux enregistrements SPF sur le même domaine = erreur (permerror). Il faut un seul enregistrement qui regroupe tous les include.</li>
+<li>Le transfert automatique casse SPF (le serveur qui fait suivre n'est pas dans ta liste). DKIM, lui, survit, sauf si une liste de diffusion modifie le sujet (« [Liste] … ») ou ajoute un pied de page. Le protocole ARC (RFC 8617) aide dans ces cas.</li>
+<li>Passer directement en p=reject sans lire les rapports : tu risques de bloquer un service légitime oublié (newsletter, logiciel de facturation, formulaire WordPress).</li>
+<li>« TLS = chiffré de bout en bout. » Non : STARTTLS chiffre chaque tronçon entre deux serveurs, mais chaque serveur voit le message en clair. Pour un vrai bout en bout : S/MIME ou OpenPGP.</li>
+<li>DMARC ne protège pas contre les domaines sosies : reperes-sf.com, reperes-5f.fr ou contact-reperessf@gmail.com passent tous leurs propres contrôles. Il faut toujours regarder le domaine réel.</li>
+<li>Clé DKIM de 1024 bits : aujourd'hui, on recommande 2048 bits.</li>
+<li>Le port 25 est souvent bloqué chez les fournisseurs d'accès et dans le cloud : pour envoyer depuis un logiciel, on utilise le 587 avec authentification.</li>
+</ul>
+<h3>8. Pour aller plus loin</h3>
+<ul>
+<li>Teste ton domaine : envoie un mail à l'adresse fournie par mail-tester.com (note sur 10 et explication détaillée), ou utilise internet.nl (outil néerlandais public) pour un bilan SPF/DKIM/DMARC/TLS de reperes-sf.fr. Infomaniak propose aussi une vérification automatique dans son Manager.</li>
+<li>Lis un rapport DMARC : une fois rua en place, ouvre un fichier XML reçu et repère les &lt;source_ip&gt; et les résultats &lt;dkim&gt; et &lt;spf&gt;. Bon exercice Python (module xml.etree.ElementTree).</li>
+<li>Lectures : le guide de l'ANSSI sur la sécurisation de la messagerie, et la FAQ « Email sender guidelines » de Google (support.google.com/mail/answer/14229414).</li>
+</ul>
+<h3>🔁 Question de révision(la cybersécurité hospitalière, leçon du 4/12)</h3>
+<p>Qu'appelle-t-on la double extorsion, et pourquoi de bonnes sauvegardes (ta règle 3-2-1) ne suffisent-elles plus à elles seules face à un rançongiciel ? Dans les journaux Windows, que signale l'événement 4625 ? Quel motif dans ces événements fait penser à du password spraying plutôt qu'à une attaque par force brute classique ?</p>
+<p>Demain (dimanche 6/12) : PowerShell et l'administration Windows.</p>
+<p class="retour"><a href="#sommaire">↑ Retour au sommaire</a></p>
+</section>
