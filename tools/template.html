@@ -61,6 +61,19 @@ tbody th{font-weight:600}
 footer{color:var(--muted);font-size:.9rem;border-top:2px solid var(--line);padding-top:1rem}
 @media (max-width:30rem){body{font-size:1rem}.fiche{padding:1rem .85rem .5rem;border-radius:10px}pre{font-size:.82rem}}
 @media print{.haut,.filtre,#filtre-statut,.skip{display:none}.fiche{break-inside:auto;border:0}}
+
+/* template-css-optionnel : encadrés fiche entretien */
+/* À ajouter dans <style> de tools/template.html (optionnel : sans ça, les encadrés restent ambre, distingués par leur titre) */
+.precision.dire{background:#eaf3ff;border-left-color:#0b57d0}
+.precision.piege{background:#fdecea;border-left-color:#c62828}
+@media (prefers-color-scheme:dark){.precision.dire{background:#16233a;border-left-color:#8ab4f8}.precision.piege{background:#2d1a1a;border-left-color:#ef9a9a}}
+.fiche h5.ticket-titre{font-size:1.02rem;margin:1.4rem 0 .3rem}
+.fiche ol{padding-left:1.4rem}
+.plan-fiche{background:var(--code-bg);border:1px solid var(--line);border-radius:10px;padding:.6rem 1rem;margin:1.25rem 0}
+.plan-fiche ol,.plan-fiche ul{margin:.2rem 0;padding-left:1.2rem}
+.plan-fiche li{margin:.15rem 0}
+td ul{margin:0;padding-left:1.1rem}
+
 </style>
 </head>
 <body>

@@ -164,10 +164,17 @@ def toc_entry(lid, spec):
     return (f'<li><a href="#{lid}"><time datetime="{spec["date"]}">{dt.day:02d}/{dt.month:02d}</time> '
             f'<span>{esc(spec["toc"])}</span></a></li>')
 
+# Fiches déjà rédigées en HTML (src/<id>.html = <section>, src/<id>.toc.html = entrée de sommaire)
+RAW = ['2026-12-05-entretien-support-windows-m365-ad']
+
+def load_raw(lid, ext):
+    with open(os.path.join(ROOT, 'src', lid + ext), encoding='utf-8') as f:
+        return f.read().strip()
+
 def main():
-    ids = sorted(LESSONS)
-    sections = '\n\n'.join(build_section(i, LESSONS[i]) for i in ids)
-    toc = '\n'.join(toc_entry(i, LESSONS[i]) for i in ids)
+    ids = sorted(list(LESSONS) + RAW)
+    sections = '\n\n'.join(load_raw(i, '.html') if i in RAW else build_section(i, LESSONS[i]) for i in ids)
+    toc = '\n'.join(load_raw(i, '.toc.html') if i in RAW else toc_entry(i, LESSONS[i]) for i in ids)
     with open(os.path.join(HERE, 'template.html'), encoding='utf-8') as f:
         tpl = f.read()
     out = tpl.replace('{{TOC}}', toc).replace('{{SECTIONS}}', sections).replace('{{COUNT}}', str(len(ids)))
