@@ -356,7 +356,7 @@ L['2026-11-10-git-github'] = dict(
   ('p','Le commit est un instantané'),('p','L’empreinte du commit'),('p','Les branches sont'),('p','Le dépôt distant'),('p','Décentralisé signifie'),
   ('h','4. Exemple concret : suivre les versions du thème enfant de reperes-sf.fr'),
   ('code','bash Configuration, une seule fois','git push -u origin main','bash',r'''# Configuration, une seule fois
-git config --global user.name "Barbara"
+git config --global user.name "Barbie Maestria"
 git config --global user.email "ton-adresse@exemple.fr"
 
 # Démarrer le suivi

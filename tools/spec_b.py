@@ -203,7 +203,7 @@ L['2026-11-14-seo-core-web-vitals'] = dict(
   "name": "Diabète gestationnel : repères pour la sage-femme",
   "about": { "@type": "MedicalCondition", "name": "Diabète gestationnel" },
   "audience": { "@type": "MedicalAudience", "audienceType": "Clinician" },
-  "author": { "@type": "Person", "name": "Barbara", "jobTitle": "Sage-femme" },
+  "author": { "@type": "Person", "name": "Barbie Maestria", "jobTitle": "Sage-femme" },
   "lastReviewed": "2026-11-14"
 }
 </script>'''),
@@ -299,11 +299,11 @@ L['2026-11-17-linux-ligne-de-commande'] = dict(
   ('h','Origine et histoire'),('li','1969 :'),('li','1983 :'),('li','1989 :'),('li','1991 :'),('li','1995 :'),('li','1999 :'),("p","Aujourd'hui, Linux fait"),
   ('h','Fonctionnement détaillé'),("h3","a) L'arborescence : « tout est fichier »"),
   ('table','Dossier Rôle --- ---',"dossier de l'administrateur",['Dossier','Rôle'],[
-    ['/home/barbara (~)','ton dossier personnel'],['/etc','fichiers de configuration (serveur web, SSH…)'],['/var/log','journaux (logs)'],
+    ['/home/barbie (~)','ton dossier personnel'],['/etc','fichiers de configuration (serveur web, SSH…)'],['/var/log','journaux (logs)'],
     ['/var/www','sites web, souvent'],['/tmp','fichiers temporaires'],['/root',"dossier de l'administrateur"]]),
   ('p','Même les périphériques'),
   ('h3','b) Utilisateurs et permissions'),
-  ('code','-rw-r--r-- 1 barbara www-data','wp-config.php','text','-rw-r--r-- 1 barbara www-data 5120 nov 17 09:00 wp-config.php'),
+  ('code','-rw-r--r-- 1 barbie www-data','wp-config.php','text','-rw-r--r-- 1 barbie www-data 5120 nov 17 09:00 wp-config.php'),
   ('p','→ 644'),('p','Valeurs classiques'),("p","L'administrateur s'appelle root."),
   ('h3','c) Les commandes de base'),
   ('code','bash pwd # où suis-je',"# le manuel de n'importe quelle commande",'bash',r'''pwd # où suis-je ?
@@ -320,11 +320,11 @@ nano fichier # éditeur simple (Ctrl+O sauver, Ctrl+X quitter)
 man ls # le manuel de n'importe quelle commande'''),
   ('h3','d) Les super-pouvoirs : pipes et redirections'),('li','| (pipe) envoie'),('li','> écrit dans un fichier'),('li','$PATH est la liste'),('li','Tab complète'),
   ('h3','e) SSH en détail'),('li','Ton client contacte'),('li','Le serveur présente'),('li','Une clé de session'),("li","Tu t'authentifies"),
-  ('code','bash ssh-keygen -t ed25519','sans mot de passe à taper','bash',r'''ssh-keygen -t ed25519 -C "barbara@reperes-sf" # crée une paire de clés (mets une passphrase !)
+  ('code','bash ssh-keygen -t ed25519','sans mot de passe à taper','bash',r'''ssh-keygen -t ed25519 -C "barbie@pc" # crée une paire de clés (mets une passphrase !)
 ssh-copy-id utilisateur@monserveur.fr # dépose la clé PUBLIQUE sur le serveur
 ssh utilisateur@monserveur.fr # connexion, sans mot de passe à taper'''),
   ('p','~/.ssh/id_ed25519 = clé privée'),('p','Transférer des fichiers'),('p','Un raccourci dans ~/.ssh/config :'),
-  ('code','Host reperes HostName','IdentityFile ~/.ssh/id_ed25519','ssh','Host reperes\n    HostName monserveur.fr\n    User barbara\n    IdentityFile ~/.ssh/id_ed25519'),
+  ('code','Host reperes HostName','IdentityFile ~/.ssh/id_ed25519','ssh','Host reperes\n    HostName monserveur.fr\n    User barbie\n    IdentityFile ~/.ssh/id_ed25519'),
   ('p','→ ensuite, ssh reperes suffit.'),
   ('h','Exemple concret : un petit script bash pour surveiller un site'),
   ('code','bash #!/bin/bash Bilan rapide','grep -c "wp-login.php" "$LOG"','bash',r'''#!/bin/bash
@@ -343,14 +343,14 @@ awk '{print $1}' "$LOG" | sort | uniq -c | sort -rn | head -5
 echo "=== Tentatives sur wp-login.php ==="
 grep -c "wp-login.php" "$LOG"'''),
   ('p','Pour le lancer'),
-  ('code','0 7 * /home/barbara/bilan.sh','bilan.txt 2>&1','text','0 7 * * * /home/barbara/bilan.sh >> /home/barbara/bilan.txt 2>&1'),
+  ('code','0 7 * /home/barbie/bilan.sh','bilan.txt 2>&1','text','0 7 * * * /home/barbie/bilan.sh >> /home/barbie/bilan.txt 2>&1'),
   ("p","(C'est la même syntaxe"),('p','La ligne awk'),
   ('h','Usages réels'),('li','Hébergement web :'),('li','WP-CLI permet'),('li','Git (leçon du 10/11)'),('li','Cloud et conteneurs'),('li','Santé : les serveurs'),
   ('h','Lien avec ton profil'),('li','Tes sites (homeocratie.com'),('li','Emplois support'),('li','Santé numérique :'),('li','Sur ton propre ordinateur'),
   ('h','Pièges et idées reçues'),
   ('h','Pour aller plus loin'),('li','OverTheWire'),('li','« The Linux Command Line »'),('li','ShellCheck :'),('p','Et installe WSL'),
   ('h','❓ Question de révision (leçon du 15/11 sur le support client)'),('li','Dans la matrice impact'),('li','Quelle différence fais-tu'),("li","Que mesure l'indicateur FCR"),
-  ('p','📅 Demain'),('p','Bonne journée Barbara !'),
+  ('p','📅 Demain'),('p','Bonne journée !'),
  ])
 
 L['2026-11-18-cloud-hebergement'] = dict(
@@ -388,12 +388,12 @@ packages:
   - ufw
   - unattended-upgrades # mises à jour de sécurité automatiques
 users:
-  - name: barbara
+  - name: barbie
     groups: sudo
     shell: /bin/bash
     sudo: "ALL=(ALL) NOPASSWD:ALL"
     ssh_authorized_keys:
-      - ssh-ed25519 AAAA...ta_cle_publique... barbara@pc
+      - ssh-ed25519 AAAA...ta_cle_publique... barbie@pc
 ssh_pwauth: false # connexion par mot de passe interdite : clé SSH obligatoire
 disable_root: true
 runcmd:
@@ -410,7 +410,7 @@ runcmd:
   ('h','Pièges et idées reçues'),
   ('h','Pour aller plus loin'),('li','Essaie un VPS'),('li','Lis la page SecNumCloud'),('li','Le document NIST'),
   ("h","❓ Question de révision (leçon d'hier sur Linux et la ligne de commande)"),('li','Que signifie la permission'),('li','Que fait la commande'),("li","Lors d'une connexion SSH"),
-  ('p','📅 Demain'),('p','Bonne journée Barbara !'),
+  ('p','📅 Demain'),('p','Bonne journée !'),
  ],
  addenda=[('Précision envoyée le 18/11', '2026-11-18-cloud-precision')])
 
@@ -468,7 +468,7 @@ wp db import /tmp/test-restau/var/backups/reperes-sf/db_*.sql --path=/var/www/te
   ('h','Le lien avec ton profil'),('li','Sage-femme et Référente DPI'),('li','Tes sites (reperes-sf.fr'),
   ('h','Pièges et idées reçues'),
   ('h','Pour aller plus loin'),("li","Le guide de l'ANSSI"),('li','La page du programme CaRE'),('li','Exercice pratique'),
-  ('h','❓ Question de révision'),('p','📅 Demain'),('p','Bon samedi Barbara !'),
+  ('h','❓ Question de révision'),('p','📅 Demain'),('p','Bon samedi !'),
  ])
 
 L['2026-11-22-accessibilite'] = dict(

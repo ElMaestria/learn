@@ -22,12 +22,12 @@ Pour faire simple : l'annuaire est le registre du personnel. LDAP est la façon 
 *a) L'arbre LDAP*
 Un annuaire est un **arbre**. Chaque objet (une personne, un groupe, un ordinateur) a un « chemin » unique appelé **DN** (*Distinguished Name*) :
 ```
-CN=Barbara De Maestri,OU=Sages-femmes,OU=Maternite,DC=chu-exemple,DC=local
+CN=Barbie Maestria,OU=Sages-femmes,OU=Maternite,DC=chu-exemple,DC=local
 ```
 - **DC** (*Domain Component*) : les morceaux du nom de domaine (chu-exemple.local).
 - **OU** (*Organizational Unit*) : des dossiers, par exemple les services ou les sites.
 - **CN** (*Common Name*) : l'objet lui-même.
-Chaque objet porte des **attributs** : `sAMAccountName` (l'identifiant de connexion, par exemple `bdemaestri`), `mail`, `memberOf` (ses groupes), `userAccountControl` (compte actif ou désactivé), etc.
+Chaque objet porte des **attributs** : `sAMAccountName` (l'identifiant de connexion, par exemple `bmaestria`), `mail`, `memberOf` (ses groupes), `userAccountControl` (compte actif ou désactivé), etc.
 
 *b) Les ports à connaître (lien avec la leçon d'hier)*
 - **389** : LDAP (en clair, ou chiffré via StartTLS)
@@ -62,7 +62,7 @@ Beaucoup de vieux logiciels médicaux ne savent faire ni Kerberos ni SAML. Les h
 Interroger un annuaire depuis Linux (paquet `ldap-utils`) :
 ```bash
 ldapsearch -H ldaps://dc01.chu-exemple.local \
-  -D "bdemaestri@chu-exemple.local" -W \
+  -D "bmaestria@chu-exemple.local" -W \
   -b "OU=Maternite,DC=chu-exemple,DC=local" \
   "(&(objectClass=user)(memberOf=CN=GG_DPI_SagesFemmes,OU=Groupes,DC=chu-exemple,DC=local))" \
   sAMAccountName mail
@@ -74,7 +74,7 @@ La même chose en Python avec la bibliothèque `ldap3` :
 from ldap3 import Server, Connection, ALL
 
 serveur = Server("ldaps://dc01.chu-exemple.local", get_info=ALL)
-conn = Connection(serveur, user="bdemaestri@chu-exemple.local",
+conn = Connection(serveur, user="bmaestria@chu-exemple.local",
                   password="********", auto_bind=True)
 conn.search("OU=Maternite,DC=chu-exemple,DC=local",
             "(&(objectClass=user)(lockoutTime>=1))",

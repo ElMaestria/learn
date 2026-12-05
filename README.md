@@ -1,6 +1,6 @@
 # LEARN It 💾 — Concepts informatiques
 
-Recueil, en une seule page HTML, des fiches « Concept informatique du jour » envoyées par LEARN It 💾 à Barbara depuis le 2 novembre 2026.
+Recueil, en une seule page HTML, des fiches « Concept informatique du jour » envoyées chaque jour depuis le 2 novembre 2026.
 
 ## Ce qu'il y a dans la page
 

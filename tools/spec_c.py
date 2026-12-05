@@ -6,7 +6,7 @@ SERVEUR_MJS = r'''// serveur.mjs → lancer avec : node serveur.mjs
 import { createServer } from "node:http";
 createServer((req, res) => {
   res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
-  res.end(JSON.stringify({ message: "Bonjour Barbara", chemin: req.url }));
+  res.end(JSON.stringify({ message: "Bonjour !", chemin: req.url }));
 }).listen(3000, () => console.log("Serveur sur http://localhost:3000"));'''
 
 VERIF_SITES = r'''// verif-sites.mjs → node verif-sites.mjs
@@ -297,7 +297,7 @@ L['2026-11-26-reseaux-tcpip'] = dict(
  ])
 
 LDAPSEARCH = r'''ldapsearch -H ldaps://dc01.chu-exemple.local \
-  -D "bdemaestri@chu-exemple.local" -W \
+  -D "bmaestria@chu-exemple.local" -W \
   -b "OU=Maternite,DC=chu-exemple,DC=local" \
   "(&(objectClass=user)(memberOf=CN=GG_DPI_SagesFemmes,OU=Groupes,DC=chu-exemple,DC=local))" \
   sAMAccountName mail'''
@@ -305,7 +305,7 @@ LDAPSEARCH = r'''ldapsearch -H ldaps://dc01.chu-exemple.local \
 LDAP3 = r'''from ldap3 import Server, Connection, ALL
 
 serveur = Server("ldaps://dc01.chu-exemple.local", get_info=ALL)
-conn = Connection(serveur, user="bdemaestri@chu-exemple.local",
+conn = Connection(serveur, user="bmaestria@chu-exemple.local",
                   password="********", auto_bind=True)
 conn.search("OU=Maternite,DC=chu-exemple,DC=local",
             "(&(objectClass=user)(lockoutTime>=1))",
@@ -325,8 +325,8 @@ L['2026-11-27-ad-ldap-sso'] = dict(
   ('li','2000 :'),('li','Avec le cloud'),('li','Les protocoles de SSO'),
   ('h','3. Fonctionnement détaillé'),
   ('h3','a) L\'arbre LDAP'),('p','Un annuaire est un arbre.'),
-  ('code','CN=Barbara De Maestri','DC=chu-exemple,DC=local','text',
-   'CN=Barbara De Maestri,OU=Sages-femmes,OU=Maternite,DC=chu-exemple,DC=local'),
+  ('code','CN=Barbie Maestria','DC=chu-exemple,DC=local','text',
+   'CN=Barbie Maestria,OU=Sages-femmes,OU=Maternite,DC=chu-exemple,DC=local'),
   ('li','DC (Domain Component)'),('li','OU (Organizational Unit)'),('li','CN (Common Name)'),
   ('p','Chaque objet porte des attributs'),
   ('h3','b) Les ports à connaître (lien avec la leçon d\'hier)'),
